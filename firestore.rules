@@ -1,0 +1,701 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isParentPropertyOwner(propertyId) {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/properties/$(propertyId)).data.ownerId == request.auth.uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'sahoopitendrakumar@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isMaxStr(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isBoundedNum(val, maxVal) {
+      return val is number && val >= 0 && val <= maxVal;
+    }
+
+    function isBoundedStringList(arr, maxItems, maxItemLen) {
+      return arr is list && arr.size() <= maxItems && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= maxItemLen));
+    }
+
+    // --- Validation Blueprints ---
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'role', 'addedBy', 'createdAt']) &&
+        isValidString(data.uid, 1, 128) &&
+        isValidString(data.email, 3, 200) &&
+        data.role in ['super_admin', 'admin', 'moderator', 'support'] &&
+        (!('addedBy' in data) || isValidString(data.addedBy, 1, 128)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'fullName', 'ownerType', 'phoneVerified', 'emailVerified',
+          'identityVerified', 'propertyVerified', 'trustedOwner',
+          'verificationStatus', 'activeListingsCount', 'suspended', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'fullName', 'mobile', 'email', 'ownerType', 'phoneVerified', 'emailVerified',
+          'identityVerified', 'propertyVerified', 'trustedOwner',
+          'verificationStatus', 'termsAcceptedAt', 'activeListingsCount', 'suspended', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid == userId &&
+        isValidString(data.fullName, 2, 120) &&
+        (!('mobile' in data) || isMaxStr(data.mobile, 20)) &&
+        (!('email' in data) || isMaxStr(data.email, 200)) &&
+        data.ownerType in ['Individual Owner', 'Family Owner', 'Company', 'Institution', 'Property Manager'] &&
+        data.phoneVerified is bool &&
+        data.emailVerified is bool &&
+        data.identityVerified is bool &&
+        data.propertyVerified is bool &&
+        data.trustedOwner is bool &&
+        data.verificationStatus in ['unverified', 'pending', 'approved', 'rejected', 'needs_changes'] &&
+        (!('termsAcceptedAt' in data) || data.termsAcceptedAt is timestamp) &&
+        data.activeListingsCount is int && data.activeListingsCount >= 0 && data.activeListingsCount <= 500 &&
+        data.suspended is bool &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidOwnerPublicProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'ownerType', 'phoneVerified', 'emailVerified',
+          'identityVerified', 'propertyVerified', 'activeListingsCount', 'memberSince', 'lastActiveAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'displayName', 'ownerType', 'phoneVerified', 'emailVerified',
+          'identityVerified', 'propertyVerified', 'activeListingsCount', 'memberSince', 'lastActiveAt'
+        ]) &&
+        data.uid == userId &&
+        isValidString(data.displayName, 2, 120) &&
+        data.ownerType in ['Individual Owner', 'Family Owner', 'Company', 'Institution', 'Property Manager'] &&
+        data.phoneVerified is bool &&
+        data.emailVerified is bool &&
+        data.identityVerified is bool &&
+        data.propertyVerified is bool &&
+        data.activeListingsCount is int && data.activeListingsCount >= 0 && data.activeListingsCount <= 500 &&
+        data.memberSince is timestamp &&
+        data.lastActiveAt is timestamp;
+    }
+
+    function isValidOwnerVerification(data) {
+      return data.keys().hasAll(['ownerUid', 'ownerName', 'idType', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerUid', 'ownerName', 'idType', 'idLastFour', 'documentUrl', 'ownershipProofUrl', 'note', 'status', 'adminNote', 'reviewedBy', 'createdAt', 'updatedAt']) &&
+        isValidString(data.ownerUid, 1, 128) &&
+        isValidString(data.ownerName, 2, 120) &&
+        data.idType in ['Aadhaar (Masked)', 'PAN', 'Passport', 'Voter ID', 'Driving License', 'Other Govt ID'] &&
+        (!('idLastFour' in data) || isMaxStr(data.idLastFour, 12)) &&
+        (!('documentUrl' in data) || isMaxStr(data.documentUrl, 1000)) &&
+        (!('ownershipProofUrl' in data) || isMaxStr(data.ownershipProofUrl, 1000)) &&
+        (!('note' in data) || isMaxStr(data.note, 500)) &&
+        data.status in ['pending', 'approved', 'rejected', 'needs_changes'] &&
+        (!('adminNote' in data) || isMaxStr(data.adminNote, 500)) &&
+        (!('reviewedBy' in data) || isMaxStr(data.reviewedBy, 128)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Compact, deterministic Property validation (kept well under Firestore's 1,000 CEL AST expression limit)
+    function isValidProperty(data) {
+      return data.keys().hasAll([
+          'propertyCode', 'slug', 'ownerId', 'ownerName', 'category', 'propertyType',
+          'title', 'districtSlug', 'districtName', 'locality', 'monthlyRent',
+          'securityDeposit', 'maintenanceCharge', 'estimatedMonthlyCost',
+          'furnishingStatus', 'status', 'availabilityStatus', 'propertyVerified',
+          'viewsCount', 'enquiriesCount', 'sharesCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'propertyCode', 'slug', 'ownerId', 'ownerName', 'ownerType', 'ownerBadges',
+          'category', 'propertyType', 'subType', 'title', 'description',
+          'districtSlug', 'districtName', 'subdivision', 'tahasil', 'blockSlug', 'blockName',
+          'ulbName', 'locality', 'address', 'landmark', 'pincode', 'locationPrivacy', 'approxLat', 'approxLng',
+          'monthlyRent', 'securityDeposit', 'maintenanceCharge', 'estimatedMonthlyCost',
+          'electricityArrangement', 'waterCharge', 'brokerageApplicable', 'brokerageAmount',
+          'availableFrom', 'minRentalPeriodMonths', 'preferredDurationMonths',
+          'floorLabel', 'totalFloors', 'propertyAge', 'furnishingStatus', 'furnishingItems',
+          'bedrooms', 'bathrooms', 'balconies', 'bhkLabel', 'areaSqFt', 'areaUnit',
+          'facing', 'roadWidthFt', 'parkingType', 'amenities', 'tenantPreferences',
+          'rules', 'pgDetails', 'commercialDetails', 'multiUnitEnabled', 'unitsCount',
+          'images', 'video', 'coverPhotoThumb', 'photoCount', 'videoUrl', 'contactPreferences',
+          'status', 'availabilityStatus', 'propertyVerified', 'flaggedDuplicate', 'moderationNote',
+          'viewsCount', 'enquiriesCount', 'sharesCount',
+          'lastConfirmedAvailableAt', 'expiresAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.propertyCode is string && data.propertyCode.size() >= 4 && data.propertyCode.size() <= 32 &&
+        data.slug is string && data.slug.size() >= 4 && data.slug.size() <= 180 &&
+        data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+        data.ownerName is string && data.ownerName.size() >= 2 && data.ownerName.size() <= 120 &&
+        data.category in ['residential', 'commercial', 'other'] &&
+        data.propertyType is string && data.propertyType.size() >= 2 && data.propertyType.size() <= 60 &&
+        data.title is string && data.title.size() >= 5 && data.title.size() <= 140 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 3000)) &&
+        data.districtSlug is string && data.districtSlug.size() >= 2 && data.districtSlug.size() <= 60 &&
+        data.districtName is string && data.districtName.size() >= 2 && data.districtName.size() <= 60 &&
+        data.locality is string && data.locality.size() >= 1 && data.locality.size() <= 120 &&
+        (!('address' in data) || (data.address is string && data.address.size() <= 300)) &&
+        (!('pincode' in data) || (data.pincode is string && data.pincode.size() <= 10)) &&
+        data.monthlyRent is number && data.monthlyRent >= 0 && data.monthlyRent <= 10000000 &&
+        data.securityDeposit is number && data.securityDeposit >= 0 && data.securityDeposit <= 50000000 &&
+        data.maintenanceCharge is number && data.maintenanceCharge >= 0 && data.maintenanceCharge <= 1000000 &&
+        data.estimatedMonthlyCost is number && data.estimatedMonthlyCost >= 0 && data.estimatedMonthlyCost <= 11000000 &&
+        data.furnishingStatus in ['Unfurnished', 'Semi-Furnished', 'Fully Furnished'] &&
+        (!('bedrooms' in data) || (data.bedrooms is number && data.bedrooms >= 0 && data.bedrooms <= 50)) &&
+        (!('bathrooms' in data) || (data.bathrooms is number && data.bathrooms >= 0 && data.bathrooms <= 50)) &&
+        (!('totalFloors' in data) || (data.totalFloors is number && data.totalFloors >= 0 && data.totalFloors <= 100)) &&
+        (!('amenities' in data) || (data.amenities is list && data.amenities.size() <= 40 && (data.amenities.size() == 0 || data.amenities[0] is string))) &&
+        (!('images' in data) || (data.images is list && data.images.size() <= 30 && (data.images.size() == 0 || (data.images[0] is map && data.images[0].url is string && data.images[0].url.size() <= 1000)))) &&
+        (!('video' in data) || (data.video is map && data.video.url is string && data.video.url.size() <= 1000)) &&
+        (!('coverPhotoThumb' in data) || (data.coverPhotoThumb is string && data.coverPhotoThumb.size() <= 1000)) &&
+        (!('photoCount' in data) || (data.photoCount is int && data.photoCount >= 0 && data.photoCount <= 30)) &&
+        (!('videoUrl' in data) || (data.videoUrl is string && data.videoUrl.size() <= 1000)) &&
+        data.status in ['draft', 'pending_review', 'published', 'paused', 'rented', 'expired', 'archived', 'rejected', 'removed'] &&
+        data.availabilityStatus in ['available', 'available_soon', 'currently_rented', 'temporarily_unavailable', 'under_review', 'expired', 'removed'] &&
+        data.propertyVerified is bool &&
+        data.viewsCount is int && data.viewsCount >= 0 &&
+        data.enquiriesCount is int && data.enquiriesCount >= 0 &&
+        data.sharesCount is int && data.sharesCount >= 0 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPropertyPhoto(data, propertyId) {
+      return data.keys().hasAll(['propertyId', 'ownerUid', 'thumbUrl', 'mediumUrl', 'largeUrl', 'category', 'order', 'isCover', 'createdAt']) &&
+        data.keys().hasOnly(['propertyId', 'ownerUid', 'thumbUrl', 'mediumUrl', 'largeUrl', 'category', 'caption', 'order', 'isCover', 'createdAt']) &&
+        data.propertyId == propertyId &&
+        isValidString(data.ownerUid, 1, 128) &&
+        isValidString(data.thumbUrl, 1, 1000) &&
+        isValidString(data.mediumUrl, 1, 1000) &&
+        isValidString(data.largeUrl, 1, 1000) &&
+        isValidString(data.category, 1, 50) &&
+        (!('caption' in data) || isMaxStr(data.caption, 120)) &&
+        data.order is int && data.order >= 0 && data.order <= 50 &&
+        data.isCover is bool &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidPropertyUnit(data, propertyId) {
+      return data.keys().hasAll(['propertyId', 'ownerUid', 'unitNumber', 'floorLabel', 'unitType', 'monthlyRent', 'availabilityStatus', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['propertyId', 'ownerUid', 'unitNumber', 'floorLabel', 'unitType', 'monthlyRent', 'securityDeposit', 'availabilityStatus', 'tenantPreferences', 'createdAt', 'updatedAt']) &&
+        data.propertyId == propertyId &&
+        isValidString(data.ownerUid, 1, 128) &&
+        isValidString(data.unitNumber, 1, 40) &&
+        isValidString(data.floorLabel, 1, 40) &&
+        isValidString(data.unitType, 1, 60) &&
+        isBoundedNum(data.monthlyRent, 10000000) &&
+        (!('securityDeposit' in data) || isBoundedNum(data.securityDeposit, 50000000)) &&
+        data.availabilityStatus in ['available', 'reserved', 'currently_rented', 'maintenance', 'unavailable'] &&
+        (!('tenantPreferences' in data) || isBoundedStringList(data.tenantPreferences, 20, 50)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPropertyHistory(data, propertyId) {
+      return data.keys().hasAll(['propertyId', 'actorUid', 'actorRole', 'action', 'createdAt']) &&
+        data.keys().hasOnly(['propertyId', 'actorUid', 'actorRole', 'action', 'previousStatus', 'newStatus', 'previousRent', 'newRent', 'rentalStartDate', 'expectedEndDate', 'note', 'createdAt']) &&
+        data.propertyId == propertyId &&
+        isValidString(data.actorUid, 1, 128) &&
+        data.actorRole in ['owner', 'admin', 'system'] &&
+        isValidString(data.action, 2, 60) &&
+        (!('previousStatus' in data) || isMaxStr(data.previousStatus, 40)) &&
+        (!('newStatus' in data) || isMaxStr(data.newStatus, 40)) &&
+        (!('previousRent' in data) || data.previousRent is number) &&
+        (!('newRent' in data) || data.newRent is number) &&
+        (!('rentalStartDate' in data) || isMaxStr(data.rentalStartDate, 20)) &&
+        (!('expectedEndDate' in data) || isMaxStr(data.expectedEndDate, 20)) &&
+        (!('note' in data) || isMaxStr(data.note, 500)) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidPropertyContact(data, propertyId) {
+      return data.keys().hasAll(['propertyId', 'ownerUid', 'showPhone', 'allowWhatsApp', 'allowEnquiry', 'updatedAt']) &&
+        data.keys().hasOnly(['propertyId', 'ownerUid', 'showPhone', 'allowWhatsApp', 'allowEnquiry', 'contactPhone', 'whatsappNumber', 'updatedAt']) &&
+        data.propertyId == propertyId &&
+        isValidString(data.ownerUid, 1, 128) &&
+        data.showPhone is bool &&
+        data.allowWhatsApp is bool &&
+        data.allowEnquiry is bool &&
+        (!('contactPhone' in data) || isMaxStr(data.contactPhone, 20)) &&
+        (!('whatsappNumber' in data) || isMaxStr(data.whatsappNumber, 20)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidEnquiry(data) {
+      return data.keys().hasAll(['propertyId', 'propertyTitle', 'propertyCode', 'ownerUid', 'visitorName', 'visitorPhone', 'tenantType', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['propertyId', 'propertyTitle', 'propertyCode', 'ownerUid', 'visitorName', 'visitorPhone', 'tenantType', 'occupantsCount', 'moveInDate', 'budget', 'message', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.propertyId) &&
+        isValidString(data.propertyTitle, 2, 140) &&
+        isValidString(data.propertyCode, 2, 32) &&
+        isValidString(data.ownerUid, 1, 128) &&
+        isValidString(data.visitorName, 2, 100) &&
+        isValidString(data.visitorPhone, 8, 20) &&
+        isValidString(data.tenantType, 2, 50) &&
+        (!('occupantsCount' in data) || (data.occupantsCount is int && data.occupantsCount >= 1 && data.occupantsCount <= 50)) &&
+        (!('moveInDate' in data) || isMaxStr(data.moveInDate, 20)) &&
+        (!('budget' in data) || isBoundedNum(data.budget, 10000000)) &&
+        (!('message' in data) || isMaxStr(data.message, 1000)) &&
+        data.status in ['new', 'contacted', 'interested', 'closed', 'spam'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidReport(data) {
+      return data.keys().hasAll(['propertyId', 'propertyTitle', 'propertyCode', 'reason', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['propertyId', 'propertyTitle', 'propertyCode', 'districtSlug', 'blockSlug', 'reason', 'explanation', 'status', 'resolutionNote', 'createdAt', 'updatedAt']) &&
+        isValidId(data.propertyId) &&
+        isValidString(data.propertyTitle, 2, 140) &&
+        isValidString(data.propertyCode, 2, 32) &&
+        (!('districtSlug' in data) || isMaxStr(data.districtSlug, 60)) &&
+        (!('blockSlug' in data) || isMaxStr(data.blockSlug, 80)) &&
+        isValidString(data.reason, 2, 80) &&
+        (!('explanation' in data) || isMaxStr(data.explanation, 1000)) &&
+        data.status in ['open', 'reviewing', 'resolved', 'dismissed'] &&
+        (!('resolutionNote' in data) || isMaxStr(data.resolutionNote, 500)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCustomGeography(data) {
+      return data.keys().hasAll(['districtSlug', 'localityName', 'areaType', 'status', 'updatedBy', 'updatedAt']) &&
+        data.keys().hasOnly(['districtSlug', 'blockSlug', 'localityName', 'areaType', 'pincode', 'landmarks', 'sourceName', 'sourceDate', 'status', 'updatedBy', 'updatedAt']) &&
+        isValidString(data.districtSlug, 2, 60) &&
+        (!('blockSlug' in data) || isMaxStr(data.blockSlug, 80)) &&
+        isValidString(data.localityName, 2, 120) &&
+        isValidString(data.areaType, 2, 40) &&
+        (!('pincode' in data) || isMaxStr(data.pincode, 10)) &&
+        (!('landmarks' in data) || isBoundedStringList(data.landmarks, 20, 100)) &&
+        (!('sourceName' in data) || isMaxStr(data.sourceName, 160)) &&
+        (!('sourceDate' in data) || isMaxStr(data.sourceDate, 30)) &&
+        data.status in ['active', 'archived', 'needs_review'] &&
+        isValidString(data.updatedBy, 1, 128) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPlatformSettings(data) {
+      return data.keys().hasAll(['platformName', 'maxActiveListings', 'maxPhotosPerProperty', 'maxImageSizeMb', 'listingExpiryDays', 'requireAdminApproval', 'updatedAt']) &&
+        data.keys().hasOnly(['platformName', 'maxActiveListings', 'maxPhotosPerProperty', 'maxImageSizeMb', 'listingExpiryDays', 'requireAdminApproval', 'supportEmail', 'supportPhone', 'activePropertyTypes', 'updatedAt']) &&
+        isValidString(data.platformName, 2, 80) &&
+        data.maxActiveListings is int && data.maxActiveListings >= 1 && data.maxActiveListings <= 1000 &&
+        data.maxPhotosPerProperty is int && data.maxPhotosPerProperty >= 1 && data.maxPhotosPerProperty <= 30 &&
+        data.maxImageSizeMb is int && data.maxImageSizeMb >= 1 && data.maxImageSizeMb <= 20 &&
+        data.listingExpiryDays is int && data.listingExpiryDays >= 7 && data.listingExpiryDays <= 365 &&
+        data.requireAdminApproval is bool &&
+        (!('supportEmail' in data) || isMaxStr(data.supportEmail, 120)) &&
+        (!('supportPhone' in data) || isMaxStr(data.supportPhone, 30)) &&
+        (!('activePropertyTypes' in data) || isBoundedStringList(data.activePropertyTypes, 40, 60)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['recipientUid', 'type', 'title', 'body', 'read', 'createdAt']) &&
+        data.keys().hasOnly(['recipientUid', 'type', 'title', 'body', 'propertyId', 'read', 'createdAt']) &&
+        isValidString(data.recipientUid, 1, 128) &&
+        isValidString(data.type, 2, 50) &&
+        isValidString(data.title, 2, 140) &&
+        isValidString(data.body, 2, 500) &&
+        (!('propertyId' in data) || isMaxStr(data.propertyId, 128)) &&
+        data.read is bool &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['actorUid', 'actorEmail', 'action', 'targetType', 'targetId', 'createdAt']) &&
+        data.keys().hasOnly(['actorUid', 'actorEmail', 'action', 'targetType', 'targetId', 'details', 'createdAt']) &&
+        isValidString(data.actorUid, 1, 128) &&
+        isValidString(data.actorEmail, 3, 200) &&
+        isValidString(data.action, 2, 80) &&
+        isValidString(data.targetType, 2, 60) &&
+        isValidString(data.targetId, 1, 128) &&
+        (!('details' in data) || isMaxStr(data.details, 500)) &&
+        data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(adminId) && isAdmin() && isValidAdminUser(incoming()) && incoming().uid == adminId;
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().identityVerified == false &&
+        incoming().propertyVerified == false &&
+        incoming().trustedOwner == false &&
+        incoming().suspended == false &&
+        incoming().verificationStatus == 'unverified' &&
+        incoming().activeListingsCount == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            isOwner(userId) &&
+            incoming().identityVerified == existing().identityVerified &&
+            incoming().propertyVerified == existing().propertyVerified &&
+            incoming().trustedOwner == existing().trustedOwner &&
+            incoming().suspended == existing().suspended &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName', 'mobile', 'email', 'ownerType', 'phoneVerified', 'emailVerified',
+              'verificationStatus', 'termsAcceptedAt', 'activeListingsCount', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /owner_public_profiles/{userId} {
+      allow get: if isValidId(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidOwnerPublicProfile(incoming(), userId) &&
+        incoming().identityVerified == false &&
+        incoming().propertyVerified == false &&
+        incoming().memberSince == request.time &&
+        incoming().lastActiveAt == request.time;
+      allow update: if isValidId(userId) &&
+        isValidOwnerPublicProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().memberSince == existing().memberSince &&
+        incoming().lastActiveAt == request.time && (
+          isAdmin() || (
+            isOwner(userId) &&
+            incoming().identityVerified == existing().identityVerified &&
+            incoming().propertyVerified == existing().propertyVerified &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'ownerType', 'phoneVerified', 'emailVerified', 'activeListingsCount', 'lastActiveAt'
+            ])
+          )
+        );
+      allow delete: if false;
+    }
+
+    match /owner_verifications/{verificationId} {
+      allow get: if isValidId(verificationId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(verificationId) &&
+        isSignedIn() &&
+        isValidOwnerVerification(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(verificationId) &&
+        isAdmin() &&
+        isValidOwnerVerification(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /properties/{propertyId} {
+      allow get: if isValidId(propertyId) && (
+        resource.data.status in ['published', 'rented', 'expired', 'paused'] ||
+        (request.auth != null && resource.data.ownerId == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if resource.data.status in ['published', 'rented', 'expired', 'paused'] ||
+        (request.auth != null && resource.data.ownerId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isValidId(propertyId) &&
+        request.auth != null &&
+        request.resource.data.ownerId == request.auth.uid &&
+        isValidProperty(request.resource.data) &&
+        request.resource.data.propertyVerified == false &&
+        request.resource.data.viewsCount == 0 &&
+        request.resource.data.enquiriesCount == 0 &&
+        request.resource.data.sharesCount == 0 &&
+        request.resource.data.status in ['draft', 'pending_review', 'published'] &&
+        request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time;
+      allow update: if isValidId(propertyId) &&
+        isValidProperty(request.resource.data) &&
+        request.resource.data.ownerId == resource.data.ownerId &&
+        request.resource.data.propertyCode == resource.data.propertyCode &&
+        request.resource.data.createdAt == resource.data.createdAt && (
+          (
+            request.auth != null &&
+            resource.data.ownerId == request.auth.uid &&
+            request.resource.data.propertyVerified == resource.data.propertyVerified &&
+            request.resource.data.viewsCount == resource.data.viewsCount &&
+            request.resource.data.enquiriesCount == resource.data.enquiriesCount &&
+            request.resource.data.sharesCount == resource.data.sharesCount &&
+            request.resource.data.updatedAt == request.time &&
+            request.resource.data.status in ['draft', 'pending_review', 'published', 'paused', 'rented', 'expired', 'archived', 'removed'] &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'slug', 'ownerName', 'ownerType', 'ownerBadges', 'category', 'propertyType', 'subType',
+              'title', 'description', 'districtSlug', 'districtName', 'subdivision', 'tahasil',
+              'blockSlug', 'blockName', 'ulbName', 'locality', 'address', 'landmark', 'pincode', 'locationPrivacy',
+              'approxLat', 'approxLng', 'monthlyRent', 'securityDeposit', 'maintenanceCharge',
+              'estimatedMonthlyCost', 'electricityArrangement', 'waterCharge', 'brokerageApplicable',
+              'brokerageAmount', 'availableFrom', 'minRentalPeriodMonths', 'preferredDurationMonths',
+              'floorLabel', 'totalFloors', 'propertyAge', 'furnishingStatus', 'furnishingItems',
+              'bedrooms', 'bathrooms', 'balconies', 'bhkLabel', 'areaSqFt', 'areaUnit',
+              'facing', 'roadWidthFt', 'parkingType', 'amenities', 'tenantPreferences',
+              'rules', 'pgDetails', 'commercialDetails', 'multiUnitEnabled', 'unitsCount',
+              'images', 'video', 'coverPhotoThumb', 'photoCount', 'videoUrl', 'contactPreferences',
+              'status', 'availabilityStatus', 'flaggedDuplicate', 'lastConfirmedAvailableAt', 'expiresAt', 'updatedAt'
+            ])
+          ) ||
+          isAdmin() ||
+          (
+            resource.data.status in ['published', 'rented'] &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['viewsCount']) &&
+            request.resource.data.viewsCount == resource.data.viewsCount + 1
+          ) || (
+            resource.data.status in ['published', 'rented'] &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sharesCount']) &&
+            request.resource.data.sharesCount == resource.data.sharesCount + 1
+          ) || (
+            resource.data.status in ['published'] &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['enquiriesCount']) &&
+            request.resource.data.enquiriesCount == resource.data.enquiriesCount + 1
+          )
+        );
+      allow delete: if isValidId(propertyId) && (
+        isAdmin() || (request.auth != null && resource.data.ownerId == request.auth.uid)
+      );
+
+      match /photos/{photoId} {
+        allow get: if isValidId(propertyId) && isValidId(photoId) && (
+          get(/databases/$(database)/documents/properties/$(propertyId)).data.status in ['published', 'rented', 'expired', 'paused'] ||
+          isParentPropertyOwner(propertyId) ||
+          isAdmin()
+        );
+        allow list: if isValidId(propertyId) && (
+          get(/databases/$(database)/documents/properties/$(propertyId)).data.status in ['published', 'rented', 'expired', 'paused'] ||
+          isParentPropertyOwner(propertyId) ||
+          isAdmin()
+        );
+        allow create: if isValidId(propertyId) && isValidId(photoId) &&
+          isSignedIn() &&
+          isValidPropertyPhoto(incoming(), propertyId) &&
+          incoming().createdAt == request.time &&
+          (isAdmin() || (
+            incoming().ownerUid == request.auth.uid &&
+            isParentPropertyOwner(propertyId)
+          ));
+        allow update: if isValidId(propertyId) && isValidId(photoId) &&
+          isSignedIn() &&
+          isValidPropertyPhoto(incoming(), propertyId) &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().createdAt == existing().createdAt &&
+          (isAdmin() || (
+            isOwner(existing().ownerUid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['order', 'isCover', 'category', 'caption'])
+          ));
+        allow delete: if isValidId(propertyId) && isValidId(photoId) && (
+          isAdmin() || isOwner(existing().ownerUid) || isParentPropertyOwner(propertyId)
+        );
+      }
+
+      match /units/{unitId} {
+        allow get, list: if isValidId(propertyId) && (
+          get(/databases/$(database)/documents/properties/$(propertyId)).data.status in ['published', 'rented', 'expired', 'paused'] ||
+          isParentPropertyOwner(propertyId) ||
+          isAdmin()
+        );
+        allow create: if isValidId(propertyId) && isValidId(unitId) &&
+          isSignedIn() &&
+          isValidPropertyUnit(incoming(), propertyId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          (isAdmin() || (
+            incoming().ownerUid == request.auth.uid &&
+            isParentPropertyOwner(propertyId)
+          ));
+        allow update: if isValidId(propertyId) && isValidId(unitId) &&
+          isSignedIn() &&
+          isValidPropertyUnit(incoming(), propertyId) &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (isAdmin() || isOwner(existing().ownerUid));
+        allow delete: if isValidId(propertyId) && isValidId(unitId) && (
+          isAdmin() || isOwner(existing().ownerUid) || isParentPropertyOwner(propertyId)
+        );
+      }
+
+      match /history/{historyId} {
+        allow get, list: if isValidId(propertyId) && isSignedIn() && (
+          isParentPropertyOwner(propertyId) ||
+          isAdmin()
+        );
+        allow create: if isValidId(propertyId) && isValidId(historyId) &&
+          isSignedIn() &&
+          isValidPropertyHistory(incoming(), propertyId) &&
+          incoming().actorUid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          (isAdmin() || (
+            incoming().actorRole == 'owner' &&
+            isParentPropertyOwner(propertyId)
+          ));
+        allow update, delete: if false;
+      }
+    }
+
+    match /property_contacts/{propertyId} {
+      allow get: if isValidId(propertyId) && (
+        existing().showPhone == true ||
+        existing().allowWhatsApp == true ||
+        (isSignedIn() && existing().ownerUid == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if false;
+      allow create: if isValidId(propertyId) &&
+        isSignedIn() &&
+        isValidPropertyContact(incoming(), propertyId) &&
+        incoming().updatedAt == request.time &&
+        (isAdmin() || (
+          incoming().ownerUid == request.auth.uid &&
+          exists(/databases/$(database)/documents/properties/$(propertyId)) &&
+          isParentPropertyOwner(propertyId)
+        ));
+      allow update: if isValidId(propertyId) &&
+        isSignedIn() &&
+        isValidPropertyContact(incoming(), propertyId) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().updatedAt == request.time &&
+        (isAdmin() || isOwner(existing().ownerUid));
+      allow delete: if isValidId(propertyId) && (isAdmin() || isOwner(existing().ownerUid));
+    }
+
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(enquiryId) &&
+        isValidEnquiry(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/properties/$(incoming().propertyId)) &&
+        get(/databases/$(database)/documents/properties/$(incoming().propertyId)).data.ownerId == incoming().ownerUid;
+      allow update: if isValidId(enquiryId) &&
+        isSignedIn() &&
+        isValidEnquiry(incoming()) &&
+        incoming().propertyId == existing().propertyId &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            isOwner(existing().ownerUid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(enquiryId) && isAdmin();
+    }
+
+    match /reports/{reportId} {
+      allow get: if isValidId(reportId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(reportId) &&
+        isValidReport(incoming()) &&
+        incoming().status == 'open' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/properties/$(incoming().propertyId));
+      allow update: if isValidId(reportId) &&
+        isAdmin() &&
+        isValidReport(incoming()) &&
+        incoming().propertyId == existing().propertyId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /geography_custom/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if resource.data.status == 'active' || isAdmin();
+      allow create, update: if isValidId(docId) && isAdmin() && isValidCustomGeography(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(docId) && isAdmin();
+    }
+
+    match /platform_settings/{docId} {
+      allow get: if isValidId(docId) && (docId == 'public' || isAdmin());
+      allow list: if false;
+      allow create, update: if isValidId(docId) && isAdmin() && isValidPlatformSettings(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow get: if isValidId(notificationId) && isSignedIn() && (existing().recipientUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.recipientUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(notificationId) && isAdmin() && isValidNotification(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(notificationId) &&
+        isSignedIn() &&
+        isValidNotification(incoming()) &&
+        incoming().recipientUid == existing().recipientUid &&
+        incoming().createdAt == existing().createdAt && (
+          isAdmin() || (
+            isOwner(existing().recipientUid) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['read'])
+          )
+        );
+      allow delete: if isValidId(notificationId) && (isAdmin() || isOwner(existing().recipientUid));
+    }
+
+    match /audit_logs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming()) && incoming().actorUid == request.auth.uid && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

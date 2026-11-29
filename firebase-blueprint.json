@@ -1,0 +1,405 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized marketplace administrator or moderator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "moderator", "support"] },
+        "addedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private property owner account profile including verified contact details.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobile": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 200 },
+        "ownerType": { "type": "string", "enum": ["Individual Owner", "Family Owner", "Company", "Institution", "Property Manager"] },
+        "phoneVerified": { "type": "boolean" },
+        "emailVerified": { "type": "boolean" },
+        "identityVerified": { "type": "boolean" },
+        "propertyVerified": { "type": "boolean" },
+        "trustedOwner": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["unverified", "pending", "approved", "rejected", "needs_changes"] },
+        "termsAcceptedAt": { "type": "string", "format": "date-time" },
+        "activeListingsCount": { "type": "integer" },
+        "suspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "ownerType", "phoneVerified", "emailVerified", "identityVerified", "propertyVerified", "trustedOwner", "verificationStatus", "activeListingsCount", "suspended", "createdAt", "updatedAt"]
+    },
+    "OwnerPublicProfile": {
+      "title": "OwnerPublicProfile",
+      "description": "Publicly visible non-PII summary of a property owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ownerType": { "type": "string", "enum": ["Individual Owner", "Family Owner", "Company", "Institution", "Property Manager"] },
+        "phoneVerified": { "type": "boolean" },
+        "emailVerified": { "type": "boolean" },
+        "identityVerified": { "type": "boolean" },
+        "propertyVerified": { "type": "boolean" },
+        "activeListingsCount": { "type": "integer" },
+        "memberSince": { "type": "string", "format": "date-time" },
+        "lastActiveAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "ownerType", "phoneVerified", "emailVerified", "identityVerified", "propertyVerified", "activeListingsCount", "memberSince", "lastActiveAt"]
+    },
+    "OwnerVerification": {
+      "title": "OwnerVerification",
+      "description": "Private owner identity and property ownership verification submission.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "idType": { "type": "string", "enum": ["Aadhaar (Masked)", "PAN", "Passport", "Voter ID", "Driving License", "Other Govt ID"] },
+        "idLastFour": { "type": "string", "maxLength": 12 },
+        "documentUrl": { "type": "string", "maxLength": 500 },
+        "ownershipProofUrl": { "type": "string", "maxLength": 500 },
+        "note": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "needs_changes"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "ownerName", "idType", "status", "createdAt", "updatedAt"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Rental property listing across Odisha.",
+      "type": "object",
+      "properties": {
+        "propertyCode": { "type": "string", "maxLength": 32 },
+        "slug": { "type": "string", "maxLength": 180 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "ownerType": { "type": "string", "maxLength": 40 },
+        "ownerBadges": { "type": "array" },
+        "category": { "type": "string", "enum": ["residential", "commercial", "other"] },
+        "propertyType": { "type": "string", "maxLength": 60 },
+        "subType": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "minLength": 5, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "districtSlug": { "type": "string", "maxLength": 60 },
+        "districtName": { "type": "string", "maxLength": 60 },
+        "subdivision": { "type": "string", "maxLength": 80 },
+        "tahasil": { "type": "string", "maxLength": 80 },
+        "blockSlug": { "type": "string", "maxLength": 80 },
+        "blockName": { "type": "string", "maxLength": 80 },
+        "ulbName": { "type": "string", "maxLength": 100 },
+        "locality": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "landmark": { "type": "string", "maxLength": 160 },
+        "pincode": { "type": "string", "maxLength": 10 },
+        "locationPrivacy": { "type": "string", "enum": ["approximate", "exact_after_contact"] },
+        "approxLat": { "type": "number" },
+        "approxLng": { "type": "number" },
+        "monthlyRent": { "type": "number" },
+        "securityDeposit": { "type": "number" },
+        "maintenanceCharge": { "type": "number" },
+        "estimatedMonthlyCost": { "type": "number" },
+        "electricityArrangement": { "type": "string", "enum": ["Included", "Separate Meter", "Actual Usage", "Fixed Charge"] },
+        "waterCharge": { "type": "string", "enum": ["Included", "Separate", "Fixed"] },
+        "brokerageApplicable": { "type": "boolean" },
+        "brokerageAmount": { "type": "number" },
+        "availableFrom": { "type": "string", "maxLength": 20 },
+        "minRentalPeriodMonths": { "type": "integer" },
+        "preferredDurationMonths": { "type": "integer" },
+        "floorLabel": { "type": "string", "maxLength": 40 },
+        "totalFloors": { "type": "integer" },
+        "propertyAge": { "type": "string", "maxLength": 40 },
+        "furnishingStatus": { "type": "string", "enum": ["Unfurnished", "Semi-Furnished", "Fully Furnished"] },
+        "furnishingItems": { "type": "array" },
+        "bedrooms": { "type": "integer" },
+        "bathrooms": { "type": "integer" },
+        "balconies": { "type": "integer" },
+        "bhkLabel": { "type": "string", "maxLength": 20 },
+        "areaSqFt": { "type": "number" },
+        "areaUnit": { "type": "string", "maxLength": 20 },
+        "facing": { "type": "string", "maxLength": 30 },
+        "roadWidthFt": { "type": "number" },
+        "parkingType": { "type": "string", "maxLength": 60 },
+        "amenities": { "type": "array" },
+        "tenantPreferences": { "type": "array" },
+        "rules": { "type": "object" },
+        "pgDetails": { "type": "object" },
+        "commercialDetails": { "type": "object" },
+        "multiUnitEnabled": { "type": "boolean" },
+        "unitsCount": { "type": "integer" },
+        "images": { "type": "array" },
+        "video": { "type": "object" },
+        "coverPhotoThumb": { "type": "string", "maxLength": 1000 },
+        "photoCount": { "type": "integer" },
+        "videoUrl": { "type": "string", "maxLength": 1000 },
+        "contactPreferences": { "type": "object" },
+        "status": { "type": "string", "enum": ["draft", "pending_review", "published", "paused", "rented", "expired", "archived", "rejected", "removed"] },
+        "availabilityStatus": { "type": "string", "enum": ["available", "available_soon", "currently_rented", "temporarily_unavailable", "under_review", "expired", "removed"] },
+        "propertyVerified": { "type": "boolean" },
+        "flaggedDuplicate": { "type": "boolean" },
+        "moderationNote": { "type": "string", "maxLength": 500 },
+        "viewsCount": { "type": "integer" },
+        "enquiriesCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "lastConfirmedAvailableAt": { "type": "string", "format": "date-time" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyCode", "slug", "ownerId", "ownerName", "category", "propertyType", "title", "districtSlug", "districtName", "locality", "monthlyRent", "securityDeposit", "maintenanceCharge", "estimatedMonthlyCost", "furnishingStatus", "status", "availabilityStatus", "propertyVerified", "viewsCount", "enquiriesCount", "sharesCount", "createdAt", "updatedAt"]
+    },
+    "PropertyPhoto": {
+      "title": "PropertyPhoto",
+      "description": "Uploaded and optimized photo variant metadata for a property.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "thumbUrl": { "type": "string", "maxLength": 1000 },
+        "mediumUrl": { "type": "string", "maxLength": 1000 },
+        "largeUrl": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "maxLength": 50 },
+        "caption": { "type": "string", "maxLength": 120 },
+        "order": { "type": "integer" },
+        "isCover": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "ownerUid", "thumbUrl", "mediumUrl", "largeUrl", "category", "order", "isCover", "createdAt"]
+    },
+    "PropertyUnit": {
+      "title": "PropertyUnit",
+      "description": "Rentable individual unit in a multi-unit property.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "unitNumber": { "type": "string", "maxLength": 40 },
+        "floorLabel": { "type": "string", "maxLength": 40 },
+        "unitType": { "type": "string", "maxLength": 60 },
+        "monthlyRent": { "type": "number" },
+        "securityDeposit": { "type": "number" },
+        "availabilityStatus": { "type": "string", "enum": ["available", "reserved", "currently_rented", "maintenance", "unavailable"] },
+        "tenantPreferences": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "ownerUid", "unitNumber", "floorLabel", "unitType", "monthlyRent", "availabilityStatus", "createdAt", "updatedAt"]
+    },
+    "PropertyHistory": {
+      "title": "PropertyHistory",
+      "description": "Immutable rental and status change history record.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorRole": { "type": "string", "enum": ["owner", "admin", "system"] },
+        "action": { "type": "string", "maxLength": 60 },
+        "previousStatus": { "type": "string", "maxLength": 40 },
+        "newStatus": { "type": "string", "maxLength": 40 },
+        "previousRent": { "type": "number" },
+        "newRent": { "type": "number" },
+        "rentalStartDate": { "type": "string", "maxLength": 20 },
+        "expectedEndDate": { "type": "string", "maxLength": 20 },
+        "note": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "actorUid", "actorRole", "action", "createdAt"]
+    },
+    "PropertyContact": {
+      "title": "PropertyContact",
+      "description": "Protected owner contact details retrieved only upon explicit visitor contact intent.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "showPhone": { "type": "boolean" },
+        "allowWhatsApp": { "type": "boolean" },
+        "allowEnquiry": { "type": "boolean" },
+        "contactPhone": { "type": "string", "maxLength": 20 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "ownerUid", "showPhone", "allowWhatsApp", "allowEnquiry", "updatedAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Renter enquiry submitted without requiring a renter account.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "propertyTitle": { "type": "string", "maxLength": 140 },
+        "propertyCode": { "type": "string", "maxLength": 32 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "visitorName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "visitorPhone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "tenantType": { "type": "string", "maxLength": 50 },
+        "occupantsCount": { "type": "integer" },
+        "moveInDate": { "type": "string", "maxLength": 20 },
+        "budget": { "type": "number" },
+        "message": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["new", "contacted", "interested", "closed", "spam"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "propertyTitle", "propertyCode", "ownerUid", "visitorName", "visitorPhone", "tenantType", "status", "createdAt", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Suspicious or inaccurate listing report submitted by a visitor.",
+      "type": "object",
+      "properties": {
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "propertyTitle": { "type": "string", "maxLength": 140 },
+        "propertyCode": { "type": "string", "maxLength": 32 },
+        "districtSlug": { "type": "string", "maxLength": 60 },
+        "blockSlug": { "type": "string", "maxLength": 80 },
+        "reason": { "type": "string", "maxLength": 80 },
+        "explanation": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["open", "reviewing", "resolved", "dismissed"] },
+        "resolutionNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["propertyId", "propertyTitle", "propertyCode", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "CustomGeography": {
+      "title": "CustomGeography",
+      "description": "Admin-managed locality, ULB, or boundary update for Odisha geography.",
+      "type": "object",
+      "properties": {
+        "districtSlug": { "type": "string", "maxLength": 60 },
+        "blockSlug": { "type": "string", "maxLength": 80 },
+        "localityName": { "type": "string", "maxLength": 120 },
+        "areaType": { "type": "string", "maxLength": 40 },
+        "pincode": { "type": "string", "maxLength": 10 },
+        "landmarks": { "type": "array" },
+        "sourceName": { "type": "string", "maxLength": 160 },
+        "sourceDate": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["active", "archived", "needs_review"] },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["districtSlug", "localityName", "areaType", "status", "updatedBy", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Global marketplace configuration managed by administrators.",
+      "type": "object",
+      "properties": {
+        "platformName": { "type": "string", "maxLength": 80 },
+        "maxActiveListings": { "type": "integer" },
+        "maxPhotosPerProperty": { "type": "integer" },
+        "maxImageSizeMb": { "type": "integer" },
+        "listingExpiryDays": { "type": "integer" },
+        "requireAdminApproval": { "type": "boolean" },
+        "supportEmail": { "type": "string", "maxLength": 120 },
+        "supportPhone": { "type": "string", "maxLength": 30 },
+        "activePropertyTypes": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platformName", "maxActiveListings", "maxPhotosPerProperty", "maxImageSizeMb", "listingExpiryDays", "requireAdminApproval", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Owner system notification.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "maxLength": 50 },
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 500 },
+        "propertyId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "type", "title", "body", "read", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin moderation and governance log.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "targetId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Administrator role assignments."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private owner profile and PII."
+    },
+    "/owner_public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/OwnerPublicProfile" },
+      "description": "Non-PII public owner badge and activity profile."
+    },
+    "/owner_verifications/{verificationId}": {
+      "schema": { "$ref": "#/entities/OwnerVerification" },
+      "description": "Private owner verification submissions."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Public and owner rental property listings."
+    },
+    "/properties/{propertyId}/photos/{photoId}": {
+      "schema": { "$ref": "#/entities/PropertyPhoto" },
+      "description": "Optimized property photos."
+    },
+    "/properties/{propertyId}/units/{unitId}": {
+      "schema": { "$ref": "#/entities/PropertyUnit" },
+      "description": "Multi-unit rentable inventory."
+    },
+    "/properties/{propertyId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/PropertyHistory" },
+      "description": "Immutable rental and status change history."
+    },
+    "/property_contacts/{propertyId}": {
+      "schema": { "$ref": "#/entities/PropertyContact" },
+      "description": "Protected owner phone and WhatsApp contact document."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Visitor property enquiries."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Suspicious listing reports."
+    },
+    "/geography_custom/{docId}": {
+      "schema": { "$ref": "#/entities/CustomGeography" },
+      "description": "Admin-managed localities and geography overrides."
+    },
+    "/platform_settings/{docId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Marketplace-wide configuration."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Owner notifications."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit log."
+    }
+  }
+}

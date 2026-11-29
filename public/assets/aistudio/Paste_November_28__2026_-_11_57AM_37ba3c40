@@ -1,0 +1,5310 @@
+# BUILD A REAL ODISHA-WIDE RENTAL PROPERTY MARKETPLACE
+
+Build a complete, production-ready rental property marketplace focused specifically on Odisha, India.
+
+This is NOT a demo.
+This is NOT a school project.
+This is NOT a fake-data showcase.
+This is NOT a simple CRUD application.
+This is NOT an AI-looking template.
+
+I want to build this as a real public platform that real property owners can use to publish genuine rental properties and real people can use to find homes, rooms, flats, houses, PGs, shops and other rental spaces across Odisha.
+
+The application must be beautiful, trustworthy, fast, mobile-friendly, searchable, scalable and commercially presentable.
+
+The product should feel like a serious Indian property marketplace, but with a strong Odisha-first identity.
+
+Do NOT copy the design, branding, wording, layout, logo, images or proprietary UI of existing property websites.
+
+Study the general strengths of existing property platforms, but create an original product and visual identity.
+
+==================================================
+1. PRODUCT CONCEPT
+==================================================
+
+Build an Odisha rental discovery platform.
+
+Core concept:
+
+OWNER
+→ creates account
+→ verifies account
+→ creates property listing
+→ uploads real property photos
+→ enters property details
+→ selects Odisha location
+→ sets rent/deposit
+→ selects who can rent
+→ publishes listing
+→ receives enquiries
+→ marks property rented when no longer available
+
+RENTER / VISITOR
+→ opens website
+→ does NOT need an account
+→ searches location
+→ selects district
+→ selects block / town / locality
+→ filters property
+→ views photos
+→ checks rent and facilities
+→ checks availability
+→ views owner verification status
+→ contacts owner
+→ shares property
+→ can report suspicious listing
+
+Only property owners need an account to publish and manage properties.
+
+Do NOT require visitors to register just to browse.
+
+==================================================
+2. BRANDING
+==================================================
+
+Create a strong, original Odisha-focused brand.
+
+Use a professional brand name that is not confusingly similar to existing rental platforms.
+
+Preferred working name:
+
+"GharSetu Odisha"
+
+Tagline:
+
+"Find a Place. Make It Home."
+
+If the project already has a confirmed brand name, preserve that name instead.
+
+The brand should feel:
+
+- Indian
+- Odisha-focused
+- trustworthy
+- modern
+- professional
+- local
+- memorable
+- commercially valuable
+
+Do NOT use a generic "AI Property" style name.
+
+==================================================
+3. CORE DIFFERENTIATOR
+==================================================
+
+The major differentiator is:
+
+"Rental discovery across Odisha, organized from District → Block/Town → Locality."
+
+Do not make the application feel limited to Bhubaneswar and Cuttack.
+
+It must be architected for the whole state.
+
+Support:
+
+30 Odisha districts
+
+314 official blocks
+
+Urban local bodies
+
+Towns
+
+Municipalities
+
+NACs
+
+Localities
+
+Areas
+
+Landmarks
+
+PIN codes
+
+The geographic hierarchy must be database-driven.
+
+Do not hard-code location names inside UI components.
+
+==================================================
+4. OFFICIAL ODISHA GEOGRAPHY
+==================================================
+
+Use official Odisha administrative data as the source of truth.
+
+The application must support the current official Odisha structure.
+
+Current official state information identifies:
+
+30 districts
+58 subdivisions
+317 tahasils
+314 blocks
+
+Create a proper geography database.
+
+Hierarchy:
+
+State
+→ District
+→ Subdivision
+→ Tahasil
+→ Block
+→ Gram Panchayat / Urban Local Body where applicable
+→ Town / Locality / Area
+→ PIN code
+
+Important:
+
+Do not invent districts.
+Do not invent blocks.
+Do not invent administrative areas.
+
+Use verified Odisha government administrative datasets when populating the master geography database.
+
+If an administrative boundary/name changes in the future, the geography table must be updateable by administrators without rewriting application code.
+
+Initial district list:
+
+1. Angul
+2. Balangir
+3. Balasore
+4. Bargarh
+5. Bhadrak
+6. Boudh
+7. Cuttack
+8. Deogarh
+9. Dhenkanal
+10. Gajapati
+11. Ganjam
+12. Jagatsinghpur
+13. Jajpur
+14. Jharsuguda
+15. Kalahandi
+16. Kandhamal
+17. Kendrapara
+18. Keonjhar
+19. Khordha
+20. Koraput
+21. Malkangiri
+22. Mayurbhanj
+23. Nabarangpur
+24. Nayagarh
+25. Nuapada
+26. Puri
+27. Rayagada
+28. Sambalpur
+29. Subarnapur
+30. Sundargarh
+
+Do not automatically populate fake properties in these districts.
+
+The geography can exist even when there are zero listings.
+
+==================================================
+5. IMPORTANT: BLOCK-BASED SEARCH
+==================================================
+
+The user must be able to search:
+
+Odisha
+→ District
+→ Block
+→ Locality
+
+Example workflow:
+
+Select District:
+Cuttack
+
+Then show relevant locations.
+
+Select Block:
+Cuttack Sadar
+
+Then:
+
+Select Locality / Area
+
+Then show available properties.
+
+Do the same for every district.
+
+Do not make block selection mandatory for urban areas if the selected location uses another valid administrative structure.
+
+The system must support both rural and urban rental discovery.
+
+==================================================
+6. URBAN + RURAL SUPPORT
+==================================================
+
+This is critical.
+
+Do not build a platform that assumes every rental property is inside a city.
+
+Support:
+
+Cities
+Towns
+Municipalities
+NACs
+Blocks
+Villages
+Localities
+Industrial areas
+University areas
+Hospital areas
+Market areas
+Highway-side areas
+Residential neighborhoods
+
+For urban listings, allow:
+
+District
+→ ULB
+→ Town
+→ Locality
+
+For rural listings:
+
+District
+→ Tahasil
+→ Block
+→ Gram Panchayat / locality
+→ Village
+
+The system must support both.
+
+==================================================
+7. USER TYPES
+==================================================
+
+There are two primary public experiences:
+
+1. PROPERTY OWNER
+2. PROPERTY SEEKER / VISITOR
+
+PROPERTY SEEKER:
+
+No account required.
+
+OWNER:
+
+Account required.
+
+Optional future accounts:
+
+- Verified property manager
+- Broker/agency, if later enabled
+- Admin
+- Moderator
+
+Do NOT force renters to create accounts.
+
+==================================================
+8. OWNER ACCOUNT
+==================================================
+
+Owner registration should be simple.
+
+Required:
+
+- Full name
+- Mobile number
+- Email optional
+- Password
+- OTP verification
+- Terms acceptance
+
+Owner profile:
+
+- Name
+- Profile photo optional
+- Mobile verification status
+- Email verification status
+- Owner type
+- Number of active listings
+- Member since
+- Verification status
+
+Owner types:
+
+- Individual Owner
+- Family Owner
+- Company
+- Institution
+- Property Manager
+
+Do not claim identity verification unless actual verification has happened.
+
+==================================================
+9. OWNER VERIFICATION
+==================================================
+
+Create a verification framework.
+
+Verification levels:
+
+Phone Verified
+
+Email Verified
+
+Identity Verified
+
+Property Verified
+
+Trusted Owner
+
+Do not automatically call every owner "Verified".
+
+Verification must represent actual completed checks.
+
+Allow administrators to review verification documents if identity verification is implemented.
+
+Show badges clearly:
+
+Phone Verified
+
+Identity Verified
+
+Property Verified
+
+Do not expose sensitive identity documents publicly.
+
+==================================================
+10. PROPERTY LISTING CREATION
+==================================================
+
+Create a beautiful multi-step property listing wizard.
+
+Step 1:
+Property type
+
+Step 2:
+Location
+
+Step 3:
+Property details
+
+Step 4:
+Rooms and layout
+
+Step 5:
+Facilities
+
+Step 6:
+Photos
+
+Step 7:
+Rent and deposit
+
+Step 8:
+Tenant preferences
+
+Step 9:
+Availability
+
+Step 10:
+Owner contact preferences
+
+Step 11:
+Preview
+
+Step 12:
+Publish
+
+Do not make one giant form.
+
+==================================================
+11. PROPERTY TYPES
+==================================================
+
+Support:
+
+Residential:
+
+- Independent House
+- Apartment / Flat
+- Builder Floor
+- Room
+- Single Room
+- Shared Room
+- PG
+- Hostel / Accommodation
+- Studio
+- 1 RK
+- Villa
+- Duplex
+- Portion of House
+
+Commercial:
+
+- Shop
+- Office
+- Showroom
+- Warehouse
+- Godown
+- Commercial Space
+
+Other:
+
+- Land / Plot for Rent
+- Parking Space
+
+Do not show irrelevant categories where inappropriate.
+
+Allow administrators to activate/deactivate property types.
+
+==================================================
+12. BASIC PROPERTY INFORMATION
+==================================================
+
+Owner should enter:
+
+Property title
+
+Property type
+
+Property sub-type
+
+Monthly rent
+
+Security deposit
+
+Maintenance charge
+
+Electricity arrangement
+
+Water charge
+
+Available from
+
+Minimum rental period
+
+Preferred rental duration
+
+Floor
+
+Total floors
+
+Property age
+
+Furnishing status
+
+Construction status
+
+Parking
+
+Facing
+
+Road width
+
+Property size
+
+Built-up area
+
+Carpet area
+
+Land area where applicable
+
+Availability status
+
+==================================================
+13. ROOM DETAILS
+==================================================
+
+Allow detailed room configuration.
+
+Fields:
+
+Bedrooms
+
+Bathrooms
+
+Balconies
+
+Living room
+
+Dining room
+
+Kitchen
+
+Study room
+
+Puja room
+
+Store room
+
+Utility room
+
+Servant room
+
+Parking spaces
+
+Other rooms
+
+Do not assume every property has bedrooms.
+
+For rooms/PGs support:
+
+Bed count
+
+Single bed
+
+Double bed
+
+Shared bed
+
+Attached bathroom
+
+Common bathroom
+
+AC
+
+Fan
+
+Cupboard
+
+Study table
+
+Mattress
+
+Wi-Fi
+
+Meals
+
+Laundry
+
+Housekeeping
+
+==================================================
+14. FLOOR DETAILS
+==================================================
+
+Owner must be able to specify:
+
+Ground Floor
+
+1st Floor
+
+2nd Floor
+
+3rd Floor
+
+etc.
+
+Also:
+
+Total building floors
+
+Lift available
+
+Stairs
+
+Terrace access
+
+Floor-specific details
+
+For independent houses:
+
+Ground
+First
+Second
+etc.
+
+Do not restrict the number of floors unnecessarily.
+
+==================================================
+15. FURNISHING
+==================================================
+
+Options:
+
+Unfurnished
+
+Semi-Furnished
+
+Fully Furnished
+
+Allow owner to specify included items.
+
+Examples:
+
+Bed
+
+Mattress
+
+Wardrobe
+
+Sofa
+
+Dining table
+
+Dining chairs
+
+TV unit
+
+TV
+
+Refrigerator
+
+Washing machine
+
+AC
+
+Geyser
+
+Fan
+
+Lights
+
+Curtains
+
+Kitchen cabinets
+
+Gas connection
+
+Water purifier
+
+Study table
+
+==================================================
+16. AMENITIES
+==================================================
+
+Create configurable amenities.
+
+Residential:
+
+- 24/7 Water
+- Electricity
+- Power Backup
+- Lift
+- Parking
+- CCTV
+- Security
+- Wi-Fi
+- Gas Connection
+- Balcony
+- Terrace
+- Garden
+- Play Area
+- Gym
+- Swimming Pool
+- Geyser
+- AC
+- Refrigerator
+- Washing Machine
+- Kitchen
+- Modular Kitchen
+- Furnished
+- Semi-Furnished
+- Pet Friendly
+- Visitor Parking
+
+Commercial:
+
+- Parking
+- Washroom
+- Power Backup
+- Water
+- Internet
+- Lift
+- Security
+- CCTV
+- Loading Area
+- Frontage
+- Signboard Space
+- Storage
+
+Do not show irrelevant amenities for every property type.
+
+==================================================
+17. TENANT PREFERENCE
+==================================================
+
+This is one of the most important features.
+
+Owner should choose who can rent.
+
+Options:
+
+- Family
+- Bachelor
+- Male Bachelor
+- Female Bachelor
+- Working Professional
+- Student
+- Couple
+- Married Couple
+- Company / Corporate
+- Shopkeeper
+- Business
+- Office Use
+- Commercial Use
+- Any Suitable Tenant
+
+Allow multiple selections.
+
+Do not use discriminatory or unlawful categories.
+
+Allow owner to add reasonable property-use preferences while keeping the platform compliant with applicable law.
+
+==================================================
+18. RENT DETAILS
+==================================================
+
+Owner enters:
+
+Monthly rent
+
+Security deposit
+
+Maintenance
+
+Advance
+
+Brokerage if applicable
+
+Other charges
+
+Electricity:
+
+Included
+Separate meter
+Actual usage
+Fixed charge
+
+Water:
+
+Included
+Separate
+Fixed
+
+Do not hide additional charges.
+
+Show users a transparent estimated monthly cost.
+
+==================================================
+19. RENT CALCULATION
+==================================================
+
+Property card should clearly show:
+
+₹12,000 / month
+
+Deposit:
+₹24,000
+
+Maintenance:
+₹1,000
+
+Estimated monthly cost:
+₹13,000
+
+Do not calculate fake values.
+
+Use actual listing data.
+
+==================================================
+20. PHOTOS
+==================================================
+
+Photos are extremely important.
+
+Owner must be able to upload multiple photos.
+
+Allow:
+
+- Cover photo
+- Exterior
+- Living room
+- Bedroom
+- Bathroom
+- Kitchen
+- Balcony
+- Parking
+- Building entrance
+- Nearby road
+- Other relevant photos
+
+Allow at least 10–20 photos per listing depending on storage plan.
+
+Allow:
+
+- Reorder photos
+- Delete photos
+- Set cover image
+- Preview
+- Compress/optimize images
+
+Do not create AI-generated property photos.
+
+Do not use stock photos as actual property photos.
+
+If an image is not uploaded, show a clean placeholder instead of fake property imagery.
+
+==================================================
+21. PHOTO QUALITY
+==================================================
+
+Automatically optimize uploaded images.
+
+Generate:
+
+- Thumbnail
+- Medium
+- Large
+
+Use responsive images.
+
+Do not destroy image quality.
+
+Protect storage costs through image compression.
+
+==================================================
+22. PROPERTY VIDEO
+==================================================
+
+Optional:
+
+Allow owner to upload a short property video.
+
+Do not require video.
+
+Video must be associated with the listing.
+
+==================================================
+23. LOCATION
+==================================================
+
+Owner must select location from structured data.
+
+Required:
+
+District
+
+Then:
+
+Subdivision/Tahasil where applicable
+
+Block / ULB
+
+Locality
+
+PIN code
+
+Address
+
+Landmark
+
+Location description
+
+Do not require the owner to expose their exact private residential address publicly.
+
+==================================================
+24. EXACT LOCATION PRIVACY
+==================================================
+
+This is important for safety.
+
+Allow owner to choose:
+
+Approximate location
+
+or
+
+Exact location visible after contact
+
+The public listing should normally show an approximate map area rather than exposing a private home's exact coordinates unnecessarily.
+
+Use map pin offset / approximate location where appropriate.
+
+Never expose private owner information without permission.
+
+==================================================
+25. MAP
+==================================================
+
+Create map-based discovery.
+
+Users can:
+
+- Search location
+- View property area
+- See listings on map
+- Open listing
+- Return to list
+
+Use a map provider with a proper production API.
+
+Do not use a fake map.
+
+If a paid map API is not configured, provide a graceful fallback to location text rather than a fake map.
+
+==================================================
+26. PROPERTY CARD
+==================================================
+
+Create beautiful property cards.
+
+Card should show:
+
+Large cover photo
+
+Verified badge if genuinely verified
+
+Property type
+
+Title
+
+Location
+
+Rent
+
+Deposit
+
+Bedrooms
+
+Bathrooms
+
+Area
+
+Furnishing
+
+Available from
+
+Tenant preference
+
+Owner listing badge
+
+Availability
+
+Save button
+
+Share button
+
+View Details
+
+The card should be visually premium.
+
+Do not overcrowd it.
+
+==================================================
+27. PROPERTY DETAIL PAGE
+==================================================
+
+Create a beautiful property detail page.
+
+Top:
+
+Large image gallery
+
+Property title
+
+Location
+
+Rent
+
+Availability
+
+Verification badges
+
+Contact Owner button
+
+Share button
+
+Save button
+
+Then:
+
+Overview
+
+Property details
+
+Room details
+
+Amenities
+
+Furnishing
+
+Floor information
+
+Tenant preferences
+
+Rent details
+
+Nearby landmarks
+
+Location/map
+
+Owner information
+
+Safety information
+
+Report listing
+
+Similar properties
+
+Do not show sensitive owner information unnecessarily.
+
+==================================================
+28. PROPERTY GALLERY
+==================================================
+
+Make the gallery visually impressive.
+
+Desktop:
+
+Large primary image
++
+smaller supporting images
+
+Mobile:
+
+Swipe gallery
+
+Full-screen image viewer
+
+Image count
+
+Zoom where appropriate
+
+Do not make the page feel like a simple CRUD form.
+
+==================================================
+29. AVAILABILITY
+==================================================
+
+Every property must have an availability status.
+
+Statuses:
+
+Available
+
+Available Soon
+
+Currently Rented
+
+Temporarily Unavailable
+
+Under Review
+
+Expired
+
+Removed
+
+Owner can mark property as:
+
+RENTED
+
+When a property is rented:
+
+Immediately remove it from default available search.
+
+The property detail page should clearly show:
+
+"Currently Rented"
+
+or
+
+"Not Available"
+
+Do NOT continue showing it as available.
+
+==================================================
+30. RENTED PROPERTY BEHAVIOR
+==================================================
+
+When owner marks:
+
+Property Rented
+
+Ask:
+
+Rental start date
+
+Optional expected end date
+
+Then:
+
+- Status becomes Rented
+- Listing disappears from available search
+- Listing remains in owner's dashboard
+- Listing history is preserved
+- Previous enquiries remain associated
+- Public page may show "Currently Rented" if enabled
+- Owner can later reactivate it
+
+When owner wants to rent it again:
+
+Mark Available
+
+Set new availability date
+
+Update rent/details
+
+Publish again.
+
+Do not delete old rental history.
+
+==================================================
+31. AVAILABILITY BADGE
+==================================================
+
+Property cards should clearly show:
+
+AVAILABLE
+
+green
+
+AVAILABLE SOON
+
+amber
+
+CURRENTLY RENTED
+
+red/slate
+
+UNDER REVIEW
+
+blue
+
+Do not hide availability inside a small text line.
+
+It should be immediately visible.
+
+==================================================
+32. SEARCH
+==================================================
+
+Create a powerful search system.
+
+Search by:
+
+District
+
+Block
+
+Town
+
+Locality
+
+Area
+
+PIN code
+
+Property type
+
+Rent
+
+Bedrooms
+
+Bathrooms
+
+Furnishing
+
+Floor
+
+Tenant type
+
+Amenities
+
+Availability
+
+Owner verification
+
+Listed date
+
+Property size
+
+Commercial/residential
+
+Sort by:
+
+Newest
+
+Rent low to high
+
+Rent high to low
+
+Most relevant
+
+Recently updated
+
+Nearest location where map/location is available
+
+==================================================
+33. HOME PAGE
+==================================================
+
+Create a high-quality public homepage.
+
+Hero:
+
+"Find a place to rent anywhere in Odisha."
+
+Supporting text:
+
+"Explore homes, rooms, flats, PGs and commercial spaces from verified property owners across Odisha."
+
+Search box:
+
+Where do you want to live?
+
+Search should support:
+
+District
+Town
+Block
+Locality
+PIN
+
+CTA:
+
+Search Properties
+
+Secondary CTA:
+
+List Your Property
+
+Do NOT use fake property counters.
+
+If there are no listings:
+
+Do not say:
+
+"10,000+ properties"
+
+unless the database actually contains that number.
+
+==================================================
+34. HOME PAGE SECTIONS
+==================================================
+
+Include:
+
+Hero search
+
+Popular locations
+
+Browse by district
+
+Browse by property type
+
+Recently listed properties
+
+Verified owner listings
+
+Available homes
+
+Rooms & PG
+
+Family homes
+
+Commercial rentals
+
+How it works
+
+Why use the platform
+
+Owner CTA
+
+Safety section
+
+FAQ
+
+Footer
+
+All sections must use actual database data where data-dependent.
+
+If there is insufficient data, show a tasteful empty state or hide the data-dependent section.
+
+==================================================
+35. DISTRICT DISCOVERY
+==================================================
+
+Create a beautiful:
+
+"Explore Rentals Across Odisha"
+
+section.
+
+Show all 30 districts.
+
+Each district can show:
+
+District name
+
+Number of active listings
+
+if count > 0
+
+Otherwise:
+
+"Be the first to list"
+
+Do not fabricate counts.
+
+Click district:
+
+→ district landing page
+
+→ available properties
+
+→ block/locality filters
+
+==================================================
+36. DISTRICT PAGE
+==================================================
+
+Example structure:
+
+Cuttack Rental Properties
+
+Find homes and rental spaces across Cuttack district.
+
+Filters:
+
+Block
+Town
+Locality
+Property type
+Rent
+BHK
+Tenant type
+Amenities
+
+Then listings.
+
+Create the same architecture for every district dynamically.
+
+Do not create 30 separate hard-coded pages.
+
+Use one reusable district page template.
+
+==================================================
+37. BLOCK PAGE
+==================================================
+
+Create:
+
+"Rentals in [Block Name]"
+
+Show:
+
+Available properties
+
+Localities
+
+Property types
+
+Rent range if enough real data exists
+
+Latest listings
+
+Map
+
+Search filters
+
+No fake statistics.
+
+If zero listings:
+
+"No rental properties listed here yet."
+
+"Are you an owner? List your property."
+
+==================================================
+38. LOCALITY PAGE
+==================================================
+
+Create:
+
+"Rental Properties in [Locality]"
+
+Show:
+
+Listings
+
+Map
+
+Property type filters
+
+Rent filters
+
+Nearby localities
+
+Nearby landmarks
+
+No fake listings.
+
+==================================================
+39. OWNER DASHBOARD
+==================================================
+
+Owner dashboard must be beautiful.
+
+Show:
+
+My Properties
+
+Available
+
+Rented
+
+Under Review
+
+Drafts
+
+Views
+
+Enquiries
+
+Saved? if applicable
+
+Profile verification
+
+Recent activity
+
+Listing performance
+
+Do not fabricate analytics.
+
+If no properties:
+
+"Your property portfolio is empty."
+
+"List your first rental property."
+
+==================================================
+40. OWNER LISTING MANAGEMENT
+==================================================
+
+Owner can:
+
+Create
+
+Edit
+
+Pause
+
+Publish
+
+Unpublish
+
+Mark Rented
+
+Mark Available
+
+Duplicate listing
+
+Archive
+
+Delete where allowed
+
+Update photos
+
+Update rent
+
+Update availability
+
+Respond to enquiries
+
+Manage contact preferences
+
+==================================================
+41. LISTING STATUS
+==================================================
+
+Use:
+
+Draft
+
+Pending Review
+
+Published
+
+Paused
+
+Rented
+
+Expired
+
+Archived
+
+Rejected
+
+Removed
+
+Each status should have a clear color.
+
+==================================================
+42. ADMIN PANEL
+==================================================
+
+Create a secure admin panel.
+
+Admin can manage:
+
+Owners
+
+Properties
+
+Listings
+
+Reports
+
+Verification
+
+Districts
+
+Blocks
+
+Localities
+
+Property types
+
+Amenities
+
+Tenant preference options
+
+Reported listings
+
+Suspicious accounts
+
+Content
+
+FAQs
+
+Settings
+
+Audit logs
+
+Do not expose admin routes publicly in navigation.
+
+==================================================
+43. LISTING MODERATION
+==================================================
+
+New listings should optionally enter:
+
+Pending Review
+
+before becoming public.
+
+Admin can:
+
+Approve
+
+Reject
+
+Request Changes
+
+Suspend
+
+Remove
+
+Mark Verified
+
+Do not automatically claim verification.
+
+==================================================
+44. REPORT LISTING
+==================================================
+
+Visitors should be able to report suspicious properties.
+
+Reasons:
+
+- Fake property
+- Wrong location
+- Incorrect rent
+- Duplicate listing
+- Already rented
+- Misleading photos
+- Suspicious owner
+- Spam
+- Offensive content
+- Other
+
+Allow optional explanation.
+
+Admin can review reports.
+
+==================================================
+45. DUPLICATE LISTING DETECTION
+==================================================
+
+Try to detect duplicate listings using:
+
+Owner
+
+Phone
+
+Property location
+
+Property details
+
+Image similarity where technically appropriate
+
+Similar title
+
+Do not automatically delete without review.
+
+Flag suspicious duplicates for admin review.
+
+==================================================
+46. OWNER CONTACT
+==================================================
+
+Visitors should have:
+
+Call Owner
+
+WhatsApp
+
+Send Enquiry
+
+depending on what the owner enables.
+
+Do not expose the owner's phone number to crawlers unnecessarily.
+
+Use secure contact actions where possible.
+
+Owner can choose:
+
+Show phone number
+
+Call through platform
+
+WhatsApp
+
+Enquiry form
+
+==================================================
+47. NO TENANT ACCOUNT
+==================================================
+
+This is mandatory.
+
+A normal visitor must be able to:
+
+Browse
+
+Search
+
+Filter
+
+Open property
+
+View photos
+
+View location
+
+Share
+
+Contact owner
+
+Report listing
+
+without signing up.
+
+Do not put a login wall in front of basic property discovery.
+
+==================================================
+48. OPTIONAL SAVED SEARCH
+==================================================
+
+Because saved searches normally require identity, do not force account creation.
+
+Initially allow:
+
+Browser-local saved properties
+
+Browser-local recent searches
+
+Shareable search URLs
+
+Later optionally introduce renter accounts as an optional feature.
+
+Do NOT make renter accounts mandatory.
+
+==================================================
+49. SHARING
+==================================================
+
+Every property should support:
+
+WhatsApp share
+
+Copy link
+
+Facebook/share where appropriate
+
+Telegram
+
+Native mobile share
+
+The shared link should open the exact property.
+
+Use proper Open Graph metadata.
+
+==================================================
+50. SEO
+==================================================
+
+This is critical for a real public marketplace.
+
+Create SEO-friendly pages.
+
+Examples:
+
+/odisha-rentals
+
+/odisha/cuttack
+
+/odisha/cuttack/cuttack-sadar
+
+/odisha/khordha/bhubaneswar
+
+/odisha/ganjam/berhampur
+
+/property/[unique-slug]
+
+Do not create duplicate SEO pages unnecessarily.
+
+Generate:
+
+Page title
+
+Meta description
+
+Canonical URL
+
+Open Graph title
+
+Open Graph description
+
+Open Graph image
+
+Structured data where appropriate
+
+==================================================
+51. PROPERTY URL
+==================================================
+
+Use clean URLs.
+
+Example:
+
+/property/2bhk-family-house-cuttack-bidhanasi-abc123
+
+Do not expose raw database IDs as the primary public URL if avoidable.
+
+Use stable unique slugs.
+
+==================================================
+52. MOBILE-FIRST
+==================================================
+
+Most users will use mobile.
+
+Design mobile-first.
+
+Mobile home page:
+
+Search
+
+District
+
+Property type
+
+Rent
+
+Quick filters
+
+Property cards
+
+Gallery
+
+Contact Owner
+
+WhatsApp
+
+Map
+
+The experience must be extremely easy on Android phones.
+
+==================================================
+53. RESPONSIVE FILTERS
+==================================================
+
+Desktop:
+
+Sidebar filters
+
+Mobile:
+
+Filter button
+
+Bottom sheet / drawer
+
+Quick filter chips
+
+Do not force users to use a desktop-style filter sidebar on mobile.
+
+==================================================
+54. PROPERTY FILTER CHIPS
+==================================================
+
+Create quick filters:
+
+Under ₹5,000
+
+Under ₹10,000
+
+1 BHK
+
+2 BHK
+
+3 BHK
+
+Family
+
+Bachelor
+
+Furnished
+
+Parking
+
+Pet Friendly
+
+Available Now
+
+No Brokerage
+
+Verified Owner
+
+Use actual results.
+
+Do not claim "No Brokerage" unless the listing/platform terms support it.
+
+==================================================
+55. PROPERTY TYPE SEARCH
+==================================================
+
+Create visual categories:
+
+House
+
+Flat
+
+Room
+
+PG
+
+1 RK
+
+2 BHK
+
+3 BHK
+
+Villa
+
+Shop
+
+Office
+
+Warehouse
+
+Commercial Space
+
+Use clean icons.
+
+Do not use cartoon graphics.
+
+==================================================
+56. NO FAKE DATA
+==================================================
+
+THIS IS A STRICT RULE.
+
+Do NOT create:
+
+Fake properties
+
+Fake owners
+
+Fake phone numbers
+
+Fake photos
+
+Fake rent prices
+
+Fake reviews
+
+Fake ratings
+
+Fake availability
+
+Fake enquiries
+
+Fake district counts
+
+Fake block counts
+
+Fake statistics
+
+Fake property views
+
+Fake verification
+
+Fake map markers
+
+Fake testimonials
+
+Fake "10,000+ homes"
+
+Fake "5,000 verified owners"
+
+Fake reviews
+
+If the database is empty, show a beautiful empty state.
+
+Example:
+
+"No rental properties available yet."
+
+"Be the first owner to list a property in this area."
+
+==================================================
+57. REAL USER DATA
+==================================================
+
+All property information must come from:
+
+Owner-created listing
+
+or
+
+Administrator-created verified record
+
+All public listing data must come from the database.
+
+Never hard-code a property into the frontend.
+
+==================================================
+58. PROPERTY PHOTO RULE
+==================================================
+
+Never generate fake property photos to make the website look populated.
+
+Never use AI-generated images as if they are real homes.
+
+Never use stock photos as real property listings.
+
+If there are no uploaded photos:
+
+Use a neutral placeholder saying:
+
+"Photos not uploaded"
+
+==================================================
+59. PROPERTY AVAILABILITY INTEGRITY
+==================================================
+
+The most important trust feature:
+
+When a property becomes rented, it must not continue appearing as:
+
+Available
+
+Search results must automatically exclude rented properties unless the user explicitly chooses:
+
+Show rented / unavailable
+
+Owner dashboard must make status changes obvious.
+
+==================================================
+60. OWNER RENTAL HISTORY
+==================================================
+
+Preserve:
+
+Previous rental periods
+
+Previous rent
+
+Previous availability
+
+Status changes
+
+Enquiry history
+
+Listing changes
+
+Do not destroy history when a property is rented.
+
+==================================================
+61. OWNER EDIT HISTORY
+==================================================
+
+Maintain an audit trail.
+
+Track:
+
+Created
+
+Edited
+
+Rent changed
+
+Photos changed
+
+Availability changed
+
+Marked rented
+
+Reactivated
+
+Admin approved
+
+Admin rejected
+
+Admin suspended
+
+==================================================
+62. SECURITY
+==================================================
+
+Implement:
+
+Secure authentication
+
+OTP verification
+
+Password hashing
+
+Session security
+
+Role-based access
+
+Server-side authorization
+
+Input validation
+
+Rate limiting
+
+CSRF protection where applicable
+
+XSS protection
+
+SQL injection protection
+
+Secure file upload
+
+File type validation
+
+File size limits
+
+Secure storage
+
+Environment variables
+
+No exposed secrets
+
+No API keys in frontend
+
+==================================================
+63. PHONE PRIVACY
+==================================================
+
+Do not expose phone numbers everywhere in HTML unnecessarily.
+
+Use secure contact actions where possible.
+
+Protect owner contact information from scraping.
+
+Add reasonable anti-spam protection.
+
+Do not expose sensitive owner information publicly.
+
+==================================================
+64. IMAGE SECURITY
+==================================================
+
+Validate:
+
+MIME type
+
+File extension
+
+File size
+
+Image dimensions
+
+Malicious uploads
+
+Generate safe filenames.
+
+Do not trust original filenames.
+
+Store images securely.
+
+==================================================
+65. DATABASE
+==================================================
+
+Use a real production relational database.
+
+Preferred:
+
+PostgreSQL
+
+Core tables:
+
+users
+
+owner_profiles
+
+owner_verifications
+
+districts
+
+subdivisions
+
+tahasils
+
+blocks
+
+gram_panchayats
+
+urban_local_bodies
+
+towns
+
+localities
+
+pincodes
+
+properties
+
+property_types
+
+property_photos
+
+property_rooms
+
+property_amenities
+
+property_furnishings
+
+property_floors
+
+property_tenant_preferences
+
+property_pricing
+
+property_availability
+
+property_locations
+
+property_views
+
+property_enquiries
+
+property_reports
+
+saved_properties
+
+owner_activity
+
+listing_status_history
+
+admin_users
+
+moderation_actions
+
+audit_logs
+
+notifications
+
+settings
+
+Do not store the whole marketplace in browser localStorage.
+
+==================================================
+66. DATABASE RELATIONSHIPS
+==================================================
+
+Example:
+
+District
+
+has many Blocks
+
+Block
+
+has many Localities
+
+Owner
+
+has many Properties
+
+Property
+
+has many Photos
+
+Property
+
+has many Amenities
+
+Property
+
+has one Availability state
+
+Property
+
+has many Enquiries
+
+Property
+
+has many Status History records
+
+Use proper foreign keys.
+
+Prevent orphan records.
+
+Use indexes.
+
+==================================================
+67. PROPERTY ID
+==================================================
+
+Every listing should have a unique property ID.
+
+Example format:
+
+OD-RNT-000001
+
+Do not expose sensitive database IDs.
+
+==================================================
+68. OWNER LISTING LIMITS
+==================================================
+
+Create configurable limits.
+
+For example:
+
+Maximum active listings
+
+Maximum photos per property
+
+Maximum image size
+
+Maximum video size
+
+Admin can change limits.
+
+Do not hard-code arbitrary limits into multiple components.
+
+==================================================
+69. PROPERTY EXPIRATION
+==================================================
+
+Allow listings to have:
+
+Available from
+
+Last updated
+
+Optional expiry date
+
+If a listing expires:
+
+Mark:
+
+Expired
+
+Notify owner
+
+Allow owner to renew.
+
+Do not automatically delete the listing.
+
+==================================================
+70. AUTOMATIC AVAILABILITY REMINDER
+==================================================
+
+If a property has been available for a long period:
+
+Notify owner:
+
+"Is this property still available?"
+
+Owner can confirm.
+
+If owner does not confirm after configurable period:
+
+Temporarily hide or mark:
+
+Availability Unconfirmed
+
+This helps prevent stale listings.
+
+==================================================
+71. RENTED DETECTION
+==================================================
+
+Do not pretend to know a property is rented unless:
+
+Owner marks it rented
+
+or
+
+Admin verifies it
+
+or
+
+a future verified system is implemented.
+
+Never automatically claim a property was rented based only on inactivity.
+
+==================================================
+72. SEARCH PERFORMANCE
+==================================================
+
+Use indexed database queries.
+
+Support:
+
+Pagination
+
+Filtering
+
+Sorting
+
+Search
+
+Geo queries where appropriate
+
+Do not load every Odisha listing into the browser.
+
+Use server-side pagination.
+
+==================================================
+73. SEARCH RESULT COUNT
+==================================================
+
+Only show actual counts.
+
+Example:
+
+"24 properties"
+
+only if the database query returns 24.
+
+If zero:
+
+"No properties found."
+
+==================================================
+74. MAP PERFORMANCE
+==================================================
+
+Do not load thousands of markers simultaneously.
+
+Use clustering.
+
+Load map results based on viewport.
+
+Use approximate coordinates when appropriate.
+
+==================================================
+75. OWNER ANALYTICS
+==================================================
+
+Owner can see:
+
+Property views
+
+Enquiries
+
+Call clicks
+
+WhatsApp clicks
+
+Shares
+
+Saved count if technically measurable
+
+Only show real metrics.
+
+Do not create fake analytics.
+
+==================================================
+76. ENQUIRY SYSTEM
+==================================================
+
+A visitor can submit:
+
+Name
+
+Phone
+
+Message
+
+Preferred move-in date
+
+Number of occupants
+
+Tenant type
+
+Optional budget
+
+No account required.
+
+Owner receives enquiry.
+
+Protect enquiry information.
+
+Add anti-spam/rate limiting.
+
+==================================================
+77. OWNER INBOX
+==================================================
+
+Owner dashboard should have:
+
+New enquiries
+
+Contacted
+
+Interested
+
+Closed
+
+Spam
+
+Owner can respond or contact visitor.
+
+==================================================
+78. TENANT PREFERENCES
+==================================================
+
+When submitting enquiry, allow:
+
+Family
+
+Bachelor
+
+Working Professional
+
+Student
+
+Couple
+
+Business
+
+Commercial
+
+Other
+
+This helps owners understand enquiries.
+
+==================================================
+79. PROPERTY SAFETY
+==================================================
+
+Every property page should include a small safety section:
+
+"Never pay money before verifying the property and owner."
+
+"Visit the property before making payment."
+
+"Do not share OTPs or banking passwords."
+
+"Report suspicious listings."
+
+Do not present legal advice as guaranteed fact.
+
+==================================================
+80. RENTAL AGREEMENT
+==================================================
+
+Do not pretend to provide a legally valid rental agreement unless a proper legal workflow/provider is integrated.
+
+Architecture may support:
+
+Rental agreement service integration
+
+Document upload
+
+Agreement status
+
+But do not fake document generation or legal validation.
+
+==================================================
+81. PAYMENTS
+==================================================
+
+Do not implement property booking payments unless deliberately added later.
+
+The initial platform should focus on:
+
+Discovery
+Contact
+Enquiry
+Owner listing
+
+Do not create fake "Pay Rent" functionality.
+
+==================================================
+82. NO BROKERAGE
+==================================================
+
+Do not automatically claim:
+
+"Zero Brokerage"
+
+unless the platform policy actually guarantees that.
+
+Instead use:
+
+"Direct Owner Listing"
+
+when the listing is actually posted by the owner.
+
+If brokerage is applicable, display it transparently.
+
+==================================================
+83. OWNER BADGES
+==================================================
+
+Possible badges:
+
+Phone Verified
+
+Email Verified
+
+Identity Verified
+
+Property Verified
+
+Direct Owner
+
+Recently Active
+
+These badges must correspond to real system states.
+
+==================================================
+84. RECENTLY ACTIVE
+==================================================
+
+Show:
+
+"Active recently"
+
+only based on real owner activity.
+
+Do not fabricate.
+
+==================================================
+85. FAVORITES
+==================================================
+
+Visitors should be able to save properties locally without an account.
+
+Use browser local storage for anonymous favorites if appropriate.
+
+Do not store sensitive data.
+
+If the user later creates an optional account, provide migration of favorites where possible.
+
+==================================================
+86. RECENT SEARCH
+==================================================
+
+Allow local recent searches.
+
+Example:
+
+2 BHK in Bhubaneswar
+
+Family house in Cuttack
+
+Room near Berhampur
+
+Do not require login.
+
+==================================================
+87. SHAREABLE FILTER URL
+==================================================
+
+Search filters should be reflected in URL parameters where appropriate.
+
+Example:
+
+District
+
+Block
+
+Property type
+
+Rent
+
+BHK
+
+Tenant type
+
+This makes searches shareable and SEO-friendly.
+
+==================================================
+88. NOTIFICATIONS
+==================================================
+
+Owner notifications:
+
+New enquiry
+
+Listing approved
+
+Listing rejected
+
+Listing nearing expiry
+
+Availability confirmation
+
+Property report
+
+Verification update
+
+Do not create fake notifications.
+
+==================================================
+89. ADMIN MODERATION DASHBOARD
+==================================================
+
+Admin dashboard:
+
+Pending listings
+
+Reports
+
+Verification requests
+
+Suspicious accounts
+
+Expired listings
+
+Recently registered owners
+
+Recent property changes
+
+Again:
+
+Use real database values.
+
+==================================================
+90. ADMIN SEARCH
+==================================================
+
+Admin can search:
+
+Owner name
+
+Phone
+
+Property ID
+
+Property title
+
+District
+
+Block
+
+Status
+
+Verification
+
+Reports
+
+==================================================
+91. ADMIN PROPERTY REVIEW
+==================================================
+
+Admin can inspect:
+
+Photos
+
+Property details
+
+Owner
+
+Location
+
+Pricing
+
+Tenant preference
+
+Contact information
+
+Verification documents
+
+Reports
+
+Audit history
+
+Actions:
+
+Approve
+
+Reject
+
+Request changes
+
+Suspend
+
+Mark verified
+
+==================================================
+92. OWNER DOCUMENTS
+==================================================
+
+Optional verification documents:
+
+Government ID
+
+Ownership-related proof
+
+Other verification documents
+
+Important:
+
+Do not publicly expose these documents.
+
+Store securely.
+
+Restrict access.
+
+Keep audit logs.
+
+Define retention/deletion policies.
+
+==================================================
+93. PROPERTY VERIFICATION
+==================================================
+
+If property verification is implemented, track:
+
+Verification method
+
+Verified by
+
+Verification date
+
+Verification status
+
+Next review date
+
+Do not display "Verified Property" until verification actually occurs.
+
+==================================================
+94. SEO CONTENT
+==================================================
+
+Create useful SEO landing pages dynamically.
+
+Examples:
+
+Homes for Rent in Odisha
+
+Houses for Rent in Cuttack
+
+Flats for Rent in Bhubaneswar
+
+Rooms for Rent in Berhampur
+
+PG in Bhubaneswar
+
+Shops for Rent in Cuttack
+
+Houses for Rent in Balasore
+
+Commercial Property for Rent in Sambalpur
+
+But only generate pages that have meaningful content or real listings.
+
+Do not create thousands of empty spam pages.
+
+==================================================
+95. SEO CONTENT QUALITY
+==================================================
+
+Do not generate keyword stuffing.
+
+Use natural language.
+
+Each location page should contain:
+
+Location title
+
+Actual listings
+
+Useful location information
+
+Filters
+
+Nearby areas
+
+Property types
+
+FAQ only where useful
+
+==================================================
+96. PERFORMANCE
+==================================================
+
+Optimize for:
+
+Mobile 4G
+
+Low bandwidth
+
+Image compression
+
+Lazy loading
+
+Pagination
+
+Caching
+
+Optimized database queries
+
+Code splitting
+
+Fast first load
+
+Avoid huge JavaScript bundles.
+
+==================================================
+97. PWA
+==================================================
+
+Make the public marketplace optionally installable as a Progressive Web App.
+
+Support:
+
+Install prompt where appropriate
+
+Responsive mobile experience
+
+Fast loading
+
+Basic offline shell
+
+Do not pretend property data is offline if it is not.
+
+==================================================
+98. ACCESSIBILITY
+==================================================
+
+Use:
+
+Readable typography
+
+Strong contrast
+
+Keyboard navigation
+
+Accessible labels
+
+Alt text
+
+Focus states
+
+Accessible buttons
+
+Screen-reader-friendly controls
+
+Do not rely only on color to communicate status.
+
+==================================================
+99. DESIGN LANGUAGE
+==================================================
+
+The design must be BEAUTIFUL.
+
+Not basic.
+
+Not plain.
+
+Not AI-generated-looking.
+
+Use:
+
+Premium typography
+
+Large property photography
+
+Elegant cards
+
+Soft shadows
+
+Professional color system
+
+Modern filters
+
+Clean map interface
+
+Beautiful empty states
+
+Subtle animations
+
+Strong spacing
+
+High-quality icons
+
+Clear hierarchy
+
+Professional mobile UI
+
+The visual feeling should be:
+
+"premium Indian property marketplace"
+
+with a distinct Odisha identity.
+
+==================================================
+100. COLOR SYSTEM
+==================================================
+
+Use a sophisticated light theme.
+
+Primary:
+
+Deep blue / Odisha-inspired blue
+
+Secondary:
+
+Teal
+
+Accent:
+
+Warm saffron/orange used sparingly
+
+Success:
+
+Green
+
+Warning:
+
+Amber
+
+Danger:
+
+Red
+
+Background:
+
+Very light neutral/cool gray
+
+Cards:
+
+White
+
+Do not use excessive gradients.
+
+Do not make every card colorful.
+
+Use accent colors for:
+
+icons
+
+badges
+
+filters
+
+buttons
+
+status
+
+section headers
+
+map controls
+
+small decorative elements.
+
+==================================================
+101. ODISHA VISUAL IDENTITY
+==================================================
+
+Create a subtle Odisha identity without turning the interface into a tourist website.
+
+Possible subtle elements:
+
+- Odisha-inspired pattern in hero background
+- Minimal architectural motif
+- Very subtle Odia-inspired geometric pattern
+- Odisha map outline as a decorative element
+- Localized copy where appropriate
+
+Do NOT use:
+
+- excessive temple imagery
+- cartoon Odisha graphics
+- excessive traditional decoration
+- stereotypical design
+
+Keep it modern.
+
+==================================================
+102. HERO DESIGN
+==================================================
+
+The homepage hero should be visually impressive.
+
+Suggested composition:
+
+Left:
+
+Find a place to rent across Odisha
+
+Search homes, rooms, flats, PGs and commercial spaces directly from property owners.
+
+Search bar
+
+Right:
+
+Beautiful abstract Odisha map / tasteful property visual treatment
+
+Do not use fake property photos.
+
+If using photography, use licensed/legitimate assets or user-uploaded property photos.
+
+==================================================
+103. PROPERTY IMAGE DESIGN
+==================================================
+
+Property cards should prioritize photography.
+
+Image ratio:
+
+approximately 4:3 or 16:10
+
+Rounded corners
+
+Subtle overlay controls
+
+Favorite button
+
+Availability badge
+
+Verification badge
+
+Do not overcrowd images.
+
+==================================================
+104. MOBILE PROPERTY CARD
+==================================================
+
+Mobile card:
+
+Image
+
+Availability badge
+
+Property type
+
+Title
+
+Location
+
+Rent
+
+Bedrooms/bathrooms
+
+Tenant type
+
+Verified owner
+
+Save
+
+View
+
+Keep it compact but readable.
+
+==================================================
+105. EMPTY ODisha AREAS
+==================================================
+
+If a district or block has no properties:
+
+Do not make it look broken.
+
+Show:
+
+"No properties listed in this area yet."
+
+"Be the first owner to list a rental property here."
+
+[I'm an Owner → List Property]
+
+This creates a real marketplace growth loop.
+
+==================================================
+106. OWNER ACQUISITION
+==================================================
+
+Create strong owner CTAs:
+
+List Your Property
+
+Reach Genuine Rent Seekers
+
+Manage Your Listing
+
+Update Availability Anytime
+
+No need to show fake claims such as "thousands of users".
+
+==================================================
+107. OWNER ONBOARDING
+==================================================
+
+Owner onboarding:
+
+Create account
+
+Verify phone
+
+Complete profile
+
+List property
+
+Upload photos
+
+Set location
+
+Set rent
+
+Set tenant preference
+
+Preview
+
+Submit
+
+Admin review if enabled
+
+Publish
+
+Make this flow extremely easy.
+
+==================================================
+108. MULTIPLE PROPERTIES
+==================================================
+
+One owner may have multiple properties.
+
+Owner dashboard:
+
+My Properties
+
+Add Property
+
+Each property has its own:
+
+Photos
+
+Rent
+
+Availability
+
+Enquiries
+
+Status
+
+Analytics
+
+History
+
+==================================================
+109. MULTIPLE UNITS
+==================================================
+
+Support properties with multiple rentable units.
+
+Example:
+
+Apartment building
+
+10 rooms
+
+Multiple floors
+
+Multiple shops
+
+Multiple flats
+
+Owner can create:
+
+Property
+
+→ Units
+
+Each unit can have:
+
+Rent
+
+Floor
+
+Room number
+
+Availability
+
+Photos
+
+Tenant preference
+
+This should be optional.
+
+==================================================
+110. PROPERTY INVENTORY
+==================================================
+
+For multi-unit properties:
+
+Available
+
+Reserved/under discussion if implemented
+
+Rented
+
+Maintenance
+
+Unavailable
+
+Each unit must have independent availability.
+
+==================================================
+111. COMMERCIAL RENTALS
+==================================================
+
+Commercial listing must support:
+
+Shop
+
+Office
+
+Showroom
+
+Warehouse
+
+Godown
+
+Commercial floor
+
+Co-working space
+
+Property size
+
+Frontage
+
+Road width
+
+Parking
+
+Washroom
+
+Power
+
+Water
+
+Loading/unloading
+
+Suitable business use
+
+Do not restrict commercial properties to residential fields.
+
+==================================================
+112. SHOPKEEPER / BUSINESS TENANT
+==================================================
+
+Allow owners to specify:
+
+Suitable for:
+
+Shopkeeper
+
+Retail
+
+Office
+
+Clinic
+
+Salon
+
+Restaurant
+
+Warehouse
+
+Storage
+
+Other business
+
+Do not automatically promise legal permission for a business type.
+
+Provide a general "Suitable use" field.
+
+==================================================
+113. PROPERTY RULES
+==================================================
+
+Owner can configure:
+
+Pets allowed
+
+Smoking
+
+Non-vegetarian cooking
+
+Music/noise restrictions
+
+Guest policy
+
+Parking rules
+
+Notice period
+
+Other reasonable property rules
+
+Avoid discriminatory or unlawful rules.
+
+==================================================
+114. FAMILY / BACHELOR FILTER
+==================================================
+
+Make tenant preference searchable.
+
+Example quick filters:
+
+Family
+
+Bachelor
+
+Student
+
+Working Professional
+
+Couple
+
+Commercial
+
+This is a major usability feature.
+
+==================================================
+115. RENT RANGE
+==================================================
+
+Search:
+
+Minimum rent
+
+Maximum rent
+
+Quick ranges:
+
+Under ₹5K
+
+₹5K–₹10K
+
+₹10K–₹20K
+
+₹20K–₹30K
+
+₹30K+
+
+Do not assume these are universal market categories; allow the system to remain flexible.
+
+==================================================
+116. BHK
+==================================================
+
+Support:
+
+1 RK
+
+1 BHK
+
+2 BHK
+
+3 BHK
+
+4 BHK
+
+5+ BHK
+
+Studio
+
+Custom
+
+For houses where BHK does not apply, use room/property-type fields instead.
+
+==================================================
+117. FURNISHING FILTER
+==================================================
+
+Unfurnished
+
+Semi-Furnished
+
+Fully Furnished
+
+==================================================
+118. FLOOR FILTER
+==================================================
+
+Ground
+
+1–3
+
+4–6
+
+7+
+
+Any
+
+But make this dynamic.
+
+==================================================
+119. AVAILABILITY FILTER
+==================================================
+
+Available Now
+
+Available Soon
+
+Show rented if explicitly selected
+
+Default search:
+
+Available listings only.
+
+==================================================
+120. SORTING
+==================================================
+
+Default:
+
+Most Relevant
+
+Other:
+
+Newest
+
+Lowest Rent
+
+Highest Rent
+
+Recently Updated
+
+Nearest
+
+Do not use fake ranking.
+
+Ranking must be based on actual system rules.
+
+==================================================
+121. FAIR RANKING
+==================================================
+
+Do not sell ranking secretly.
+
+If sponsored listings are introduced later, clearly label them:
+
+Sponsored
+
+Do not disguise paid placement as organic ranking.
+
+==================================================
+122. REVIEWS
+==================================================
+
+Do not create fake reviews.
+
+Initially, do not require property reviews.
+
+If reviews are added later:
+
+Only allow legitimate verified interactions.
+
+Moderate abuse.
+
+==================================================
+123. TRUST SCORE
+==================================================
+
+Do not invent a trust score without meaningful data.
+
+If later implemented, explain the factors transparently.
+
+==================================================
+124. REPORTING
+==================================================
+
+Users can report:
+
+Fake property
+
+Fake photos
+
+Wrong rent
+
+Already rented
+
+Wrong location
+
+Scam
+
+Spam
+
+Duplicate
+
+Misleading information
+
+Other
+
+Admin review required.
+
+==================================================
+125. LEGAL / POLICY PAGES
+==================================================
+
+Create:
+
+Privacy Policy
+
+Terms of Service
+
+Owner Listing Policy
+
+Safety Guidelines
+
+Community Guidelines
+
+Report Abuse
+
+Contact Us
+
+Cookie policy if applicable
+
+Do not generate fake legal certifications.
+
+Use placeholders for professional legal review where necessary.
+
+==================================================
+126. DISCLAIMER
+==================================================
+
+Clearly state:
+
+The platform connects property owners and property seekers.
+
+The platform does not automatically guarantee ownership, property condition, legal title, rental approval or transaction safety unless explicitly verified.
+
+Users should independently verify the property and documents before entering into agreements or making payments.
+
+Keep this concise and professional.
+
+==================================================
+127. CONTACT
+==================================================
+
+Create:
+
+Contact page
+
+Support email configuration
+
+Support phone configuration
+
+Report listing
+
+Owner support
+
+Technical support
+
+Do not hard-code fake support numbers.
+
+Use environment/configuration values.
+
+==================================================
+128. ADMIN SETTINGS
+==================================================
+
+Admin can configure:
+
+Platform name
+
+Logo
+
+Colors
+
+Contact details
+
+Email
+
+Phone
+
+Property categories
+
+Amenities
+
+Tenant types
+
+Verification rules
+
+Listing approval
+
+Maximum photos
+
+Image size
+
+Listing expiry
+
+Notification templates
+
+SEO settings
+
+District/block data
+
+==================================================
+129. MASTER LOCATION MANAGEMENT
+==================================================
+
+Admin should NOT manually recreate all Odisha geography every time.
+
+Create:
+
+Location import/update mechanism.
+
+Support:
+
+CSV import
+
+JSON import
+
+Admin update
+
+Versioning
+
+Validation
+
+Do not allow duplicate districts/blocks.
+
+Maintain:
+
+Source
+
+Source date
+
+Last updated
+
+Status
+
+==================================================
+130. OFFICIAL DATA SOURCE
+==================================================
+
+The initial geography dataset should be based on official Odisha government administrative sources.
+
+The application should store metadata such as:
+
+source_name
+
+source_url
+
+source_date
+
+last_verified_at
+
+Do not silently invent missing geography.
+
+If a block name cannot be verified, flag it for administrator review instead of guessing.
+
+==================================================
+131. NO FAKE ODISHA COVERAGE CLAIM
+==================================================
+
+Even though the platform is designed for all Odisha, do not display:
+
+"Properties in all 30 districts"
+
+unless actual listings exist across all 30 districts.
+
+Instead say:
+
+"Explore rentals across Odisha"
+
+which describes platform coverage, not listing availability.
+
+==================================================
+132. DISTRICT COVERAGE DASHBOARD
+==================================================
+
+Admin can see:
+
+Districts with listings
+
+Districts without listings
+
+Blocks with listings
+
+Blocks without listings
+
+Active properties
+
+Rented properties
+
+Pending properties
+
+This is internal operational data.
+
+==================================================
+133. MARKETPLACE GROWTH
+==================================================
+
+Create owner acquisition features.
+
+For an empty district:
+
+"Want to rent out your property here?"
+
+List your property.
+
+For an empty block:
+
+"Be the first owner to list in this area."
+
+This helps expand the marketplace organically.
+
+==================================================
+134. NO FAKE TRACTION
+==================================================
+
+Never display:
+
+"50,000 owners"
+
+"1 lakh properties"
+
+"10,000 happy customers"
+
+unless these are real database-backed numbers.
+
+==================================================
+135. ANALYTICS
+==================================================
+
+Admin analytics:
+
+Active listings
+
+New listings
+
+Rented listings
+
+Enquiries
+
+Owner registrations
+
+Reports
+
+Verification requests
+
+District distribution
+
+Block distribution
+
+Property type distribution
+
+Rent distribution
+
+Use real data only.
+
+==================================================
+136. OWNER ANALYTICS
+==================================================
+
+Property:
+
+Views
+
+Enquiries
+
+Shares
+
+Contact clicks
+
+Status
+
+All metrics must be real.
+
+==================================================
+137. DATA PRIVACY
+==================================================
+
+Do not publicly expose:
+
+Owner ID documents
+
+Private addresses unnecessarily
+
+Private phone numbers unnecessarily
+
+Enquiry details
+
+Admin information
+
+Internal moderation notes
+
+==================================================
+138. SECURITY AGAINST SCAMS
+==================================================
+
+Implement:
+
+Rate limiting
+
+Spam protection
+
+Report system
+
+Owner verification
+
+Suspicious listing flags
+
+Duplicate detection
+
+Admin moderation
+
+Contact throttling
+
+Do not promise complete scam prevention.
+
+==================================================
+139. BACKEND
+==================================================
+
+Use a proper backend.
+
+Preferred:
+
+React + TypeScript frontend
+
+Secure backend/API
+
+PostgreSQL database
+
+Cloud object storage
+
+Authentication
+
+Server-side validation
+
+Production deployment
+
+Do not use frontend-only local storage for core marketplace data.
+
+==================================================
+140. FILE STORAGE
+==================================================
+
+Use object storage for:
+
+Property images
+
+Owner documents
+
+Optional property videos
+
+Do not store large images directly in PostgreSQL.
+
+Store metadata in database.
+
+==================================================
+141. API
+==================================================
+
+Create clean APIs for:
+
+Auth
+
+Owners
+
+Properties
+
+Photos
+
+Locations
+
+Search
+
+Enquiries
+
+Reports
+
+Verification
+
+Availability
+
+Admin
+
+Analytics
+
+Notifications
+
+Use proper authorization.
+
+==================================================
+142. API SECURITY
+==================================================
+
+Never trust frontend input.
+
+Validate everything server-side.
+
+Check ownership:
+
+Owner A must not be able to edit Owner B's property.
+
+Admin-only endpoints must be protected.
+
+==================================================
+143. PROPERTY OWNERSHIP
+==================================================
+
+Every property must belong to an owner.
+
+Owner ID must be immutable through normal user actions.
+
+Property ownership must be checked on every update/delete/status action.
+
+==================================================
+144. ADMIN AUDIT
+==================================================
+
+Track:
+
+Who changed what
+
+Old value
+
+New value where appropriate
+
+Timestamp
+
+IP/device metadata where legally appropriate
+
+Reason for moderation actions
+
+==================================================
+145. SOFT DELETE
+==================================================
+
+Do not permanently delete important records casually.
+
+Use:
+
+Archived
+
+Removed
+
+Suspended
+
+Deleted
+
+according to appropriate retention rules.
+
+Keep audit history.
+
+==================================================
+146. PERFORMANCE
+==================================================
+
+Use:
+
+Pagination
+
+Indexes
+
+Caching
+
+Lazy loading
+
+Image optimization
+
+Search indexes
+
+Efficient joins
+
+Server-side filtering
+
+Geo indexing where appropriate
+
+Do not fetch thousands of properties at once.
+
+==================================================
+147. DATABASE INDEXES
+==================================================
+
+Index fields such as:
+
+district_id
+
+block_id
+
+locality_id
+
+property_type_id
+
+status
+
+rent
+
+bedrooms
+
+furnishing
+
+owner_id
+
+created_at
+
+availability_date
+
+latitude/longitude where supported
+
+==================================================
+148. SEARCH ENGINE
+==================================================
+
+Use proper database/full-text search.
+
+Support:
+
+Property title
+
+Locality
+
+District
+
+Block
+
+Town
+
+Landmark
+
+Property type
+
+Do not rely on slow frontend filtering.
+
+==================================================
+149. IMAGE CDN
+==================================================
+
+Use CDN/image optimization where supported.
+
+Do not serve huge original images directly to every visitor.
+
+==================================================
+150. PUBLISHING WORKFLOW
+==================================================
+
+Owner:
+
+Draft
+
+↓
+
+Submit
+
+↓
+
+Validation
+
+↓
+
+Pending Review
+
+↓
+
+Admin approval if required
+
+↓
+
+Published
+
+↓
+
+Available
+
+↓
+
+Rented
+
+↓
+
+Archived
+
+or
+
+Available again
+
+Do not skip validation.
+
+==================================================
+151. PROPERTY PREVIEW
+==================================================
+
+Before publishing, owner sees exactly what the public listing will look like.
+
+Show:
+
+Photos
+
+Rent
+
+Location
+
+Rooms
+
+Amenities
+
+Tenant preferences
+
+Availability
+
+Contact options
+
+Then:
+
+Publish Property
+
+==================================================
+152. OWNER EDIT AFTER PUBLISH
+==================================================
+
+If owner changes critical information:
+
+Rent
+
+Location
+
+Property type
+
+Photos
+
+Availability
+
+Require appropriate revalidation/review if configured.
+
+Do not automatically keep a previously verified status if important property information changes without rechecking.
+
+==================================================
+153. PROPERTY EXPIRY
+==================================================
+
+If owner does not update availability for a configurable period:
+
+Send reminder.
+
+Example:
+
+"Is your property still available?"
+
+Buttons:
+
+Still Available
+
+Mark Rented
+
+Pause Listing
+
+Do not automatically mark rented.
+
+==================================================
+154. PUBLIC LISTING STATUS
+==================================================
+
+Available:
+
+"Available for Rent"
+
+Rented:
+
+"Currently Rented"
+
+Expired:
+
+"Listing Expired"
+
+Paused:
+
+"Temporarily Unavailable"
+
+Pending:
+
+Do not show publicly unless configured.
+
+==================================================
+155. MAP LISTING
+==================================================
+
+Map marker should show:
+
+Property type
+
+Rent
+
+Availability
+
+Click:
+
+View Property
+
+Do not show sensitive owner data on the map.
+
+==================================================
+156. NEARBY SEARCH
+==================================================
+
+Allow:
+
+Near me
+
+Near landmark
+
+Near school
+
+Near college
+
+Near hospital
+
+Near railway station
+
+Near bus stand
+
+Near market
+
+Near industrial area
+
+Where reliable location data exists.
+
+Do not invent distances.
+
+==================================================
+157. LANDMARKS
+==================================================
+
+Owner can optionally add nearby landmarks.
+
+Examples:
+
+Hospital
+
+College
+
+School
+
+Railway station
+
+Bus stand
+
+Market
+
+Office area
+
+Industrial area
+
+Do not automatically claim exact walking distance unless calculated from reliable map data.
+
+==================================================
+158. PROPERTY DESCRIPTION
+==================================================
+
+Owner can write description.
+
+Provide character limit.
+
+Show:
+
+Clean
+
+professional
+
+non-spammy
+
+description.
+
+Moderate prohibited content.
+
+==================================================
+159. TITLE
+==================================================
+
+Property title should be short and descriptive.
+
+Example style:
+
+"2 BHK Semi-Furnished Family Home"
+
+Do not automatically generate misleading titles.
+
+Owner can edit.
+
+==================================================
+160. CONTENT MODERATION
+==================================================
+
+Detect or flag:
+
+Phone number spam
+
+Fraud language
+
+Fake claims
+
+Offensive content
+
+Duplicate text
+
+Suspicious payment requests
+
+External scam links
+
+Admin review required where appropriate.
+
+==================================================
+161. PUBLIC PROFILE
+==================================================
+
+Owner profile should show only appropriate information:
+
+Name
+
+Verification
+
+Member since
+
+Active listings
+
+Response information if enough data exists
+
+Do not expose personal documents.
+
+==================================================
+162. RESPONSE RATE
+==================================================
+
+Do not show response rate until enough real enquiry data exists.
+
+If shown:
+
+Calculate from actual enquiries.
+
+==================================================
+163. MOBILE OWNER DASHBOARD
+==================================================
+
+Owner should be able to:
+
+Add property
+
+Edit property
+
+Upload photos
+
+Change rent
+
+Mark rented
+
+View enquiries
+
+Manage status
+
+from mobile.
+
+==================================================
+164. MOBILE PHOTO UPLOAD
+==================================================
+
+Support:
+
+Camera
+
+Gallery
+
+Multiple selection
+
+Image compression
+
+Upload progress
+
+Retry failed upload
+
+Delete
+
+Reorder
+
+==================================================
+165. OFFLINE HANDLING
+==================================================
+
+If network fails:
+
+Do not silently lose forms.
+
+Show:
+
+"Connection lost. Your changes have not been submitted."
+
+Allow retry where possible.
+
+==================================================
+166. FORM DRAFTS
+==================================================
+
+Owner property wizard should preserve draft progress.
+
+If owner leaves midway:
+
+Save draft.
+
+Allow:
+
+Continue listing
+
+Discard draft
+
+==================================================
+167. OWNER DASHBOARD EMPTY STATE
+==================================================
+
+If owner has no property:
+
+"Your rental portfolio is empty."
+
+"List your first property and start receiving enquiries."
+
+[Add Property]
+
+Beautiful, not plain.
+
+==================================================
+168. PUBLIC EMPTY SEARCH
+==================================================
+
+If no properties match:
+
+"No properties match your current filters."
+
+Try:
+
+Clear Filters
+
+Change Location
+
+Increase Budget
+
+View Nearby Areas
+
+Do not invent recommendations.
+
+==================================================
+169. SEARCH FILTER RESET
+==================================================
+
+Provide:
+
+Clear all
+
+Individual filter removal
+
+Active filter chips
+
+Result count
+
+==================================================
+170. PROPERTY COMPARISON
+==================================================
+
+Optional future-ready architecture for comparing properties.
+
+Allow users to compare:
+
+Rent
+
+Deposit
+
+Bedrooms
+
+Bathrooms
+
+Area
+
+Furnishing
+
+Amenities
+
+Availability
+
+Do not require login.
+
+==================================================
+171. FAVORITE PROPERTY
+==================================================
+
+Anonymous favorites stored locally.
+
+If property becomes unavailable:
+
+Show:
+
+"Currently unavailable"
+
+Do not silently remove it.
+
+==================================================
+172. LISTING SHARE
+==================================================
+
+Share page must contain correct:
+
+Title
+
+Image
+
+Rent
+
+Location
+
+Availability
+
+Open Graph metadata.
+
+==================================================
+173. EMAIL
+==================================================
+
+Email architecture can support:
+
+Owner registration
+
+Verification
+
+Listing approval
+
+Enquiry notifications
+
+Password reset
+
+Availability reminder
+
+Do not claim emails are active until provider configuration exists.
+
+==================================================
+174. SMS / OTP
+==================================================
+
+OTP architecture should be provider-independent.
+
+Use a real SMS/OTP provider in production.
+
+Do not use fake OTPs in production.
+
+Development mode can have a separate controlled test mechanism that is never exposed publicly.
+
+==================================================
+175. WHATSAPP
+==================================================
+
+If WhatsApp contact is enabled:
+
+Use the owner's actual configured number.
+
+Generate appropriate message text.
+
+Do not expose private number unnecessarily if privacy settings are enabled.
+
+==================================================
+176. ADMIN ROLE
+==================================================
+
+Roles:
+
+Super Admin
+
+Admin
+
+Moderator
+
+Support
+
+Only authorized roles can access moderation.
+
+==================================================
+177. OWNER SUPPORT
+==================================================
+
+Owner can contact support.
+
+Support can see:
+
+Owner
+
+Property
+
+Issue
+
+Status
+
+Conversation/history if implemented.
+
+==================================================
+178. REPORTING DASHBOARD
+==================================================
+
+Admin:
+
+Reports by district
+
+Reports by block
+
+Reports by property
+
+Reports by owner
+
+Reason
+
+Status
+
+Resolution
+
+==================================================
+179. FRAUD PREVENTION
+==================================================
+
+Create suspicious signals:
+
+Multiple listings from same phone
+
+Duplicate photos
+
+Rapid property creation
+
+Repeated reports
+
+Unusual rent values
+
+Suspicious external payment language
+
+Do not automatically accuse users.
+
+Flag for review.
+
+==================================================
+180. RENT PRICE VALIDATION
+==================================================
+
+Do not reject unusual rent automatically.
+
+Instead optionally flag:
+
+"Rent appears unusual for this property type/location."
+
+Admin can review.
+
+Never pretend to know a correct market rent unless supported by actual data.
+
+==================================================
+181. ADMIN MARKET INSIGHTS
+==================================================
+
+Future-ready:
+
+Average advertised rent
+
+Median advertised rent
+
+Most listed property type
+
+Demand based on enquiry volume
+
+Most active districts
+
+Most active blocks
+
+Only calculate from actual platform data.
+
+Clearly label as:
+
+"Platform listing data"
+
+not as official market data.
+
+==================================================
+182. COMMERCIALIZATION
+==================================================
+
+Architecture should support future revenue models:
+
+Featured listing
+
+Sponsored listing
+
+Owner subscription
+
+Premium listing
+
+Verification service
+
+But do not implement fake payment functionality now.
+
+If monetization is added later:
+
+Clearly label sponsored content.
+
+==================================================
+183. FEATURED LISTINGS
+==================================================
+
+If featured listings are implemented:
+
+Label:
+
+Featured
+
+Do not hide the fact that it is promoted.
+
+==================================================
+184. NO MANIPULATIVE UX
+==================================================
+
+Do not use:
+
+Fake countdowns
+
+Fake scarcity
+
+Fake "3 people viewing"
+
+Fake "last property"
+
+Fake "high demand"
+
+Fake notifications
+
+Fake popularity
+
+Only show real information.
+
+==================================================
+185. ACCESSIBILITY
+==================================================
+
+All important controls must be accessible.
+
+Use:
+
+Readable fonts
+
+Proper contrast
+
+Keyboard focus
+
+Alt text
+
+ARIA labels where appropriate
+
+Touch-friendly controls
+
+Do not rely solely on color.
+
+==================================================
+186. ERROR HANDLING
+==================================================
+
+Never show raw database errors.
+
+Examples:
+
+"Unable to publish your property. Please check the highlighted information."
+
+"Unable to load properties. Please try again."
+
+"Your session has expired. Please sign in again."
+
+==================================================
+187. LOADING
+==================================================
+
+Use skeleton loading for:
+
+Property cards
+
+Search results
+
+Property detail
+
+Owner dashboard
+
+Tables
+
+Do not show blank white screens while loading.
+
+==================================================
+188. NO AI-LIKE UI
+==================================================
+
+Do not use phrases like:
+
+"AI-powered property discovery"
+
+"Your intelligent rental journey"
+
+"Smart AI recommendations"
+
+unless an actual AI feature exists.
+
+Keep language human.
+
+Examples:
+
+"Find a Home"
+
+"List Your Property"
+
+"Browse Rentals"
+
+"Contact Owner"
+
+"Available Now"
+
+==================================================
+189. VISUAL DESIGN
+==================================================
+
+The visual design should be high-end.
+
+Use:
+
+- Deep professional blue
+- Soft teal
+- Warm saffron accent
+- Neutral backgrounds
+- White cards
+- Large property photography
+- Elegant typography
+- Subtle shadows
+- Moderate border radius
+- Premium filters
+- Clean icons
+- Smooth animations
+- Beautiful empty states
+- Strong mobile experience
+
+Avoid:
+
+- Excessive glassmorphism
+- Neon gradients
+- Cartoon illustrations
+- Giant rounded cards
+- Excessive animation
+- Rainbow UI
+- Generic AI dashboard appearance
+
+==================================================
+190. HOMEPAGE VISUAL STRUCTURE
+==================================================
+
+Header
+
+Logo
+
+Browse Rentals
+
+Districts
+
+List Property
+
+About
+
+Help
+
+Owner Login
+
+Hero
+
+Search
+
+Property categories
+
+Popular real listing areas
+
+Browse districts
+
+Recent properties
+
+Verified owner listings
+
+How it works
+
+Safety
+
+Owner CTA
+
+FAQ
+
+Footer
+
+Only data-driven sections should display real counts.
+
+==================================================
+191. FOOTER
+==================================================
+
+Include:
+
+About
+
+Browse Properties
+
+Districts
+
+List Property
+
+Safety
+
+Terms
+
+Privacy
+
+Owner Policy
+
+Report Listing
+
+Contact
+
+Social links if configured
+
+Copyright
+
+Do not put fake company information.
+
+==================================================
+192. ODISHA DISTRICT DIRECTORY
+==================================================
+
+Create a dedicated directory:
+
+Explore Odisha Rentals
+
+30 districts
+
+Each district:
+
+Name
+
+Active listings count if real
+
+Top available property types if real
+
+Browse button
+
+No fake counts.
+
+==================================================
+193. BLOCK DIRECTORY
+==================================================
+
+Inside every district:
+
+Browse by Block
+
+List all official blocks for that district from the verified geography dataset.
+
+Each block:
+
+Name
+
+Active listing count if real
+
+Browse rentals
+
+No fake listings.
+
+==================================================
+194. LOCALITY DIRECTORY
+==================================================
+
+Inside each block/town:
+
+Browse localities.
+
+Only display localities present in the geography/location database or actual listing records.
+
+Do not invent locality names.
+
+==================================================
+195. DATA SEEDING
+==================================================
+
+Production database:
+
+NO DEMO PROPERTY DATA.
+
+Seed only verified administrative geography.
+
+Do not seed fake users.
+
+Do not seed fake properties.
+
+Do not seed fake owners.
+
+Do not seed fake reviews.
+
+Do not seed fake enquiries.
+
+==================================================
+196. DEVELOPMENT DATA
+==================================================
+
+If development testing requires sample records:
+
+Keep them in a separate development seed script.
+
+Never run development seed data in production.
+
+Clearly separate:
+
+development
+
+staging
+
+production
+
+==================================================
+197. DEPLOYMENT
+==================================================
+
+Prepare the application for production deployment.
+
+Environment variables:
+
+DATABASE_URL
+
+AUTH_SECRET
+
+STORAGE_CONFIG
+
+EMAIL_CONFIG
+
+SMS_CONFIG
+
+MAP_CONFIG
+
+OTHER_SECRETS
+
+Never commit secrets.
+
+==================================================
+198. BACKUP
+==================================================
+
+Database backup strategy must be documented.
+
+File backup strategy must be documented.
+
+Do not claim backups are active unless configured.
+
+==================================================
+199. MONITORING
+==================================================
+
+Production architecture should support:
+
+Error monitoring
+
+Server logs
+
+Database monitoring
+
+Performance monitoring
+
+Security logs
+
+Do not expose logs publicly.
+
+==================================================
+200. FINAL PRODUCT STANDARD
+==================================================
+
+The final product must feel like a serious Odisha rental marketplace that can actually be launched publicly.
+
+It must be:
+
+Real
+
+Database-driven
+
+Owner-driven
+
+Mobile-first
+
+Searchable
+
+SEO-friendly
+
+Secure
+
+Scalable
+
+Beautiful
+
+Fast
+
+Trustworthy
+
+Odisha-wide
+
+No fake data
+
+No fake listings
+
+No fake reviews
+
+No fake users
+
+No fake statistics
+
+No fake availability
+
+No fake verification
+
+No fake maps
+
+No fake payments
+
+==================================================
+FINAL IMPLEMENTATION INSTRUCTION
+==================================================
+
+Do not attempt to generate every feature as disconnected mock screens.
+
+Build a real connected application.
+
+Start with:
+
+1. Global design system
+2. Database architecture
+3. Odisha geography architecture
+4. Authentication
+5. Owner onboarding
+6. Property listing system
+7. Property photos
+8. Availability
+9. Public search
+10. District/block/locality browsing
+11. Property detail
+12. Owner dashboard
+13. Enquiry system
+14. Admin moderation
+15. Reporting
+16. SEO
+17. Security
+18. Performance
+19. Mobile optimization
+20. Production readiness
+
+Build each module on top of the existing architecture.
+
+Every new module must connect to the real database.
+
+Do not replace working functionality when adding new functionality.
+
+Before considering the project complete, perform a full product-quality review.
+
+Check every page on desktop and mobile.
+
+Check:
+
+Authentication
+
+Owner registration
+
+OTP
+
+Property creation
+
+Photo upload
+
+Property editing
+
+Availability
+
+Mark rented
+
+Reactivate property
+
+Search
+
+District filter
+
+Block filter
+
+Locality filter
+
+Rent filter
+
+BHK filter
+
+Tenant filter
+
+Property type
+
+Amenities
+
+Property details
+
+Enquiry
+
+Owner dashboard
+
+Admin moderation
+
+Report listing
+
+SEO
+
+Mobile responsiveness
+
+Security
+
+Empty states
+
+Error states
+
+Loading states
+
+No fake data
+
+No broken links
+
+No placeholder UI
+
+No unfinished pages
+
+The final application must look and behave like a real commercial property marketplace, not an AI-generated prototype.

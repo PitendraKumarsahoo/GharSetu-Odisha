@@ -1,0 +1,6 @@
+{
+  "name": "GharSetu Odisha",
+  "description": "Odisha-wide rental property marketplace organized from District to Block, ULB, and Locality. Find homes, rooms, flats, PGs, and commercial spaces across all 30 districts of Odisha.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
