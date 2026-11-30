@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
-  Bookmark,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Flag,
+  Heart,
   Home,
   MessageCircle,
   Phone,
@@ -410,7 +410,7 @@ export const PropertyDetailPage: React.FC = () => {
       <section className="mt-5">
         {photos.length > 0 ? (
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
-            <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-100 lg:col-span-8 aspect-[16/10]">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#F3EFE7] lg:col-span-8 aspect-[16/10]">
               {(() => {
                 const activePhoto = photos[activePhotoIdx] || photos[0];
                 const mainSrc = activePhoto?.largeUrl || '';
@@ -519,7 +519,7 @@ export const PropertyDetailPage: React.FC = () => {
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
           {/* Primary Header Card */}
-          <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
@@ -528,7 +528,7 @@ export const PropertyDetailPage: React.FC = () => {
                   <AvailIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   {avail.label}
                 </span>
-                <span className="text-xs font-medium text-slate-500">
+                <span className="text-xs font-medium text-slate-600">
                   {property.propertyType}
                   {property.bhkLabel ? ` · ${property.bhkLabel}` : ''}
                 </span>
@@ -539,19 +539,19 @@ export const PropertyDetailPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setSavedIds(toggleSavedPropertyId(property.id))}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     isSaved
-                      ? 'border-[#0F3D6E] bg-[#0F3D6E] text-white'
+                      ? 'border-[#EA580C] bg-[#EA580C] text-white'
                       : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
-                  <Bookmark className="h-3.5 w-3.5" />
+                  <Heart className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
                   {isSaved ? 'Saved' : 'Save'}
                 </button>
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                 >
                   <Share2 className="h-3.5 w-3.5" />
                   {shareCopied ? 'Copied' : 'Share'}
@@ -1162,7 +1162,7 @@ export const PropertyDetailPage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={enqSubmitting}
-                    className="w-full rounded-lg bg-[#0D9488] py-2.5 text-sm font-semibold text-white hover:bg-[#0B7A70] disabled:opacity-60 transition-colors"
+                    className="w-full rounded-lg bg-[#EA580C] py-2.5 text-sm font-semibold text-white hover:bg-[#C2410C] disabled:opacity-60 transition-colors"
                   >
                     {enqSubmitting ? 'Sending...' : 'Send Enquiry'}
                   </button>

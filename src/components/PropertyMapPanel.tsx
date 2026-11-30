@@ -12,7 +12,7 @@ export const PropertyMapPanel: React.FC<PropertyMapPanelProps> = ({ property }) 
     Boolean(property.address) && property.locationPrivacy !== 'exact_after_contact';
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="font-display text-lg font-semibold text-slate-900">

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { SlidersHorizontal, X } from 'lucide-react';
+import { MapPin, SlidersHorizontal, X } from 'lucide-react';
 import {
   ODISHA_DISTRICTS,
   getBlockInDistrict,
@@ -29,8 +29,9 @@ import {
   SearchFilters,
   SortOption,
 } from '../types/marketplace';
-import { PropertyCard } from '../components/PropertyCard';
+import { EmptyState } from '../components/EmptyState';
 import { ListingGridSkeleton } from '../components/ListingSkeleton';
+import { PropertyCard } from '../components/PropertyCard';
 
 const PAGE_SIZE = 12;
 
@@ -336,13 +337,11 @@ export const SearchBrowsePage: React.FC = () => {
           </label>
           <select
             id="f-block"
-            value={
-              filters.ulbName ? `ulb:${filters.ulbName}` : filters.blockSlug || ''
-            }
+            value={filters.ulbName ? `ulb:${filters.ulbName}` : filters.blockSlug || ''}
             onChange={(e) => handleBlockChange(e.target.value)}
             className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0F3D6E] focus:outline-none"
           >
-            <option value="">All Blocks & Towns in {activeDistrict.name}</option>
+            <option value="">All Blocks &amp; Towns in {activeDistrict.name}</option>
             <optgroup label="Urban Local Bodies">
               {activeDistrict.ulbs.map((u) => (
                 <option key={u.name} value={`ulb:${u.name}`}>
@@ -561,292 +560,300 @@ export const SearchBrowsePage: React.FC = () => {
     ? `Find homes, rooms, flats, PGs, and commercial spaces across ${activeDistrict.name} district (${activeDistrict.blocks.length} official blocks · ${activeDistrict.ulbs.length} urban local bodies).`
     : 'Search across all 30 districts, 314 blocks, towns, and localities of Odisha.';
 
+  const hasActiveFilters = Boolean(
+    filters.districtSlug ||
+      filters.query ||
+      filters.propertyType ||
+      filters.maxRent ||
+      filters.minRent ||
+      filters.bhk ||
+      filters.furnishing ||
+      filters.tenantPreference ||
+      filters.amenities.length > 0 ||
+      filters.verifiedOnly
+  );
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-        <Link to="/" className="hover:text-[#0F3D6E]">
-          Odisha
-        </Link>
-        <span>/</span>
-        <Link to="/odisha-rentals" className="hover:text-[#0F3D6E]">
-          Rentals
-        </Link>
-        {activeDistrict && (
-          <>
-            <span>/</span>
-            <Link to={`/odisha/${activeDistrict.slug}`} className="hover:text-[#0F3D6E]">
-              {activeDistrict.name}
+    <div>
+      {/* Clean Location Banner Header */}
+      <div className="border-b border-slate-200/80 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+            <Link to="/" className="hover:text-[#0F3D6E]">
+              Odisha
             </Link>
-          </>
-        )}
-        {activeBlock && (
-          <>
             <span>/</span>
-            <span className="font-medium text-slate-900">{activeBlock.name} Block</span>
-          </>
-        )}
-      </nav>
-
-      {/* Location Header */}
-      <div className="mt-4 flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-            {headingTitle}
-          </h1>
-          <p className="mt-1.5 text-sm text-slate-600">{headingSubtitle}</p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setMobileFiltersOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 lg:hidden"
-          >
-            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
-            Filters
-          </button>
-
-          <select
-            aria-label="Sort listings"
-            value={filters.sort}
-            onChange={(e) => updateQueryParam({ sort: e.target.value })}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-[#0F3D6E] focus:outline-none"
-          >
-            <option value="relevant">Sort: Most Relevant</option>
-            <option value="newest">Sort: Newest</option>
-            <option value="rent_asc">Sort: Rent Low to High</option>
-            <option value="rent_desc">Sort: Rent High to Low</option>
-            <option value="updated">Sort: Recently Updated</option>
-          </select>
-        </div>
-      </div>
-
-      {/* Quick Filter Chips */}
-      <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-2">
-        {quickChips.map((chip) => (
-          <button
-            key={chip.label}
-            type="button"
-            onClick={chip.onClick}
-            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-              chip.active
-                ? 'border-[#0F3D6E] bg-[#0F3D6E] text-white'
-                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
-            }`}
-          >
-            {chip.label}
-          </button>
-        ))}
-      </div>
-
-      {/* District Block / ULB Explorer Strip */}
-      {activeDistrict && !activeBlock && (
-        <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-base font-semibold text-slate-900">
-              Browse {activeDistrict.name} by Block & Urban Local Body
-            </h2>
-            <span className="text-xs text-slate-500">
-              Subdivisions: {activeDistrict.subdivisions.join(', ')}
-            </span>
-          </div>
-
-          {activeDistrict.ulbs.length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {activeDistrict.ulbs.map((u) => (
-                <button
-                  key={u.name}
-                  type="button"
-                  onClick={() =>
-                    updateQueryParam({ ulb: filters.ulbName === u.name ? null : u.name })
-                  }
-                  className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
-                    filters.ulbName === u.name
-                      ? 'border-[#0D9488] bg-[#0D9488] text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-[#0F3D6E]'
-                  }`}
-                >
-                  {u.name}
-                </button>
-              ))}
-            </div>
-          )}
-
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-6">
-            {activeDistrict.blocks.map((block) => {
-              const count = blockListingCounts[block.slug] || 0;
-              return (
-                <Link
-                  key={block.slug}
-                  to={`/odisha/${activeDistrict.slug}/${block.slug}`}
-                  className="rounded-lg border border-slate-200 px-3 py-2 text-xs transition-colors hover:border-[#0F3D6E] hover:bg-slate-50"
-                >
-                  <p className="font-medium text-slate-900 truncate">{block.name}</p>
-                  <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
-                    {count > 0 ? `${count} active` : '0 listings'}
-                  </p>
+            <Link to="/odisha-rentals" className="hover:text-[#0F3D6E]">
+              Rentals
+            </Link>
+            {activeDistrict && (
+              <>
+                <span>/</span>
+                <Link to={`/odisha/${activeDistrict.slug}`} className="hover:text-[#0F3D6E]">
+                  {activeDistrict.name}
                 </Link>
-              );
-            })}
-          </div>
-        </div>
-      )}
+              </>
+            )}
+            {activeBlock && (
+              <>
+                <span>/</span>
+                <span className="font-medium text-slate-900">{activeBlock.name} Block</span>
+              </>
+            )}
+          </nav>
 
-      {/* Known Localities in District/Block */}
-      {districtLocalities.length > 0 && (
-        <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-semibold text-slate-700">Localities:</span>
-          {districtLocalities.map((loc) => (
-            <button
-              key={loc}
-              type="button"
-              onClick={() => updateQueryParam({ locality: filters.locality === loc ? null : loc })}
-              className={`rounded-md border px-2.5 py-1 transition-colors ${
-                filters.locality === loc
-                  ? 'border-[#0F3D6E] bg-[#0F3D6E] text-white'
-                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
-              }`}
-            >
-              {loc}
-            </button>
-          ))}
-        </div>
-      )}
+          <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                {headingTitle}
+              </h1>
+              <p className="mt-1.5 max-w-3xl text-sm text-slate-600">{headingSubtitle}</p>
+            </div>
 
-      {/* Main Split: Desktop Sidebar Filters + Listing Grid */}
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <aside className="hidden lg:block lg:col-span-3">
-          <div className="sticky top-24 rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="font-display text-base font-semibold text-slate-900 mb-4">
-              Filter Rentals
-            </h2>
-            {filterFormContent}
-          </div>
-        </aside>
-
-        <div className="lg:col-span-9">
-          {/* Result Count Header */}
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-            <span className="tabular-nums font-medium text-slate-900">
-              {loading
-                ? 'Searching listings...'
-                : `${results.length} ${results.length === 1 ? 'property' : 'properties'}`}
-            </span>
-
-            {(filters.districtSlug ||
-              filters.query ||
-              filters.propertyType ||
-              filters.maxRent ||
-              filters.minRent ||
-              filters.bhk ||
-              filters.furnishing ||
-              filters.tenantPreference ||
-              filters.amenities.length > 0 ||
-              filters.verifiedOnly) && (
+            <div className="flex items-center gap-3 shrink-0">
               <button
                 type="button"
-                onClick={clearAllFilters}
-                className="text-xs font-semibold text-[#0F3D6E] hover:underline"
+                onClick={() => setMobileFiltersOpen(true)}
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50 lg:hidden"
               >
-                Reset all filters
+                <SlidersHorizontal className="h-4 w-4 text-[#0F3D6E]" aria-hidden="true" />
+                Filters
               </button>
-            )}
+
+              <select
+                aria-label="Sort listings"
+                value={filters.sort}
+                onChange={(e) => updateQueryParam({ sort: e.target.value })}
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:border-[#0F3D6E] focus:outline-none"
+              >
+                <option value="relevant">Sort: Recommended</option>
+                <option value="newest">Sort: Newest</option>
+                <option value="rent_asc">Sort: Rent Low to High</option>
+                <option value="rent_desc">Sort: Rent High to Low</option>
+                <option value="updated">Sort: Recently Updated</option>
+              </select>
+            </div>
           </div>
 
-          {error && (
-            <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
-              {error}
-            </div>
-          )}
+          {/* Quick Interactive Filter Controls */}
+          <div className="mt-5 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+            {quickChips.map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                onClick={chip.onClick}
+                className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  chip.active
+                    ? 'border-[#0F3D6E] bg-[#0F3D6E] text-white'
+                    : 'border-slate-200 bg-[#FAF8F5] text-slate-700 hover:border-slate-300 hover:bg-white'
+                }`}
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
 
-          {loading ? (
-            <ListingGridSkeleton count={6} />
-          ) : pagedResults.length > 0 ? (
-            <>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {pagedResults.map((property) => (
-                  <PropertyCard
-                    key={property.id}
-                    property={property}
-                    onShareClick={(p) =>
-                      incrementPropertyCounter(p.id, 'sharesCount', p.sharesCount || 0)
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        {/* District Block / ULB Explorer Strip */}
+        {activeDistrict && !activeBlock && (
+          <div className="mb-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
+                <h2 className="font-display text-base font-bold text-slate-900">
+                  Explore {activeDistrict.name} by Block &amp; Urban Local Body
+                </h2>
+              </div>
+              <span className="text-xs text-slate-500">
+                Subdivisions: {activeDistrict.subdivisions.join(', ')}
+              </span>
+            </div>
+
+            {activeDistrict.ulbs.length > 0 && (
+              <div className="mt-3.5 flex flex-wrap gap-2">
+                {activeDistrict.ulbs.map((u) => (
+                  <button
+                    key={u.name}
+                    type="button"
+                    onClick={() =>
+                      updateQueryParam({ ulb: filters.ulbName === u.name ? null : u.name })
                     }
-                  />
+                    className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                      filters.ulbName === u.name
+                        ? 'border-[#0D9488] bg-[#0D9488] text-white'
+                        : 'border-slate-200 bg-[#FAF8F5] text-slate-700 hover:border-[#0F3D6E] hover:bg-white'
+                    }`}
+                  >
+                    {u.name}
+                  </button>
                 ))}
               </div>
+            )}
 
-              {totalPages > 1 && (
-                <div className="mt-8 flex items-center justify-center gap-2">
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-6">
+              {activeDistrict.blocks.map((block) => {
+                const count = blockListingCounts[block.slug] || 0;
+                return (
+                  <Link
+                    key={block.slug}
+                    to={`/odisha/${activeDistrict.slug}/${block.slug}`}
+                    className="rounded-lg border border-slate-200 px-3 py-2 text-xs transition-colors hover:border-[#0F3D6E] hover:bg-[#FAF8F5]"
+                  >
+                    <p className="font-semibold text-slate-900 truncate">{block.name}</p>
+                    <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                      {count > 0 ? `${count} active` : '0 listings'}
+                    </p>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Known Localities in District/Block */}
+        {districtLocalities.length > 0 && (
+          <div className="mb-6 flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-semibold text-slate-700">Localities:</span>
+            {districtLocalities.map((loc) => (
+              <button
+                key={loc}
+                type="button"
+                onClick={() => updateQueryParam({ locality: filters.locality === loc ? null : loc })}
+                className={`rounded-lg border px-2.5 py-1 transition-colors ${
+                  filters.locality === loc
+                    ? 'border-[#0F3D6E] bg-[#0F3D6E] text-white'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
+                }`}
+              >
+                {loc}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Main Split: Desktop Sidebar Filters + Listing Grid */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <aside className="hidden lg:block lg:col-span-3">
+            <div className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-5">
+              <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+                <h2 className="font-display text-base font-bold text-slate-900">Filter Rentals</h2>
+                {hasActiveFilters && (
                   <button
                     type="button"
-                    disabled={page <= 1}
-                    onClick={() => setPage((p) => Math.max(1, p - 1))}
-                    className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 disabled:opacity-40"
+                    onClick={clearAllFilters}
+                    className="text-xs font-semibold text-[#EA580C] hover:underline"
                   >
-                    Previous
+                    Reset
                   </button>
-                  <span className="text-xs text-slate-600 tabular-nums">
-                    Page {page} of {totalPages}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={page >= totalPages}
-                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                    className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 disabled:opacity-40"
-                  >
-                    Next
-                  </button>
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="rounded-xl border border-slate-200 bg-white p-8 text-center sm:p-12">
-              <h3 className="font-display text-lg font-semibold text-slate-900">
-                {activeBlock
-                  ? `No rental properties listed in ${activeBlock.name} Block yet`
-                  : activeDistrict
-                  ? `No properties listed in ${activeDistrict.name} matching these filters`
-                  : 'No properties match your current filters'}
-              </h3>
-              <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
-                {activeBlock || activeDistrict
-                  ? 'Be the first owner to list a verified rental property in this area.'
-                  : 'Try clearing some filters, expanding to the whole district, or adjusting your rent range.'}
-              </p>
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                )}
+              </div>
+              {filterFormContent}
+            </div>
+          </aside>
+
+          <div className="lg:col-span-9">
+            {/* Result Count Bar */}
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
+              <span className="tabular-nums font-semibold text-slate-900">
+                {loading
+                  ? 'Searching Odisha listings...'
+                  : `${results.length} ${results.length === 1 ? 'rental' : 'rentals'} found${
+                      activeDistrict ? ` in ${activeDistrict.name}` : ' across Odisha'
+                    }`}
+              </span>
+
+              {hasActiveFilters && (
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="text-xs font-semibold text-[#0F3D6E] hover:text-[#EA580C]"
                 >
-                  Clear Filters
+                  Reset all filters
                 </button>
-                <Link
-                  to="/owner/list-property"
-                  className="rounded-lg bg-[#0F3D6E] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0B2E54]"
-                >
-                  List Your Property
-                </Link>
-              </div>
+              )}
             </div>
-          )}
+
+            {error && (
+              <div className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+                {error}
+              </div>
+            )}
+
+            {loading ? (
+              <ListingGridSkeleton count={6} />
+            ) : pagedResults.length > 0 ? (
+              <>
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+                  {pagedResults.map((property) => (
+                    <PropertyCard
+                      key={property.id}
+                      property={property}
+                      onShareClick={(p) =>
+                        incrementPropertyCounter(p.id, 'sharesCount', p.sharesCount || 0)
+                      }
+                    />
+                  ))}
+                </div>
+
+                {totalPages > 1 && (
+                  <div className="mt-8 flex items-center justify-center gap-3">
+                    <button
+                      type="button"
+                      disabled={page <= 1}
+                      onClick={() => setPage((p) => Math.max(1, p - 1))}
+                      className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                    >
+                      Previous
+                    </button>
+                    <span className="text-xs font-medium text-slate-600 tabular-nums">
+                      Page {page} of {totalPages}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={page >= totalPages}
+                      onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                      className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                    >
+                      Next
+                    </button>
+                  </div>
+                )}
+              </>
+            ) : (
+              <EmptyState
+                title={
+                  activeBlock
+                    ? `No rental properties listed in ${activeBlock.name} Block yet`
+                    : activeDistrict
+                    ? `No properties listed in ${activeDistrict.name} matching these filters`
+                    : 'No properties match your current filters'
+                }
+                description={
+                  activeBlock || activeDistrict
+                    ? 'Be the first owner to list a verified rental property in this area.'
+                    : 'Try clearing some filters, expanding to the whole district, or adjusting your rent range.'
+                }
+                primaryAction={{ label: 'List Your Property', to: '/owner/list-property' }}
+                secondaryAction={{ label: 'Clear All Filters', onClick: clearAllFilters }}
+              />
+            )}
+          </div>
         </div>
       </div>
 
       {/* Mobile Filter Bottom Sheet / Drawer */}
       {mobileFiltersOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end bg-slate-900/50 lg:hidden"
+          className="fixed inset-0 z-50 flex items-end bg-slate-950/60 backdrop-blur-xs lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Filter properties"
         >
           <div className="max-h-[85vh] w-full overflow-y-auto rounded-t-2xl bg-white p-5">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-              <h2 className="font-display text-lg font-semibold text-slate-900">
-                Filter Properties
-              </h2>
+            <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+              <h2 className="font-display text-lg font-bold text-slate-900">Filter Properties</h2>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
@@ -860,7 +867,7 @@ export const SearchBrowsePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(false)}
-              className="mt-5 w-full rounded-lg bg-[#0F3D6E] py-3 text-sm font-semibold text-white"
+              className="mt-5 w-full rounded-lg bg-[#EA580C] py-3 text-sm font-semibold text-white"
             >
               Show {results.length} {results.length === 1 ? 'Property' : 'Properties'}
             </button>

@@ -303,7 +303,7 @@ export const OwnerDashboardPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             to="/owner/list-property"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#0F3D6E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0B2E54] transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#EA580C] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#C2410C] transition-colors"
           >
             <Plus className="h-4 w-4" />
             Add Property
@@ -340,10 +340,10 @@ export const OwnerDashboardPage: React.FC = () => {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="rounded-xl border border-slate-200 bg-white p-4"
+            className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"
           >
-            <dt className="text-xs text-slate-500">{stat.label}</dt>
-            <dd className="mt-1 font-mono text-2xl font-bold text-slate-900 tabular-nums">
+            <dt className="text-xs font-medium text-slate-500">{stat.label}</dt>
+            <dd className="mt-1 font-mono text-2xl font-bold text-[#0F3D6E] tabular-nums">
               {stat.value}
             </dd>
           </div>

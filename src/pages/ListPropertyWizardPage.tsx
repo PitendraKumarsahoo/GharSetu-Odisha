@@ -861,16 +861,21 @@ export const ListPropertyWizardPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="border-b border-slate-200 pb-5">
-        <p className="text-xs font-semibold text-[#0D9488]">
-          Step {step} of {STEPS.length} · {STEPS[step - 1]}
-        </p>
-        <h1 className="mt-1 font-display text-2xl font-bold text-slate-900">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-semibold text-[#0D9488]">
+            Step {step} of {STEPS.length} · {STEPS[step - 1]}
+          </p>
+          <span className="font-mono text-xs font-semibold text-slate-500 tabular-nums">
+            {Math.round((step / STEPS.length) * 100)}% complete
+          </span>
+        </div>
+        <h1 className="mt-1 font-display text-2xl font-extrabold text-slate-900">
           {editId ? 'Edit Rental Listing' : 'Create Rental Property Listing'}
         </h1>
 
         {/* Step Progress Bar */}
-        <div className="mt-4 flex gap-1 overflow-x-auto pb-1">
+        <div className="mt-4 flex gap-1.5 overflow-x-auto pb-1">
           {STEPS.map((label, i) => {
             const num = i + 1;
             const active = num === step;
@@ -881,8 +886,9 @@ export const ListPropertyWizardPage: React.FC = () => {
                 type="button"
                 onClick={() => setStep(num)}
                 title={label}
-                className={`h-2 flex-1 min-w-5 rounded-full transition-colors ${
-                  active ? 'bg-[#0F3D6E]' : done ? 'bg-[#0D9488]' : 'bg-slate-200'
+                aria-label={`Step ${num}: ${label}`}
+                className={`h-2.5 flex-1 min-w-5 rounded-full transition-colors ${
+                  active ? 'bg-[#EA580C]' : done ? 'bg-[#0D9488]' : 'bg-slate-200'
                 }`}
               />
             );

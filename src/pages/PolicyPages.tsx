@@ -20,13 +20,13 @@ export const AboutPage: React.FC = () => {
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <h1 className="font-display text-3xl font-bold text-slate-900">About GharSetu Odisha</h1>
       <p className="mt-3 text-base text-slate-600 leading-relaxed">
-        GharSetu Odisha (&ldquo;Find a Place. Make It Home.&rdquo;) is a dedicated rental property
+        GharSetu Odisha (&ldquo;Find Your Place. Make It Home.&rdquo;) is a dedicated rental property
         discovery platform built specifically for Odisha&rsquo;s cities, towns, subdivisions,
         blocks, and rural localities.
       </p>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
           <h2 className="text-base font-semibold text-slate-900">
             Complete Odisha Administrative Hierarchy
           </h2>
@@ -37,7 +37,7 @@ export const AboutPage: React.FC = () => {
             landmarks, and PIN codes.
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
           <h2 className="text-base font-semibold text-slate-900">
             Transparent Owner Availability
           </h2>
@@ -51,7 +51,7 @@ export const AboutPage: React.FC = () => {
 
       <section className="mt-10">
         <h2 className="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
-        <div className="mt-4 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+        <div className="mt-4 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white shadow-xs">
           {MARKETPLACE_FAQS.map((faq) => (
             <div key={faq.question} className="p-5">
               <h3 className="text-sm font-semibold text-slate-900">{faq.question}</h3>
@@ -88,7 +88,7 @@ export const SafetyPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
+      <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <h2 className="text-base font-semibold text-slate-900">
           Essential Checklist Before Paying Any Deposit
         </h2>
@@ -102,7 +102,7 @@ export const SafetyPage: React.FC = () => {
         </ul>
       </div>
 
-      <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
+      <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
         <div className="flex items-start gap-3">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
           <div>
@@ -132,7 +132,7 @@ export const TermsPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <h1 className="font-display text-3xl font-bold text-slate-900">Terms of Service</h1>
-      <div className="mt-6 space-y-5 rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-700 leading-relaxed">
+      <div className="mt-6 space-y-5 rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-700 leading-relaxed shadow-xs">
         <p>
           By accessing GharSetu Odisha, visitors and property owners agree to provide accurate
           information and comply with applicable Indian and Odisha state laws.
@@ -168,7 +168,7 @@ export const PrivacyPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <h1 className="font-display text-3xl font-bold text-slate-900">Privacy Policy</h1>
-      <div className="mt-6 space-y-5 rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-700 leading-relaxed">
+      <div className="mt-6 space-y-5 rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-700 leading-relaxed shadow-xs">
         <p>
           <strong>1. Renters &amp; Visitors:</strong> Browsing rentals across Odisha requires no
           account. Saved properties and recent searches are stored locally in your browser.
@@ -201,7 +201,7 @@ export const OwnerPolicyPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <h1 className="font-display text-3xl font-bold text-slate-900">Owner Listing Policy</h1>
-      <div className="mt-6 space-y-4 rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-700 leading-relaxed">
+      <div className="mt-6 space-y-4 rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-700 leading-relaxed shadow-xs">
         <p>
           Every property listed on GharSetu Odisha must correspond to a real, rentable space located
           within Odisha&rsquo;s 30 districts.
@@ -219,7 +219,7 @@ export const OwnerPolicyPage: React.FC = () => {
         <div className="pt-2">
           <Link
             to="/owner/list-property"
-            className="inline-flex rounded-lg bg-[#0F3D6E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0B2E54]"
+            className="inline-flex rounded-xl bg-[#EA580C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#C2410C]"
           >
             Create a Property Listing
           </Link>
@@ -248,7 +248,7 @@ export const ContactPage: React.FC = () => {
         Need assistance with an owner verification request, geography correction, or listing report?
       </p>
 
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+      <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 space-y-4 shadow-xs">
         {config?.supportEmail ? (
           <div className="flex items-center gap-3 text-sm text-slate-800">
             <Mail className="h-4 w-4 text-[#0F3D6E]" />

@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Bookmark,
+  Camera,
   CheckCircle2,
   Clock,
+  Heart,
   Home,
   MapPin,
   Share2,
   ShieldCheck,
+  Video,
   XCircle,
 } from 'lucide-react';
 import { PropertyListing } from '../types/marketplace';
@@ -23,32 +25,37 @@ export function getAvailabilityDisplay(status: PropertyListing['availabilityStat
   switch (status) {
     case 'available':
       return {
-        label: 'AVAILABLE',
+        label: 'Available',
         className: 'bg-emerald-700 text-white',
+        textClass: 'text-emerald-700',
         Icon: CheckCircle2,
       };
     case 'available_soon':
       return {
-        label: 'AVAILABLE SOON',
+        label: 'Available Soon',
         className: 'bg-amber-600 text-white',
+        textClass: 'text-amber-700',
         Icon: Clock,
       };
     case 'currently_rented':
       return {
-        label: 'CURRENTLY RENTED',
+        label: 'Currently Rented',
         className: 'bg-slate-800 text-white',
+        textClass: 'text-slate-700',
         Icon: XCircle,
       };
     case 'under_review':
       return {
-        label: 'UNDER REVIEW',
-        className: 'bg-blue-700 text-white',
+        label: 'Under Review',
+        className: 'bg-[#0F3D6E] text-white',
+        textClass: 'text-[#0F3D6E]',
         Icon: Clock,
       };
     default:
       return {
-        label: 'NOT AVAILABLE',
+        label: 'Not Available',
         className: 'bg-slate-600 text-white',
+        textClass: 'text-slate-600',
         Icon: XCircle,
       };
   }
@@ -65,6 +72,10 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
     property.images?.find((i) => i.isCover)?.url ||
     property.images?.[0]?.url;
   const coverUrl = isDisplayableMediaUrl(rawCover) ? rawCover : '';
+  const hasVideo = Boolean(
+    isDisplayableMediaUrl(property.video?.url) || isDisplayableMediaUrl(property.videoUrl)
+  );
+  const photoCount = property.photoCount || (Array.isArray(property.images) ? property.images.length : 0);
 
   const isSaved = savedIds.includes(property.id);
   const avail = getAvailabilityDisplay(property.availabilityStatus);
@@ -119,14 +130,15 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
     .join(', ');
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      <Link to={`/property/${property.slug || property.id}`} className="relative block aspect-[16/10] w-full overflow-hidden bg-slate-100">
+    <article className="group flex flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg">
+      <Link
+        to={`/property/${property.slug || property.id}`}
+        className="relative block aspect-[16/10] w-full overflow-hidden bg-[#F3EFE7]"
+      >
         {coverUrl && !imgError ? (
           <>
             {!imgLoaded && (
-              <div className="absolute inset-0 flex items-center justify-center bg-slate-100 text-xs font-medium text-slate-500">
-                Loading image...
-              </div>
+              <div className="absolute inset-0 skeleton-shimmer" aria-hidden="true" />
             )}
             <img
               src={coverUrl}
@@ -135,20 +147,22 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
               referrerPolicy="no-referrer"
               onLoad={() => setImgLoaded(true)}
               onError={() => setImgError(true)}
-              className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] ${
+              className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
                 imgLoaded ? 'opacity-100' : 'opacity-0'
               }`}
             />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/65 via-slate-950/20 to-transparent" />
           </>
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-slate-100 px-4 text-center text-slate-500">
+          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F3EFE7] to-slate-100 px-4 text-center text-slate-500">
             <Home className="h-8 w-8 text-slate-400" aria-hidden="true" />
-            <span className="mt-2 text-xs font-medium">
+            <span className="mt-2 text-xs font-medium text-slate-600">
               {coverUrl && imgError ? 'Property image unavailable' : 'Photos not uploaded'}
             </span>
           </div>
         )}
 
+        {/* Top Bar Overlay: Status Tag & Save/Share Actions */}
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
           <span
             className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold tracking-wide shadow-sm ${avail.className}`}
@@ -162,116 +176,124 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
               type="button"
               onClick={handleSave}
               aria-label={isSaved ? 'Remove from saved properties' : 'Save property'}
-              className={`inline-flex h-8 w-8 items-center justify-center rounded-md border shadow-sm transition-colors ${
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border shadow-sm transition-colors ${
                 isSaved
-                  ? 'border-[#0F3D6E] bg-[#0F3D6E] text-white'
-                  : 'border-white/70 bg-white/95 text-slate-700 hover:bg-white'
+                  ? 'border-[#EA580C] bg-[#EA580C] text-white'
+                  : 'border-white/80 bg-white/95 text-slate-700 hover:bg-white hover:text-[#EA580C]'
               }`}
             >
-              <Bookmark className="h-4 w-4" aria-hidden="true" />
+              <Heart
+                className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`}
+                aria-hidden="true"
+              />
             </button>
             <button
               type="button"
               onClick={handleShare}
               aria-label="Share property link"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/70 bg-white/95 text-slate-700 shadow-sm hover:bg-white transition-colors"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/80 bg-white/95 text-slate-700 shadow-sm hover:bg-white hover:text-[#0F3D6E] transition-colors"
             >
               <Share2 className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
 
+        {/* Bottom Overlay: Media count */}
+        {(photoCount > 0 || hasVideo) && coverUrl && !imgError && (
+          <div className="absolute bottom-2.5 left-3 flex items-center gap-3 text-[11px] font-medium text-white">
+            {photoCount > 0 && (
+              <span className="inline-flex items-center gap-1">
+                <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="tabular-nums">{photoCount}</span>
+              </span>
+            )}
+            {hasVideo && (
+              <span className="inline-flex items-center gap-1">
+                <Video className="h-3.5 w-3.5" aria-hidden="true" />
+                Video
+              </span>
+            )}
+          </div>
+        )}
+
         {copied && (
-          <div className="absolute bottom-3 right-3 rounded-md bg-slate-900/90 px-2.5 py-1 text-xs font-medium text-white">
+          <div className="absolute bottom-2.5 right-3 rounded-md bg-slate-900/90 px-2.5 py-1 text-xs font-medium text-white">
             Link copied
           </div>
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        {/* Clean unboxed metadata row */}
-        <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
-          <span className="font-medium text-[#0F3D6E] truncate">
-            {property.propertyType}
-            {property.bhkLabel ? ` · ${property.bhkLabel}` : ''}
-          </span>
+      <div className="flex flex-1 flex-col p-5">
+        {/* Rent & Deposit Lead Row */}
+        <div className="flex items-baseline justify-between gap-2">
+          <div className="font-mono text-xl font-bold text-[#0F3D6E] tabular-nums">
+            {formatINR(property.monthlyRent)}
+            <span className="font-sans text-xs font-medium text-slate-500"> / month</span>
+          </div>
           {isOwnerVerified && (
-            <span className="inline-flex items-center gap-1 font-medium text-[#0D9488] shrink-0">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D9488] shrink-0">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              Verified
+              Verified Owner
             </span>
           )}
         </div>
 
         <Link
           to={`/property/${property.slug || property.id}`}
-          className="mt-1.5 font-display text-base font-semibold text-slate-900 line-clamp-1 hover:text-[#0F3D6E]"
+          className="mt-2 font-display text-base font-bold text-slate-900 line-clamp-1 group-hover:text-[#0F3D6E] transition-colors"
         >
           {property.title}
         </Link>
 
         <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-600 line-clamp-1">
-          <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#0D9488]" aria-hidden="true" />
           <span>{locationChain}</span>
         </p>
 
-        {/* Pricing Block */}
-        <div className="mt-3.5 border-t border-slate-100 pt-3">
-          <div className="flex items-baseline justify-between gap-2">
-            <div className="font-mono text-lg font-bold text-slate-900 tabular-nums">
-              {formatINR(property.monthlyRent)}
-              <span className="font-sans text-xs font-normal text-slate-500"> / month</span>
-            </div>
-            <span className="text-xs text-slate-500 tabular-nums">
-              Deposit {formatINR(property.securityDeposit)}
-            </span>
-          </div>
-          {property.maintenanceCharge > 0 && (
-            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
-              Maintenance {formatINR(property.maintenanceCharge)} · Est. monthly{' '}
-              <span className="font-medium text-slate-700">
-                {formatINR(property.estimatedMonthlyCost)}
-              </span>
-            </p>
-          )}
-        </div>
-
-        {/* Clean specifications line */}
+        {/* Clean Unboxed Specs Line */}
         <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
-          {typeof property.bedrooms === 'number' && property.bedrooms > 0 && (
-            <>
-              <span>{property.bedrooms} Bed</span>
-              <span aria-hidden="true">·</span>
-            </>
-          )}
+          <span className="font-medium text-slate-800">
+            {property.bhkLabel || property.propertyType}
+          </span>
           {typeof property.bathrooms === 'number' && property.bathrooms > 0 && (
             <>
-              <span>{property.bathrooms} Bath</span>
               <span aria-hidden="true">·</span>
+              <span>{property.bathrooms} Bath</span>
             </>
           )}
           {typeof property.areaSqFt === 'number' && property.areaSqFt > 0 && (
             <>
+              <span aria-hidden="true">·</span>
               <span className="tabular-nums">
                 {property.areaSqFt} {property.areaUnit || 'sq ft'}
               </span>
-              <span aria-hidden="true">·</span>
             </>
           )}
+          <span aria-hidden="true">·</span>
           <span>{property.furnishingStatus}</span>
         </div>
 
-        <div className="mt-auto pt-4 flex items-center justify-between gap-2 border-t border-slate-100 text-xs">
+        <div className="mt-2 text-xs text-slate-500 tabular-nums">
+          Deposit {formatINR(property.securityDeposit)}
+          {property.maintenanceCharge > 0 && (
+            <>
+              <span aria-hidden="true"> · </span>
+              Maintenance {formatINR(property.maintenanceCharge)}
+            </>
+          )}
+        </div>
+
+        <div className="mt-auto pt-4 mt-4 flex items-center justify-between gap-2 border-t border-slate-100 text-xs">
           <span className="text-slate-500 truncate">
             {property.tenantPreferences?.length
-              ? `For: ${property.tenantPreferences.slice(0, 2).join(', ')}`
-              : 'Direct Owner Listing'}
+              ? `${property.tenantPreferences.slice(0, 2).join(', ')}`
+              : 'Owner Listed'}
           </span>
           <Link
             to={`/property/${property.slug || property.id}`}
-            className="font-semibold text-[#0F3D6E] hover:underline whitespace-nowrap shrink-0"
+            className="font-semibold text-[#0F3D6E] group-hover:text-[#EA580C] transition-colors whitespace-nowrap shrink-0"
           >
-            View Details &rarr;
+            View Property &rarr;
           </Link>
         </div>
       </div>

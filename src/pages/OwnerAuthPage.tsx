@@ -148,9 +148,9 @@ export const OwnerAuthPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-xl px-4 py-12 sm:px-6">
-      <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <p className="text-xs font-semibold text-[#0D9488]">Property Owner Account</p>
-        <h1 className="mt-1 font-display text-2xl font-bold text-slate-900">
+        <h1 className="mt-1 font-display text-2xl font-extrabold text-slate-900">
           {firebaseUser ? 'Complete Your Owner Profile' : 'Sign In as Property Owner'}
         </h1>
         <p className="mt-2 text-sm text-slate-600">
@@ -163,7 +163,7 @@ export const OwnerAuthPage: React.FC = () => {
             <button
               type="button"
               onClick={signInWithGoogle}
-              className="flex w-full items-center justify-center gap-3 rounded-lg bg-[#0F3D6E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0B2E54] transition-colors"
+              className="flex w-full items-center justify-center gap-3 rounded-lg bg-[#0F3D6E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0A294B] transition-colors"
             >
               Continue with Google Account
             </button>
