@@ -178,7 +178,7 @@ export const SearchBrowsePage: React.FC = () => {
       if (!v) next.delete(k);
       else next.set(k, v);
     }
-    setSearchParams(next);
+    setSearchParams(next, { state: { preserveScroll: true } });
   };
 
   const handleDistrictChange = (newDistrict: string) => {

@@ -11,6 +11,13 @@ export interface DistrictRegionGeometry {
   centroid: Point2D;
 }
 
+export interface DistrictGeoPolygon {
+  district: OdishaDistrict;
+  latLngs: [number, number][];
+  bounds: [[number, number], [number, number]];
+  center: [number, number];
+}
+
 // Detailed Odisha state boundary silhouette aligned to svgX/svgY coordinates in odishaGeography.ts (480x420 viewBox)
 export const ODISHA_STATE_BOUNDARY: Point2D[] = [
   { x: 186, y: 40 },  // Sundargarh NW
@@ -52,6 +59,19 @@ export const ODISHA_STATE_OUTLINE_D =
   ODISHA_STATE_BOUNDARY.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ') +
   ' Z';
 
+// Geographic [lat, lng] Odisha state boundary enclosing all 30 real district coordinates
+export const ODISHA_STATE_LATLNGS: [number, number][] = ODISHA_STATE_BOUNDARY.map((p, idx) => {
+  if (idx === 15) return [18.86, 84.74];
+  if (idx === 16) return [18.62, 84.12];
+  if (idx === 17) return [18.72, 83.76];
+  return [Number((22.84 - p.y * 0.012).toFixed(4)), Number((80.78 + p.x * 0.0149).toFixed(4))];
+});
+
+export const ODISHA_GEO_BOUNDS: [[number, number], [number, number]] = [
+  [17.78, 81.3],
+  [22.58, 87.52],
+];
+
 /**
  * Clips a convex/simple polygon against a half-plane: dot(p - mid, normal) <= 0
  * using Sutherland-Hodgman edge clipping.
@@ -67,7 +87,7 @@ function clipPolygonHalfPlane(
     const da = (a.x - mid.x) * normal.x + (a.y - mid.y) * normal.y;
     const db = (b.x - mid.x) * normal.x + (b.y - mid.y) * normal.y;
     const denom = da - db;
-    if (Math.abs(denom) < 1e-6) return a;
+    if (Math.abs(denom) < 1e-9) return a;
     const t = da / denom;
     return {
       x: a.x + t * (b.x - a.x),
@@ -103,6 +123,7 @@ function polygonCentroid(pts: Point2D[], fallback: Point2D): Point2D {
 }
 
 let cachedGeometries: DistrictRegionGeometry[] | null = null;
+let cachedGeoPolygons: DistrictGeoPolygon[] | null = null;
 
 /**
  * Generates seamless clipped boundary regions for all 30 Odisha districts
@@ -138,4 +159,72 @@ export function getOdishaDistrictRegions(): DistrictRegionGeometry[] {
 
   cachedGeometries = regions;
   return regions;
+}
+
+/**
+ * Generates real geographic [lat, lng] polygons and Leaflet bounds for all 30 Odisha districts
+ * using equirectangular cosine-scaled Voronoi tessellation clipped to Odisha's state border.
+ */
+export function getOdishaDistrictGeoPolygons(): DistrictGeoPolygon[] {
+  if (cachedGeoPolygons) return cachedGeoPolygons;
+
+  const cosLat = Math.cos((20.2 * Math.PI) / 180);
+  const boundaryXY: Point2D[] = ODISHA_STATE_LATLNGS.map(([lat, lng]) => ({
+    x: lng * cosLat,
+    y: lat,
+  }));
+
+  const polygons: DistrictGeoPolygon[] = ODISHA_DISTRICTS.map((dist) => {
+    let cell: Point2D[] = [...boundaryXY];
+    const p1: Point2D = { x: dist.lng * cosLat, y: dist.lat };
+
+    for (const other of ODISHA_DISTRICTS) {
+      if (other.slug === dist.slug) continue;
+      const p2: Point2D = { x: other.lng * cosLat, y: other.lat };
+      const mid = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+      const normal = { x: p2.x - p1.x, y: p2.y - p1.y };
+      cell = clipPolygonHalfPlane(cell, mid, normal);
+      if (cell.length === 0) break;
+    }
+
+    const latLngs: [number, number][] =
+      cell.length >= 3
+        ? cell.map((p) => [Number(p.y.toFixed(4)), Number((p.x / cosLat).toFixed(4))])
+        : [
+            [dist.lat - 0.18, dist.lng - 0.18],
+            [dist.lat + 0.18, dist.lng - 0.18],
+            [dist.lat + 0.18, dist.lng + 0.18],
+            [dist.lat - 0.18, dist.lng + 0.18],
+          ];
+
+    let minLat = Infinity;
+    let maxLat = -Infinity;
+    let minLng = Infinity;
+    let maxLng = -Infinity;
+    for (const [lat, lng] of latLngs) {
+      if (lat < minLat) minLat = lat;
+      if (lat > maxLat) maxLat = lat;
+      if (lng < minLng) minLng = lng;
+      if (lng > maxLng) maxLng = lng;
+    }
+
+    const centroidXY = polygonCentroid(cell, p1);
+    const center: [number, number] = [
+      Number(centroidXY.y.toFixed(4)),
+      Number((centroidXY.x / cosLat).toFixed(4)),
+    ];
+
+    return {
+      district: dist,
+      latLngs,
+      bounds: [
+        [minLat, minLng],
+        [maxLat, maxLng],
+      ],
+      center,
+    };
+  });
+
+  cachedGeoPolygons = polygons;
+  return polygons;
 }

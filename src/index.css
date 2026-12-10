@@ -60,6 +60,25 @@
   animation: subtleShimmer 1.6s ease-in-out infinite;
 }
 
+@keyframes countBadgePop {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.84) translateY(2px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-count-badge {
+  animation: countBadgePop 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

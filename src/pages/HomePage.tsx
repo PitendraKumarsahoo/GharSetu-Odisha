@@ -128,6 +128,7 @@ export const HomePage: React.FC = () => {
   const [selectedDistrict, setSelectedDistrict] = useState<OdishaDistrict>(
     () => ODISHA_DISTRICTS.find((d) => d.slug === 'khordha') || ODISHA_DISTRICTS[0]
   );
+  const [mapFilteredDistrictSlug, setMapFilteredDistrictSlug] = useState<string | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
@@ -176,12 +177,45 @@ export const HomePage: React.FC = () => {
     [listings]
   );
 
+  const displayedListings = useMemo(() => {
+    if (!mapFilteredDistrictSlug) return availableListings;
+    return availableListings.filter((p) => p.districtSlug === mapFilteredDistrictSlug);
+  }, [availableListings, mapFilteredDistrictSlug]);
+
+  const mapFilteredDistrict = useMemo(
+    () =>
+      mapFilteredDistrictSlug
+        ? ODISHA_DISTRICTS.find((d) => d.slug === mapFilteredDistrictSlug) || null
+        : null,
+    [mapFilteredDistrictSlug]
+  );
+
   const countsByDistrict = useMemo(() => {
     const map: Record<string, number> = {};
     for (const item of availableListings) {
       map[item.districtSlug] = (map[item.districtSlug] || 0) + 1;
     }
     return map;
+  }, [availableListings]);
+
+  const avgRentByDistrict = useMemo(() => {
+    const totals: Record<string, { sum: number; count: number }> = {};
+    for (const item of availableListings) {
+      if (item.monthlyRent > 0) {
+        if (!totals[item.districtSlug]) {
+          totals[item.districtSlug] = { sum: 0, count: 0 };
+        }
+        totals[item.districtSlug].sum += item.monthlyRent;
+        totals[item.districtSlug].count += 1;
+      }
+    }
+    const avgMap: Record<string, number> = {};
+    for (const [slug, { sum, count }] of Object.entries(totals)) {
+      if (count > 0) {
+        avgMap[slug] = Math.round(sum / count);
+      }
+    }
+    return avgMap;
   }, [availableListings]);
 
   const activeDistrictsCount = useMemo(
@@ -292,6 +326,9 @@ export const HomePage: React.FC = () => {
       <HeroSearch
         totalActiveListings={availableListings.length}
         activeDistrictsCount={activeDistrictsCount}
+        availableListings={availableListings}
+        countsByDistrict={countsByDistrict}
+        listingsLoading={loading}
       />
 
       {/* 2. Interactive 30-District Map + Selected District Panel */}
@@ -322,14 +359,22 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-7">
             <OdishaDistrictMap
               countsByDistrict={countsByDistrict}
+              avgRentByDistrict={avgRentByDistrict}
               selectedDistrictSlug={selectedDistrict.slug}
-              onSelectDistrict={setSelectedDistrict}
+              filteredByMap={Boolean(mapFilteredDistrictSlug)}
+              onSelectDistrict={(dist) => {
+                setSelectedDistrict(dist);
+                setMapFilteredDistrictSlug(dist.slug);
+              }}
+              onResetZoom={() => setMapFilteredDistrictSlug(null)}
             />
           </div>
           <div className="lg:col-span-5">
             <DistrictPanel
               district={selectedDistrict}
               activeCount={countsByDistrict[selectedDistrict.slug] || 0}
+              listings={availableListings}
+              loading={loading}
             />
           </div>
         </div>
@@ -383,32 +428,57 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 4. Homes You Can Move Into — Live Properties */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section id="live-listings-feed" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold text-[#0D9488]">Real Database Listings</p>
+            <p className="text-xs font-semibold text-[#0D9488]">
+              {mapFilteredDistrict
+                ? `Filtered by Map Selection · ${mapFilteredDistrict.name} District`
+                : 'Real Database Listings'}
+            </p>
             <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              Homes you can move into
+              {mapFilteredDistrict
+                ? `Rentals in ${mapFilteredDistrict.name} District`
+                : 'Homes you can move into'}
             </h2>
             <p className="mt-1.5 text-sm text-slate-600">
               {loading
                 ? 'Loading active listings from database...'
-                : availableListings.length > 0
-                ? `${availableListings.length} active ${
-                    availableListings.length === 1 ? 'listing' : 'listings'
-                  } currently published by Odisha property owners.`
+                : displayedListings.length > 0
+                ? `${displayedListings.length} active ${
+                    displayedListings.length === 1 ? 'listing' : 'listings'
+                  } currently published${
+                    mapFilteredDistrict ? ` in ${mapFilteredDistrict.name}` : ' by Odisha property owners'
+                  }.`
+                : mapFilteredDistrict
+                ? `No published listings in ${mapFilteredDistrict.name} yet.`
                 : 'Every property shown here is genuinely submitted by an Odisha owner.'}
             </p>
           </div>
-          {availableListings.length > 0 && (
-            <Link
-              to="/odisha-rentals"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F3D6E] hover:text-[#EA580C] transition-colors whitespace-nowrap"
-            >
-              <span>View all properties</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            {mapFilteredDistrict && (
+              <button
+                type="button"
+                onClick={() => setMapFilteredDistrictSlug(null)}
+                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-[#0F3D6E] hover:text-[#0F3D6E] transition-colors whitespace-nowrap"
+              >
+                Show all Odisha ({availableListings.length})
+              </button>
+            )}
+            {displayedListings.length > 0 && (
+              <Link
+                to={mapFilteredDistrict ? `/odisha/${mapFilteredDistrict.slug}` : '/odisha-rentals'}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F3D6E] hover:text-[#EA580C] transition-colors whitespace-nowrap"
+              >
+                <span>
+                  {mapFilteredDistrict
+                    ? `Browse all in ${mapFilteredDistrict.name}`
+                    : 'View all properties'}
+                </span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
         </div>
 
         {error && (
@@ -421,11 +491,11 @@ export const HomePage: React.FC = () => {
           <div className="mt-7">
             <ListingGridSkeleton count={3} />
           </div>
-        ) : availableListings.length > 0 ? (
+        ) : displayedListings.length > 0 ? (
           <>
             {/* Mobile horizontal swipe carousel + Desktop 3-col grid */}
             <div className="mt-7 flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory no-scrollbar md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-3">
-              {availableListings.slice(0, 6).map((property) => (
+              {displayedListings.slice(0, 6).map((property) => (
                 <div
                   key={property.id}
                   className="w-[84vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none"
@@ -440,6 +510,31 @@ export const HomePage: React.FC = () => {
               ))}
             </div>
           </>
+        ) : mapFilteredDistrict ? (
+          <div className="mt-7 rounded-2xl border border-slate-200 bg-white p-8 text-center">
+            <p className="font-display text-lg font-bold text-slate-900">
+              No rentals published in {mapFilteredDistrict.name} yet
+            </p>
+            <p className="mt-1.5 text-sm text-slate-600">
+              You can view all {availableListings.length} active rentals across Odisha or list your
+              property in {mapFilteredDistrict.name}.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setMapFilteredDistrictSlug(null)}
+                className="rounded-lg bg-[#0F3D6E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0A294B] transition-colors"
+              >
+                Show All Odisha Rentals
+              </button>
+              <Link
+                to="/owner/list-property"
+                className="rounded-lg border border-slate-200 bg-[#FAF8F5] px-4 py-2 text-xs font-semibold text-[#EA580C] hover:bg-white transition-colors"
+              >
+                List Property in {mapFilteredDistrict.name}
+              </Link>
+            </div>
+          </div>
         ) : (
           <div className="mt-7">
             <EmptyState

@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { scrollPageToTopInstant } from '../components/ScrollToTop';
 import {
   ArrowLeft,
   ArrowRight,
@@ -421,6 +422,15 @@ export const ListPropertyWizardPage: React.FC = () => {
     furnishingStatus,
     tenantPreferences,
   ]);
+
+  const initialStepRef = useRef(true);
+  useEffect(() => {
+    if (initialStepRef.current) {
+      initialStepRef.current = false;
+      return;
+    }
+    scrollPageToTopInstant();
+  }, [step]);
 
   const restoreLocalDraft = () => {
     try {

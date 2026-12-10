@@ -40,6 +40,7 @@ import {
 } from '../types/marketplace';
 import { getAvailabilityDisplay, PropertyCard } from '../components/PropertyCard';
 import { PropertyMapPanel } from '../components/PropertyMapPanel';
+import { RentalCalculatorWidget } from '../components/RentalCalculatorWidget';
 
 export const PropertyDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -770,6 +771,9 @@ export const PropertyDetailPage: React.FC = () => {
                 : 'Direct Owner Listing — No platform brokerage claimed.'}
             </p>
           </section>
+
+          {/* Interactive Tenant Affordability & Landlord Yield Calculator */}
+          <RentalCalculatorWidget property={property} />
 
           {/* Furnishing & Amenities */}
           {((property.furnishingItems && property.furnishingItems.length > 0) ||

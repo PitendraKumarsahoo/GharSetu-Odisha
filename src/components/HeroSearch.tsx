@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -11,6 +11,7 @@ import {
   Search,
   ShieldCheck,
   Store,
+  X,
 } from 'lucide-react';
 import {
   ODISHA_DISTRICTS,
@@ -18,6 +19,8 @@ import {
   getDistrictBySlug,
 } from '../data/odishaGeography';
 import { recordRecentSearch } from '../lib/localPreferences';
+import { filterAndSortProperties } from '../lib/marketplaceService';
+import { FurnishingStatus, PropertyListing } from '../types/marketplace';
 import heroOdishaImg from '../assets/images/hero_odisha_home_1796042322629.jpg';
 
 type HeroSearchTab = 'all' | 'homes' | 'apartments' | 'pg' | 'rooms' | 'commercial';
@@ -25,6 +28,9 @@ type HeroSearchTab = 'all' | 'homes' | 'apartments' | 'pg' | 'rooms' | 'commerci
 interface HeroSearchProps {
   totalActiveListings: number;
   activeDistrictsCount: number;
+  availableListings?: PropertyListing[];
+  countsByDistrict?: Record<string, number>;
+  listingsLoading?: boolean;
 }
 
 const SEARCH_TABS: Array<{
@@ -71,6 +77,17 @@ const SEARCH_TABS: Array<{
   },
 ];
 
+const TOP_DISTRICTS: Array<{ slug: string; name: string }> = [
+  { slug: 'khordha', name: 'Khordha' },
+  { slug: 'cuttack', name: 'Cuttack' },
+  { slug: 'puri', name: 'Puri' },
+  { slug: 'ganjam', name: 'Ganjam' },
+  { slug: 'sundargarh', name: 'Sundargarh' },
+  { slug: 'sambalpur', name: 'Sambalpur' },
+  { slug: 'balasore', name: 'Balasore' },
+  { slug: 'angul', name: 'Angul' },
+];
+
 const QUICK_ODISHA_HUBS: Array<{
   label: string;
   districtSlug: string;
@@ -84,9 +101,100 @@ const QUICK_ODISHA_HUBS: Array<{
   { label: 'Berhampur', districtSlug: 'ganjam', ulb: 'Berhampur Municipal Corporation' },
 ];
 
+interface AnimatedTabBadgeProps {
+  count: number;
+  active: boolean;
+  loading: boolean;
+}
+
+const AnimatedTabBadge: React.FC<AnimatedTabBadgeProps> = ({ count, active, loading }) => {
+  const [displayValue, setDisplayValue] = useState(count);
+  const prevRef = useRef(count);
+
+  useEffect(() => {
+    const startVal = prevRef.current;
+    const endVal = count;
+    if (startVal === endVal) {
+      setDisplayValue(endVal);
+      return;
+    }
+
+    const reducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reducedMotion) {
+      prevRef.current = endVal;
+      setDisplayValue(endVal);
+      return;
+    }
+
+    let rafId = 0;
+    const duration = 280;
+    const startTime = performance.now();
+
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayValue(Math.round(startVal + (endVal - startVal) * eased));
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        prevRef.current = endVal;
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => {
+      cancelAnimationFrame(rafId);
+      prevRef.current = endVal;
+    };
+  }, [count]);
+
+  if (loading) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`inline-block h-5 w-6 rounded-full ${
+          active ? 'bg-white/25 animate-pulse' : 'skeleton-shimmer'
+        }`}
+      />
+    );
+  }
+
+  return (
+    <span
+      key={count}
+      aria-label={`${count} live listings`}
+      className={`animate-count-badge inline-flex min-w-[22px] items-center justify-center gap-1 rounded-full px-1.5 py-0.5 text-[11px] font-bold leading-none tabular-nums transition-colors duration-200 ${
+        active
+          ? 'bg-white/20 text-white ring-1 ring-white/25'
+          : count > 0
+            ? 'bg-[#0D9488]/12 text-[#0F766E] ring-1 ring-[#0D9488]/20'
+            : 'bg-slate-200/75 text-slate-500'
+      }`}
+    >
+      {count > 0 && (
+        <span
+          aria-hidden="true"
+          className={`h-1.5 w-1.5 rounded-full transition-transform duration-200 ${
+            active ? 'bg-[#5EEAD4] animate-pulse' : 'bg-[#0D9488]'
+          }`}
+        />
+      )}
+      <span>{displayValue}</span>
+    </span>
+  );
+};
+
 export const HeroSearch: React.FC<HeroSearchProps> = ({
   totalActiveListings,
   activeDistrictsCount,
+  availableListings = [],
+  countsByDistrict = {},
+  listingsLoading = false,
 }) => {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<HeroSearchTab>('all');
@@ -104,6 +212,82 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
     () => SEARCH_TABS.find((t) => t.id === activeTab) || SEARCH_TABS[0],
     [activeTab]
   );
+
+  // Scope tab badge counts dynamically to the active quick-selected or dropdown district
+  const scopedListings = useMemo(() => {
+    if (!districtSlug) return availableListings;
+    return availableListings.filter((item) => item.districtSlug === districtSlug);
+  }, [availableListings, districtSlug]);
+
+  const tabCounts = useMemo<Record<HeroSearchTab, number>>(() => {
+    let homes = 0;
+    let apartments = 0;
+    let pg = 0;
+    let rooms = 0;
+    let commercial = 0;
+    for (const item of scopedListings) {
+      if (item.category === 'residential') homes += 1;
+      if (item.propertyType === 'Apartment / Flat') apartments += 1;
+      if (item.propertyType === 'PG') pg += 1;
+      if (item.propertyType === 'Room') rooms += 1;
+      if (item.category === 'commercial') commercial += 1;
+    }
+    return {
+      all: scopedListings.length,
+      homes,
+      apartments,
+      pg,
+      rooms,
+      commercial,
+    };
+  }, [scopedListings]);
+
+  // Exact live match count preview matching the full search filter state
+  const liveMatchCount = useMemo(() => {
+    if (listingsLoading) return null;
+    const category =
+      activeTab === 'homes' ? 'residential' : activeTab === 'commercial' ? 'commercial' : '';
+    const propertyType =
+      activeTab === 'apartments'
+        ? 'Apartment / Flat'
+        : activeTab === 'pg'
+          ? 'PG'
+          : activeTab === 'rooms'
+            ? 'Room'
+            : '';
+
+    return filterAndSortProperties(availableListings, {
+      query: queryText,
+      districtSlug,
+      blockSlug: blockOrUlb.startsWith('block:') ? blockOrUlb.slice(6) : '',
+      ulbName: blockOrUlb.startsWith('ulb:') ? blockOrUlb.slice(4) : '',
+      locality: '',
+      category,
+      propertyType,
+      minRent: '',
+      maxRent: budgetMax,
+      bhk: activeTab !== 'commercial' && activeTab !== 'pg' && activeTab !== 'rooms' ? bhk : '',
+      furnishing: (furnishing as FurnishingStatus | '') || '',
+      floorGroup: '',
+      tenantPreference:
+        activeTab === 'pg' || activeTab === 'rooms' || activeTab === 'commercial' ? tenantPref : '',
+      amenities: [],
+      availability: 'available_only',
+      verifiedOnly: false,
+      sort: 'relevant',
+    }).length;
+  }, [
+    listingsLoading,
+    availableListings,
+    activeTab,
+    queryText,
+    districtSlug,
+    blockOrUlb,
+    budgetMax,
+    bhk,
+    furnishing,
+    tenantPref,
+  ]);
 
   const buildTabParams = (params: URLSearchParams) => {
     if (activeTab === 'homes') {
@@ -127,6 +311,11 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
     if (nextTab !== activeTab) {
       setTenantPref('');
     }
+  };
+
+  const handleQuickDistrictSelect = (slug: string) => {
+    setDistrictSlug((prev) => (prev === slug && slug !== '' ? '' : slug));
+    setBlockOrUlb('');
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -187,6 +376,8 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
     recordRecentSearch(hub.label, url);
     navigate(url);
   };
+
+  const isTopDistrictSelected = TOP_DISTRICTS.some((d) => d.slug === districtSlug);
 
   return (
     <section className="relative bg-[#FAF8F5]">
@@ -306,15 +497,16 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
           onSubmit={handleSubmit}
           className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_18px_45px_-18px_rgba(11,40,73,0.22)] sm:p-6"
         >
-          {/* Top Bar inside Search Dock: Rental Type Tabs + Owner Link */}
-          <div className="flex flex-col gap-3 border-b border-slate-200/80 pb-4 lg:flex-row lg:items-center lg:justify-between">
+          {/* Top Bar inside Search Dock: Rental Type Tabs with Animated Live Count Badges */}
+          <div className="flex flex-col gap-3 border-b border-slate-200/80 pb-4 xl:flex-row xl:items-center xl:justify-between">
             <div
               role="tablist"
               aria-label="Rental property types"
-              className="flex items-center gap-1.5 overflow-x-auto rounded-xl bg-[#F3EFE7] p-1 no-scrollbar"
+              className="flex items-center gap-1.5 overflow-x-auto rounded-xl bg-[#F3EFE7] p-1.5 no-scrollbar"
             >
               {SEARCH_TABS.map(({ id, label, Icon }) => {
                 const active = activeTab === id;
+                const count = tabCounts[id] ?? 0;
                 return (
                   <button
                     key={id}
@@ -322,21 +514,26 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                     role="tab"
                     aria-selected={active}
                     onClick={() => handleTabChange(id)}
-                    className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D6E] ${
+                    className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D6E] ${
                       active
                         ? 'bg-[#0F3D6E] text-white shadow-xs'
-                        : 'text-slate-700 hover:bg-white/80 hover:text-slate-900'
+                        : 'text-slate-700 hover:bg-white/85 hover:text-slate-900'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden={true} />
                     <span>{label}</span>
+                    <AnimatedTabBadge
+                      count={count}
+                      active={active}
+                      loading={listingsLoading}
+                    />
                   </button>
                 );
               })}
             </div>
 
             <div className="flex items-center justify-between gap-4 text-xs text-slate-500">
-              <span className="hidden xl:inline truncate max-w-[300px]">{activeTabMeta.hint}</span>
+              <span className="hidden 2xl:inline truncate max-w-[260px]">{activeTabMeta.hint}</span>
               <Link
                 to="/owner/list-property"
                 className="inline-flex items-center gap-1 font-semibold text-[#0F3D6E] hover:text-[#EA580C] transition-colors whitespace-nowrap shrink-0"
@@ -345,6 +542,99 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
+          </div>
+
+          {/* Quick-Select Top District Filter Pill Bar */}
+          <div className="mt-3.5 flex flex-wrap items-center gap-2 border-b border-slate-100 pb-3.5">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 whitespace-nowrap shrink-0">
+              <MapPin className="h-3.5 w-3.5 text-[#0D9488]" aria-hidden="true" />
+              <span>Quick District Filter:</span>
+            </span>
+
+            <div
+              role="group"
+              aria-label="Quick filter by top Odisha districts"
+              className="flex flex-1 items-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar"
+            >
+              <button
+                type="button"
+                aria-pressed={districtSlug === ''}
+                onClick={() => handleQuickDistrictSelect('')}
+                className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D6E] ${
+                  districtSlug === ''
+                    ? 'border-[#0F3D6E] bg-[#0F3D6E] text-white shadow-xs'
+                    : 'border-slate-200 bg-[#FAF8F5] text-slate-700 hover:border-[#0F3D6E]/40 hover:bg-white'
+                }`}
+              >
+                <span>All Districts</span>
+                {!listingsLoading && (
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none tabular-nums ${
+                      districtSlug === ''
+                        ? 'bg-white/20 text-white'
+                        : 'bg-slate-200/80 text-slate-600'
+                    }`}
+                  >
+                    {totalActiveListings}
+                  </span>
+                )}
+              </button>
+
+              {TOP_DISTRICTS.map((dist) => {
+                const selected = districtSlug === dist.slug;
+                const dCount = countsByDistrict[dist.slug] || 0;
+                return (
+                  <button
+                    key={dist.slug}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => handleQuickDistrictSelect(dist.slug)}
+                    className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] ${
+                      selected
+                        ? 'border-[#0D9488] bg-[#0D9488] text-white shadow-xs'
+                        : 'border-slate-200 bg-[#FAF8F5] text-slate-700 hover:border-[#0D9488]/50 hover:bg-white hover:text-[#0F3D6E]'
+                    }`}
+                  >
+                    <span>{dist.name}</span>
+                    {!listingsLoading && (
+                      <span
+                        className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none tabular-nums ${
+                          selected
+                            ? 'bg-white/20 text-white'
+                            : dCount > 0
+                              ? 'bg-[#0D9488]/12 text-[#0F766E]'
+                              : 'bg-slate-200/75 text-slate-500'
+                        }`}
+                      >
+                        {dCount}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+
+              {selectedDistrict && !isTopDistrictSelected && (
+                <button
+                  type="button"
+                  aria-pressed={true}
+                  onClick={() => handleQuickDistrictSelect('')}
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#0D9488] bg-[#0D9488] px-3 py-1 text-xs font-semibold text-white shadow-xs whitespace-nowrap shrink-0"
+                >
+                  <span>{selectedDistrict.name}</span>
+                  <X className="h-3 w-3" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+
+            {selectedDistrict && (
+              <Link
+                to={`/odisha/${selectedDistrict.slug}`}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D9488] hover:text-[#0F3D6E] transition-colors whitespace-nowrap shrink-0"
+              >
+                <span>Open {selectedDistrict.name} page</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            )}
           </div>
 
           {/* Search Controls Grid */}
@@ -529,14 +819,23 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
               className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#EA580C] px-7 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#C2410C] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] focus-visible:ring-offset-2"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
-              <span>Search Properties</span>
+              <span>
+                {selectedDistrict
+                  ? `Search ${selectedDistrict.name}`
+                  : 'Search Properties'}
+              </span>
+              {liveMatchCount !== null && (
+                <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold leading-none tabular-nums">
+                  {liveMatchCount}
+                </span>
+              )}
             </button>
           </div>
 
           {/* Interactive Popular Cities Quick Links */}
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-xs font-medium text-slate-500">Popular Odisha hubs:</span>
+              <span className="mr-1 text-xs font-medium text-slate-500">Popular city hubs:</span>
               {QUICK_ODISHA_HUBS.map((hub) => (
                 <button
                   key={hub.label}
