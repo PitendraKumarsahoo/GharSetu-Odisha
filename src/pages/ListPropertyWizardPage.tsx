@@ -870,70 +870,77 @@ export const ListPropertyWizardPage: React.FC = () => {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 mb-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-semibold text-[#0D9488]">
-            Step {step} of {STEPS.length} · {STEPS[step - 1]}
-          </p>
-          <span className="font-mono text-xs font-semibold text-slate-500 tabular-nums">
-            {Math.round((step / STEPS.length) * 100)}% complete
-          </span>
-        </div>
-        <h1 className="mt-1 font-display text-2xl font-extrabold text-slate-900">
-          {editId ? 'Edit Rental Listing' : 'Create Rental Property Listing'}
-        </h1>
+    <div>
+      <div className="banner-coastal-navy relative overflow-hidden border-b border-[#143B64] text-white">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#0D9488] via-[#C89B54] to-[#EA580C]"
+        />
+        <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#5EEAD4]">
+              Step {step} of {STEPS.length} · {STEPS[step - 1]}
+            </p>
+            <span className="font-mono text-xs font-bold text-[#D4A85F] tabular-nums">
+              {Math.round((step / STEPS.length) * 100)}% complete
+            </span>
+          </div>
+          <h1 className="mt-1.5 font-display text-2xl font-extrabold text-white sm:text-3xl">
+            {editId ? 'Edit Rental Listing' : 'Create Rental Property Listing'}
+          </h1>
 
-        {/* Step Progress Bar */}
-        <div className="mt-4 flex gap-1.5 overflow-x-auto pb-1">
-          {STEPS.map((label, i) => {
-            const num = i + 1;
-            const active = num === step;
-            const done = num < step;
-            return (
-              <button
-                key={label}
-                type="button"
-                onClick={() => setStep(num)}
-                title={label}
-                aria-label={`Step ${num}: ${label}`}
-                className={`h-2.5 flex-1 min-w-5 rounded-full transition-colors ${
-                  active ? 'bg-[#EA580C]' : done ? 'bg-[#0D9488]' : 'bg-slate-200'
-                }`}
-              />
-            );
-          })}
+          {/* Step Progress Bar */}
+          <div className="mt-4 flex gap-1.5 overflow-x-auto pb-1">
+            {STEPS.map((label, i) => {
+              const num = i + 1;
+              const active = num === step;
+              const done = num < step;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => setStep(num)}
+                  title={label}
+                  aria-label={`Step ${num}: ${label}`}
+                  className={`h-2.5 flex-1 min-w-5 rounded-full transition-colors ${
+                    active ? 'bg-[#EA580C]' : done ? 'bg-[#5EEAD4]' : 'bg-white/20'
+                  }`}
+                />
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      {hasSavedDraftPrompt && (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs">
-          <span className="font-medium text-slate-800">
-            You have an unfinished property draft saved locally.
-          </span>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={restoreLocalDraft}
-              className="rounded-lg bg-[#0F3D6E] px-3 py-1.5 font-semibold text-white"
-            >
-              Continue Listing
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                localStorage.removeItem(DRAFT_STORAGE_KEY);
-                setHasSavedDraftPrompt(false);
-              }}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700"
-            >
-              Discard Draft
-            </button>
+      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+        {hasSavedDraftPrompt && (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5C99B] bg-[#FCF7EC] p-4 text-xs">
+            <span className="font-semibold text-slate-800">
+              You have an unfinished property draft saved locally.
+            </span>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={restoreLocalDraft}
+                className="rounded-lg bg-[#0F3D6E] px-3 py-1.5 font-semibold text-white"
+              >
+                Continue Listing
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  localStorage.removeItem(DRAFT_STORAGE_KEY);
+                  setHasSavedDraftPrompt(false);
+                }}
+                className="rounded-lg border border-[#D8D0C1] bg-white px-3 py-1.5 font-medium text-slate-700"
+              >
+                Discard Draft
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      <div className="mt-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-7">
+        <div className="surface-architectural rounded-2xl p-5 sm:p-7">
         {/* Step 1: Property Type */}
         {step === 1 && (
           <div className="space-y-5">
@@ -2418,6 +2425,7 @@ export const ListPropertyWizardPage: React.FC = () => {
             </button>
           )}
         </div>
+      </div>
       </div>
     </div>
   );

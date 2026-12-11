@@ -6,8 +6,11 @@ import {
   getDoc,
   getDocFromServer,
   getDocs,
+  limit,
+  onSnapshot,
   orderBy,
   query,
+  runTransaction,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -31,14 +34,18 @@ import {
   OwnerVerification,
   PlatformSettings,
   PropertyContact,
+  PropertyDailyStat,
   PropertyHistory,
   PropertyListing,
   PropertyMediaImage,
   PropertyMediaVideo,
   PropertyPhoto,
   PropertyUnit,
+  RentalAgreementItem,
   ReportItem,
+  ScreeningCheckState,
   SearchFilters,
+  TenantScreeningItem,
   UserProfile,
 } from '../types/marketplace';
 import { toGeoSlug } from '../data/odishaGeography';
@@ -748,13 +755,47 @@ export async function fetchPublicProperties(): Promise<PropertyListing[]> {
   try {
     const q = query(
       collection(db, 'properties'),
-      where('status', 'in', ['published', 'rented', 'paused', 'expired'])
+      where('status', 'in', ['published', 'rented', 'paused', 'expired']),
+      limit(300)
     );
     const snap = await getDocs(q);
     return snap.docs.map((d) => ({ ...(d.data() as Omit<PropertyListing, 'id'>), id: d.id }));
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, path);
   }
+}
+
+export function subscribePublicProperties(
+  onUpdate: (listings: PropertyListing[]) => void,
+  onError?: (err: unknown) => void
+): () => void {
+  const path = 'properties';
+  const q = query(
+    collection(db, 'properties'),
+    where('status', 'in', ['published', 'rented', 'paused', 'expired']),
+    limit(300)
+  );
+  return onSnapshot(
+    q,
+    (snap) => {
+      const items = snap.docs.map((d) => ({
+        ...(d.data() as Omit<PropertyListing, 'id'>),
+        id: d.id,
+      }));
+      onUpdate(items);
+    },
+    (error) => {
+      if (onError) {
+        onError(error);
+      } else {
+        try {
+          handleFirestoreError(error, OperationType.LIST, path);
+        } catch {
+          // Swallow unhandled callback throw
+        }
+      }
+    }
+  );
 }
 
 export async function fetchPropertyBySlugOrId(slugOrId: string): Promise<PropertyListing | null> {
@@ -814,16 +855,80 @@ export async function fetchPropertyContact(propertyId: string): Promise<Property
   }
 }
 
+export function getIstDateKey(dateInput?: Date): string {
+  const date = dateInput || new Date();
+  const formatted = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date);
+  return /^\d{4}-\d{2}-\d{2}$/.test(formatted) ? formatted : date.toISOString().slice(0, 10);
+}
+
+export async function recordDailyPropertyStat(
+  propertyId: string,
+  ownerUid: string,
+  field: 'viewsCount' | 'sharesCount' | 'enquiriesCount'
+): Promise<void> {
+  if (!propertyId || !ownerUid) return;
+  const dateKey = getIstDateKey();
+  const statId = `${propertyId}__${dateKey}`;
+  const statRef = doc(db, 'property_daily_stats', statId);
+  try {
+    await runTransaction(db, async (tx) => {
+      const snap = await tx.get(statRef);
+      if (!snap.exists()) {
+        tx.set(statRef, {
+          propertyId,
+          ownerUid,
+          date: dateKey,
+          viewsCount: field === 'viewsCount' ? 1 : 0,
+          enquiriesCount: field === 'enquiriesCount' ? 1 : 0,
+          sharesCount: field === 'sharesCount' ? 1 : 0,
+          updatedAt: serverTimestamp(),
+        });
+      } else {
+        const current = Number(snap.data()?.[field] || 0);
+        tx.update(statRef, {
+          [field]: current + 1,
+          updatedAt: serverTimestamp(),
+        });
+      }
+    });
+  } catch {
+    // Non-blocking daily analytics bucket write
+  }
+}
+
+export async function fetchOwnerDailyStats(ownerUid: string): Promise<PropertyDailyStat[]> {
+  const path = 'property_daily_stats';
+  try {
+    const q = query(
+      collection(db, 'property_daily_stats'),
+      where('ownerUid', '==', ownerUid),
+      limit(365)
+    );
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => ({ ...(d.data() as Omit<PropertyDailyStat, 'id'>), id: d.id }));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
+}
+
 export async function incrementPropertyCounter(
   propertyId: string,
   field: 'viewsCount' | 'sharesCount' | 'enquiriesCount',
-  currentValue: number
+  currentValue: number,
+  ownerId?: string
 ): Promise<void> {
-  const path = `properties/${propertyId}`;
   try {
-    await updateDoc(doc(db, 'properties', propertyId), {
-      [field]: currentValue + 1,
-    });
+    await Promise.allSettled([
+      updateDoc(doc(db, 'properties', propertyId), {
+        [field]: currentValue + 1,
+      }),
+      ownerId ? recordDailyPropertyStat(propertyId, ownerId, field) : Promise.resolve(),
+    ]);
   } catch {
     // Non-blocking telemetry counter update
   }
@@ -1892,13 +1997,19 @@ export async function deleteOwnerProperty(propertyId: string): Promise<void> {
   await currentUser.getIdToken();
   const path = `properties/${propertyId}`;
   try {
-    const [photosSnap, unitsSnap] = await Promise.all([
+    const [photosSnap, unitsSnap, statsSnap] = await Promise.all([
       getDocs(collection(db, 'properties', propertyId, 'photos')).catch(() => null),
       getDocs(collection(db, 'properties', propertyId, 'units')).catch(() => null),
+      getDocs(query(collection(db, 'property_daily_stats'), where('ownerUid', '==', currentUser.uid), limit(365))).catch(() => null),
     ]);
     const batch = writeBatch(db);
     photosSnap?.docs.forEach((d) => batch.delete(d.ref));
     unitsSnap?.docs.forEach((d) => batch.delete(d.ref));
+    statsSnap?.docs.forEach((d) => {
+      if ((d.data() as { propertyId?: string }).propertyId === propertyId) {
+        batch.delete(d.ref);
+      }
+    });
     await batch.commit();
 
     await deleteDoc(doc(db, 'property_contacts', propertyId)).catch(() => null);
@@ -1943,7 +2054,8 @@ export async function submitVisitorEnquiry(input: {
     await incrementPropertyCounter(
       input.property.id,
       'enquiriesCount',
-      input.property.enquiriesCount || 0
+      input.property.enquiriesCount || 0,
+      input.property.ownerId
     );
     return enquiryId;
   } catch (error) {
@@ -2357,5 +2469,235 @@ export async function adminSavePlatformSettings(params: {
     await batch.commit();
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+// --- Tenant Screening & Digital Rental Agreements (Owner Dashboard) ---
+function normalizeCheckState(val: unknown): ScreeningCheckState {
+  if (val === 'verified' || val === 'flagged') return val;
+  return 'pending';
+}
+
+export async function fetchOwnerTenantScreenings(ownerUid: string): Promise<TenantScreeningItem[]> {
+  const path = 'tenant_screenings';
+  try {
+    const q = query(
+      collection(db, 'tenant_screenings'),
+      where('ownerUid', '==', ownerUid),
+      limit(50)
+    );
+    const snap = await getDocs(q);
+    return snap.docs
+      .map((d) => ({ ...(d.data() as Omit<TenantScreeningItem, 'id'>), id: d.id }))
+      .sort((a, b) => {
+        const ta = (a.updatedAt as { toMillis?: () => number })?.toMillis?.() ?? 0;
+        const tb = (b.updatedAt as { toMillis?: () => number })?.toMillis?.() ?? 0;
+        return tb - ta;
+      });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
+}
+
+export async function saveOwnerTenantScreening(params: {
+  screeningId?: string;
+  ownerUid: string;
+  propertyId: string;
+  propertyTitle: string;
+  propertyCode: string;
+  enquiryId?: string;
+  applicantName: string;
+  applicantPhone: string;
+  applicantEmail?: string;
+  tenantType: string;
+  occupantsCount: number;
+  moveInDate?: string;
+  monthlyIncome: number;
+  idType: TenantScreeningItem['idType'];
+  idLastFour?: string;
+  employerOrInstitute?: string;
+  govIdChecked: ScreeningCheckState;
+  incomeProofChecked: ScreeningCheckState;
+  employmentChecked: ScreeningCheckState;
+  addressRefChecked: ScreeningCheckState;
+  policeIntimationChecked: ScreeningCheckState;
+  occupantsVerified: ScreeningCheckState;
+  depositAgreed: ScreeningCheckState;
+  moveInChecklistReady: ScreeningCheckState;
+  status: TenantScreeningItem['status'];
+  notes?: string;
+}): Promise<string> {
+  const id = params.screeningId && /^[a-zA-Z0-9_-]+$/.test(params.screeningId)
+    ? params.screeningId
+    : createSafeId('scr');
+  const path = `tenant_screenings/${id}`;
+  const isUpdate = Boolean(params.screeningId);
+
+  const payload = {
+    ownerUid: params.ownerUid,
+    propertyId: params.propertyId,
+    propertyTitle: cleanStr(params.propertyTitle, 140, 'Rental Property'),
+    propertyCode: cleanStr(params.propertyCode, 32, 'OD-RNT'),
+    ...(params.enquiryId ? { enquiryId: cleanStr(params.enquiryId, 128) } : {}),
+    applicantName: cleanStr(params.applicantName, 100, 'Applicant'),
+    applicantPhone: cleanStr(params.applicantPhone, 20, '0000000000'),
+    ...(params.applicantEmail ? { applicantEmail: cleanStr(params.applicantEmail, 200) } : {}),
+    tenantType: cleanStr(params.tenantType, 50, 'Family'),
+    occupantsCount: toBoundedInt(params.occupantsCount, 1, 50, 1),
+    ...(params.moveInDate ? { moveInDate: cleanStr(params.moveInDate, 20) } : {}),
+    monthlyIncome: toBoundedNumber(params.monthlyIncome, 0, 10000000, 0),
+    idType: params.idType,
+    ...(params.idLastFour ? { idLastFour: cleanStr(params.idLastFour, 12) } : {}),
+    ...(params.employerOrInstitute
+      ? { employerOrInstitute: cleanStr(params.employerOrInstitute, 140) }
+      : {}),
+    govIdChecked: normalizeCheckState(params.govIdChecked),
+    incomeProofChecked: normalizeCheckState(params.incomeProofChecked),
+    employmentChecked: normalizeCheckState(params.employmentChecked),
+    addressRefChecked: normalizeCheckState(params.addressRefChecked),
+    policeIntimationChecked: normalizeCheckState(params.policeIntimationChecked),
+    occupantsVerified: normalizeCheckState(params.occupantsVerified),
+    depositAgreed: normalizeCheckState(params.depositAgreed),
+    moveInChecklistReady: normalizeCheckState(params.moveInChecklistReady),
+    status: params.status,
+    ...(params.notes ? { notes: cleanStr(params.notes, 1000) } : {}),
+    updatedAt: serverTimestamp(),
+  };
+
+  try {
+    if (isUpdate) {
+      await updateDoc(doc(db, 'tenant_screenings', id), payload);
+    } else {
+      await setDoc(doc(db, 'tenant_screenings', id), {
+        ...payload,
+        createdAt: serverTimestamp(),
+      });
+    }
+    return id;
+  } catch (error) {
+    handleFirestoreError(error, isUpdate ? OperationType.UPDATE : OperationType.CREATE, path);
+  }
+}
+
+export async function deleteOwnerTenantScreening(screeningId: string): Promise<void> {
+  const path = `tenant_screenings/${screeningId}`;
+  try {
+    await deleteDoc(doc(db, 'tenant_screenings', screeningId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
+export async function fetchOwnerRentalAgreements(ownerUid: string): Promise<RentalAgreementItem[]> {
+  const path = 'rental_agreements';
+  try {
+    const q = query(
+      collection(db, 'rental_agreements'),
+      where('ownerUid', '==', ownerUid),
+      limit(50)
+    );
+    const snap = await getDocs(q);
+    return snap.docs
+      .map((d) => ({ ...(d.data() as Omit<RentalAgreementItem, 'id'>), id: d.id }))
+      .sort((a, b) => {
+        const ta = (a.updatedAt as { toMillis?: () => number })?.toMillis?.() ?? 0;
+        const tb = (b.updatedAt as { toMillis?: () => number })?.toMillis?.() ?? 0;
+        return tb - ta;
+      });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
+}
+
+export async function saveOwnerRentalAgreement(params: {
+  agreementId?: string;
+  ownerUid: string;
+  propertyId: string;
+  propertyCode: string;
+  propertyTitle: string;
+  screeningId?: string;
+  agreementType: RentalAgreementItem['agreementType'];
+  ownerName: string;
+  ownerAddress?: string;
+  tenantName: string;
+  tenantPhone: string;
+  tenantIdRef?: string;
+  tenantPermanentAddress?: string;
+  propertyAddress: string;
+  districtName: string;
+  blockOrUlb?: string;
+  monthlyRent: number;
+  securityDeposit: number;
+  maintenanceCharge: number;
+  leaseMonths: number;
+  startDate: string;
+  noticePeriodDays: number;
+  escalationPct: number;
+  lateFeePerDay: number;
+  meterReadingElec?: string;
+  jurisdictionDistrict: string;
+  customClauses?: string;
+  status: 'draft' | 'finalized';
+}): Promise<string> {
+  const id = params.agreementId && /^[a-zA-Z0-9_-]+$/.test(params.agreementId)
+    ? params.agreementId
+    : createSafeId('agr');
+  const path = `rental_agreements/${id}`;
+  const isUpdate = Boolean(params.agreementId);
+
+  const payload = {
+    ownerUid: params.ownerUid,
+    propertyId: params.propertyId,
+    propertyCode: cleanStr(params.propertyCode, 32, 'OD-RNT'),
+    propertyTitle: cleanStr(params.propertyTitle, 140, 'Rental Property'),
+    ...(params.screeningId ? { screeningId: cleanStr(params.screeningId, 128) } : {}),
+    agreementType: params.agreementType,
+    ownerName: cleanStr(params.ownerName, 120, 'Property Owner'),
+    ...(params.ownerAddress ? { ownerAddress: cleanStr(params.ownerAddress, 300) } : {}),
+    tenantName: cleanStr(params.tenantName, 100, 'Tenant'),
+    tenantPhone: cleanStr(params.tenantPhone, 20, '0000000000'),
+    ...(params.tenantIdRef ? { tenantIdRef: cleanStr(params.tenantIdRef, 80) } : {}),
+    ...(params.tenantPermanentAddress
+      ? { tenantPermanentAddress: cleanStr(params.tenantPermanentAddress, 300) }
+      : {}),
+    propertyAddress: cleanStr(params.propertyAddress, 300, 'Odisha'),
+    districtName: cleanStr(params.districtName, 60, 'Khordha'),
+    ...(params.blockOrUlb ? { blockOrUlb: cleanStr(params.blockOrUlb, 100) } : {}),
+    monthlyRent: toBoundedNumber(params.monthlyRent, 0, 10000000, 0),
+    securityDeposit: toBoundedNumber(params.securityDeposit, 0, 50000000, 0),
+    maintenanceCharge: toBoundedNumber(params.maintenanceCharge, 0, 1000000, 0),
+    leaseMonths: toBoundedInt(params.leaseMonths, 1, 120, 11),
+    startDate: cleanStr(params.startDate, 20, new Date().toISOString().slice(0, 10)),
+    noticePeriodDays: toBoundedInt(params.noticePeriodDays, 0, 180, 30),
+    escalationPct: toBoundedNumber(params.escalationPct, 0, 50, 5),
+    lateFeePerDay: toBoundedNumber(params.lateFeePerDay, 0, 50000, 200),
+    ...(params.meterReadingElec ? { meterReadingElec: cleanStr(params.meterReadingElec, 40) } : {}),
+    jurisdictionDistrict: cleanStr(params.jurisdictionDistrict, 60, params.districtName || 'Khordha'),
+    ...(params.customClauses ? { customClauses: cleanStr(params.customClauses, 1500) } : {}),
+    status: params.status,
+    updatedAt: serverTimestamp(),
+  };
+
+  try {
+    if (isUpdate) {
+      await updateDoc(doc(db, 'rental_agreements', id), payload);
+    } else {
+      await setDoc(doc(db, 'rental_agreements', id), {
+        ...payload,
+        createdAt: serverTimestamp(),
+      });
+    }
+    return id;
+  } catch (error) {
+    handleFirestoreError(error, isUpdate ? OperationType.UPDATE : OperationType.CREATE, path);
+  }
+}
+
+export async function deleteOwnerRentalAgreement(agreementId: string): Promise<void> {
+  const path = `rental_agreements/${agreementId}`;
+  try {
+    await deleteDoc(doc(db, 'rental_agreements', agreementId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, path);
   }
 }

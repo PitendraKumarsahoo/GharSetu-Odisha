@@ -47,16 +47,20 @@ export const SavedPropertiesPage: React.FC = () => {
 
   return (
     <div>
-      <div className="border-b border-slate-200/80 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#0D9488]">
+      <div className="banner-coastal-navy relative overflow-hidden border-b border-[#143B64] text-white">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#0D9488] via-[#C89B54] to-[#EA580C]"
+        />
+        <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5EEAD4]">
             <Heart className="h-3.5 w-3.5" aria-hidden="true" />
             <span>No Renter Account Required</span>
           </div>
-          <h1 className="mt-1 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          <h1 className="mt-1.5 font-display text-2xl font-extrabold text-white sm:text-3xl">
             Saved Properties &amp; Recent Searches
           </h1>
-          <p className="mt-1.5 text-sm text-slate-600">
+          <p className="mt-1.5 text-sm text-slate-200">
             Saved locally in this browser. Availability updates reflect live owner status from the
             database.
           </p>
@@ -67,7 +71,7 @@ export const SavedPropertiesPage: React.FC = () => {
         {/* Recent Searches */}
         <section>
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg font-bold text-slate-900">Recent Searches</h2>
+            <h2 className="font-display text-lg font-extrabold text-[#071E36]">Recent Searches</h2>
             {recentSearches.length > 0 && (
               <button
                 type="button"
@@ -89,7 +93,7 @@ export const SavedPropertiesPage: React.FC = () => {
                 <Link
                   key={entry.id}
                   to={entry.url}
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-800 hover:border-[#0F3D6E] transition-colors"
+                  className="surface-architectural inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold text-[#0F3D6E] hover:border-[#0F3D6E] transition-colors"
                 >
                   <Clock className="h-3.5 w-3.5 text-[#0D9488]" />
                   {entry.label}
@@ -103,7 +107,7 @@ export const SavedPropertiesPage: React.FC = () => {
 
         {/* Saved Properties */}
         <section>
-          <h2 className="font-display text-lg font-bold text-slate-900">
+          <h2 className="font-display text-lg font-extrabold text-[#071E36]">
             Saved Rentals ({savedProperties.length})
           </h2>
 

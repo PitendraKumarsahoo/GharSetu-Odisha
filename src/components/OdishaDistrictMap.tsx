@@ -9,10 +9,10 @@ import {
   DistrictGeoPolygon,
   getOdishaDistrictGeoPolygons,
   ODISHA_GEO_BOUNDS,
-  ODISHA_STATE_LATLNGS,
 } from '../lib/odishaMapGeometry';
 
 export type DistrictMapMode = 'count' | 'rent';
+export type BasemapStyle = 'topo' | 'satellite' | 'terrain';
 
 interface OdishaDistrictMapProps {
   countsByDistrict: Record<string, number>;
@@ -24,53 +24,54 @@ interface OdishaDistrictMapProps {
   navigateOnSelect?: boolean;
 }
 
-const MAJOR_LABELS = new Set([
-  'khordha',
-  'cuttack',
-  'puri',
-  'ganjam',
-  'sundargarh',
-  'sambalpur',
-  'balasore',
-  'koraput',
-  'mayurbhanj',
-  'kalahandi',
-  'angul',
-  'malkangiri',
-  'keonjhar',
-  'balangir',
-]);
+const BASEMAP_LAYERS: Record<BasemapStyle, { label: string; url: string; opacity: number }> = {
+  topo: {
+    label: 'Map',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+    opacity: 0.94,
+  },
+  satellite: {
+    label: 'Satellite',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    opacity: 0.96,
+  },
+  terrain: {
+    label: 'Terrain',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}',
+    opacity: 0.92,
+  },
+};
 
 const DISTRICT_ATLAS_COLORS: Record<string, { fill: string; hover: string }> = {
-  sundargarh: { fill: '#FED7AA', hover: '#FDBA74' },
-  jharsuguda: { fill: '#BFDBFE', hover: '#93C5FD' },
-  sambalpur: { fill: '#D9F99D', hover: '#BEF264' },
+  sundargarh: { fill: '#FDBA74', hover: '#FB923C' },
+  jharsuguda: { fill: '#93C5FD', hover: '#60A5FA' },
+  sambalpur: { fill: '#BEF264', hover: '#A3E635' },
   bargarh: { fill: '#FDE68A', hover: '#FCD34D' },
-  deogarh: { fill: '#DDD6FE', hover: '#C4B5FD' },
-  keonjhar: { fill: '#A7F3D0', hover: '#6EE7B7' },
-  mayurbhanj: { fill: '#FDE68A', hover: '#FCD34D' },
-  balasore: { fill: '#BFDBFE', hover: '#93C5FD' },
-  bhadrak: { fill: '#FED7AA', hover: '#FDBA74' },
-  jajpur: { fill: '#DDD6FE', hover: '#C4B5FD' },
-  dhenkanal: { fill: '#BFDBFE', hover: '#93C5FD' },
-  angul: { fill: '#FED7AA', hover: '#FDBA74' },
-  kendrapara: { fill: '#D9F99D', hover: '#BEF264' },
+  deogarh: { fill: '#C4B5FD', hover: '#A78BFA' },
+  keonjhar: { fill: '#6EE7B7', hover: '#34D399' },
+  mayurbhanj: { fill: '#FCD34D', hover: '#FBBF24' },
+  balasore: { fill: '#93C5FD', hover: '#60A5FA' },
+  bhadrak: { fill: '#FDBA74', hover: '#FB923C' },
+  jajpur: { fill: '#C4B5FD', hover: '#A78BFA' },
+  dhenkanal: { fill: '#93C5FD', hover: '#60A5FA' },
+  angul: { fill: '#FDBA74', hover: '#FB923C' },
+  kendrapara: { fill: '#BEF264', hover: '#A3E635' },
   jagatsinghpur: { fill: '#FDE68A', hover: '#FCD34D' },
-  cuttack: { fill: '#A7F3D0', hover: '#6EE7B7' },
-  khordha: { fill: '#FED7AA', hover: '#FDBA74' },
-  puri: { fill: '#BFDBFE', hover: '#93C5FD' },
-  nayagarh: { fill: '#DDD6FE', hover: '#C4B5FD' },
-  subarnapur: { fill: '#FED7AA', hover: '#FDBA74' },
-  boudh: { fill: '#D9F99D', hover: '#BEF264' },
-  balangir: { fill: '#BFDBFE', hover: '#93C5FD' },
-  nuapada: { fill: '#D9F99D', hover: '#BEF264' },
+  cuttack: { fill: '#6EE7B7', hover: '#34D399' },
+  khordha: { fill: '#FDBA74', hover: '#FB923C' },
+  puri: { fill: '#93C5FD', hover: '#60A5FA' },
+  nayagarh: { fill: '#C4B5FD', hover: '#A78BFA' },
+  subarnapur: { fill: '#FDBA74', hover: '#FB923C' },
+  boudh: { fill: '#BEF264', hover: '#A3E635' },
+  balangir: { fill: '#93C5FD', hover: '#60A5FA' },
+  nuapada: { fill: '#BEF264', hover: '#A3E635' },
   kalahandi: { fill: '#FDE68A', hover: '#FCD34D' },
-  kandhamal: { fill: '#A7F3D0', hover: '#6EE7B7' },
+  kandhamal: { fill: '#6EE7B7', hover: '#34D399' },
   ganjam: { fill: '#FDE68A', hover: '#FCD34D' },
-  gajapati: { fill: '#BFDBFE', hover: '#93C5FD' },
-  rayagada: { fill: '#DDD6FE', hover: '#C4B5FD' },
-  nabarangpur: { fill: '#FED7AA', hover: '#FDBA74' },
-  koraput: { fill: '#A7F3D0', hover: '#6EE7B7' },
+  gajapati: { fill: '#93C5FD', hover: '#60A5FA' },
+  rayagada: { fill: '#C4B5FD', hover: '#A78BFA' },
+  nabarangpur: { fill: '#FDBA74', hover: '#FB923C' },
+  koraput: { fill: '#6EE7B7', hover: '#34D399' },
   malkangiri: { fill: '#FDE68A', hover: '#FCD34D' },
 };
 
@@ -79,27 +80,25 @@ const RENT_HEATMAP_TIERS: Array<{
   maxRent: number;
   fill: string;
   hover: string;
-  darkText: boolean;
 }> = [
-  { label: '≤₹6k', maxRent: 6000, fill: '#FEF9C3', hover: '#FEF08A', darkText: true },
-  { label: '₹6k–10k', maxRent: 10000, fill: '#FDE68A', hover: '#FCD34D', darkText: true },
-  { label: '₹10k–16k', maxRent: 16000, fill: '#FDBA74', hover: '#FB923C', darkText: true },
-  { label: '₹16k–25k', maxRent: 25000, fill: '#F97316', hover: '#EA580C', darkText: false },
-  { label: '₹25k+', maxRent: Infinity, fill: '#C2410C', hover: '#9A3412', darkText: false },
+  { label: '≤₹6k', maxRent: 6000, fill: '#FEF08A', hover: '#FDE047' },
+  { label: '₹6k–10k', maxRent: 10000, fill: '#FCD34D', hover: '#FBBF24' },
+  { label: '₹10k–16k', maxRent: 16000, fill: '#FB923C', hover: '#F97316' },
+  { label: '₹16k–25k', maxRent: 25000, fill: '#EA580C', hover: '#C2410C' },
+  { label: '₹25k+', maxRent: Infinity, fill: '#9A3412', hover: '#7C2D12' },
 ];
 
 function getRentHeatmapStyle(avgRent?: number): {
   fill: string;
   hover: string;
-  darkText: boolean;
 } {
   if (!avgRent || avgRent <= 0) {
-    return { fill: '#F1F5F9', hover: '#E2E8F0', darkText: true };
+    return { fill: '#E2E8F0', hover: '#CBD5E1' };
   }
   const tier =
     RENT_HEATMAP_TIERS.find((t) => avgRent <= t.maxRent) ||
     RENT_HEATMAP_TIERS[RENT_HEATMAP_TIERS.length - 1];
-  return { fill: tier.fill, hover: tier.hover, darkText: tier.darkText };
+  return { fill: tier.fill, hover: tier.hover };
 }
 
 function formatCompactRent(amount: number): string {
@@ -110,15 +109,6 @@ function formatCompactRent(amount: number): string {
   }
   return formatINR(amount);
 }
-
-const CHILIKA_LAKE_LATLNGS: [number, number][] = [
-  [19.86, 85.47],
-  [19.79, 85.56],
-  [19.65, 85.39],
-  [19.57, 85.2],
-  [19.64, 85.13],
-  [19.77, 85.26],
-];
 
 const TRANSPARENT_TILE_FALLBACK =
   'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
@@ -137,14 +127,14 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
+  const tileLayerRef = useRef<L.TileLayer | null>(null);
   const polygonLayersRef = useRef<Record<string, L.Polygon>>({});
-  const markerLayersRef = useRef<Record<string, L.CircleMarker>>({});
-  const haloLayersRef = useRef<Record<string, L.CircleMarker>>({});
   const labelLayersRef = useRef<Record<string, L.Marker>>({});
   const baseZoomRef = useRef<number>(7);
   const prevFilteredRef = useRef<boolean | undefined>(filteredByMap);
 
   const [mapMode, setMapMode] = useState<DistrictMapMode>('count');
+  const [basemapStyle, setBasemapStyle] = useState<BasemapStyle>('topo');
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const [internalSelected, setInternalSelected] = useState<string>('khordha');
   const [isZoomedIntoDistrict, setIsZoomedIntoDistrict] = useState<boolean>(false);
@@ -180,13 +170,13 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
       if (prefersReducedMotion()) {
         map.fitBounds(targetBounds, {
           padding: [34, 34],
-          maxZoom: 9,
+          maxZoom: 9.25,
           animate: false,
         });
       } else {
         map.flyToBounds(targetBounds, {
           padding: [34, 34],
-          maxZoom: 9,
+          maxZoom: 9.25,
           duration: 0.72,
           easeLinearity: 0.25,
         });
@@ -202,7 +192,7 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
     if (!el || mapRef.current) return;
 
     const odishaBounds = L.latLngBounds(ODISHA_GEO_BOUNDS);
-    const maxPanBounds = odishaBounds.pad(0.28);
+    const maxPanBounds = odishaBounds.pad(0.24);
 
     const map = L.map(el, {
       zoomControl: false,
@@ -211,7 +201,7 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
       maxBounds: maxPanBounds,
       maxBoundsViscosity: 0.85,
       minZoom: 6.2,
-      maxZoom: 10.5,
+      maxZoom: 11,
       zoomSnap: 0.25,
       zoomDelta: 0.5,
     });
@@ -221,23 +211,16 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
     baseZoomRef.current = initialZoom;
     setCurrentZoom(initialZoom);
 
-    // Subtle real map tile layer underneath with silent offline fallback
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd',
-      opacity: 0.48,
+    // Public ArcGIS topographic basemap (zero API key required)
+    const initialBasemap = BASEMAP_LAYERS.topo;
+    const tileLayer = L.tileLayer(initialBasemap.url, {
+      opacity: initialBasemap.opacity,
+      maxZoom: 18,
       errorTileUrl: TRANSPARENT_TILE_FALLBACK,
     }).addTo(map);
+    tileLayerRef.current = tileLayer;
 
-    // Outer Odisha perimeter border
-    L.polygon(ODISHA_STATE_LATLNGS, {
-      color: '#1E293B',
-      weight: 2.5,
-      fillColor: '#CBD5E1',
-      fillOpacity: 0.2,
-      interactive: false,
-    }).addTo(map);
-
-    // Create 30 interactive district polygons
+    // Create all 30 real Odisha district GeoJSON polygons
     geoPolygons.forEach((geo) => {
       const slug = geo.district.slug;
       const palette = DISTRICT_ATLAS_COLORS[slug] || {
@@ -246,19 +229,17 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
       };
 
       const poly = L.polygon(geo.latLngs, {
-        color: '#475569',
-        weight: 1.1,
+        color: '#1E293B',
+        weight: 1.25,
         fillColor: palette.fill,
-        fillOpacity: 0.9,
+        fillOpacity: 0.44,
         lineJoin: 'round',
       }).addTo(map);
 
       poly.on('mouseover', () => {
         setHoveredSlug(slug);
         poly.bringToFront();
-        haloLayersRef.current[slug]?.bringToFront();
-        markerLayersRef.current[slug]?.bringToFront();
-        labelLayersRef.current[slug]?.setZIndexOffset(500);
+        labelLayersRef.current[slug]?.setZIndexOffset(950);
       });
 
       poly.on('mouseout', () => {
@@ -279,48 +260,41 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
 
       polygonLayersRef.current[slug] = poly;
 
-      // Subtle active-listing halo
-      const halo = L.circleMarker([geo.district.lat, geo.district.lng], {
-        radius: 9,
-        stroke: false,
-        fillColor: '#EA580C',
-        fillOpacity: 0,
-        interactive: false,
-      }).addTo(map);
-      haloLayersRef.current[slug] = halo;
-
-      // District pin
-      const marker = L.circleMarker([geo.district.lat, geo.district.lng], {
-        radius: 3.5,
-        color: '#FFFFFF',
-        weight: 1.2,
-        fillColor: '#1E293B',
-        fillOpacity: 1,
-        interactive: false,
-      }).addTo(map);
-      markerLayersRef.current[slug] = marker;
-
-      // Crisp centered district label (populated safely via DOM textContent)
-      const label = L.marker([geo.district.lat, geo.district.lng], {
-        interactive: false,
+      // Always-visible centered cartographic label pill for ALL 30 districts
+      const label = L.marker(geo.center, {
+        interactive: true,
         icon: L.divIcon({
-          className: 'odisha-map-label',
-          iconSize: [120, 20],
-          iconAnchor: [60, 22],
-          html: '<span></span>',
+          className: 'odisha-district-badge-wrap',
+          iconSize: [0, 0],
+          iconAnchor: [0, 0],
+          html: '<div class="odisha-district-badge"></div>',
         }),
       }).addTo(map);
+
+      label.on('click', () => {
+        setInternalSelected(slug);
+        focusDistrictBounds(geo);
+        if (onSelectRef.current) {
+          onSelectRef.current(geo.district);
+        }
+        if (navigateOnSelectRef.current || !onSelectRef.current) {
+          navigate(`/odisha/${slug}`);
+        }
+      });
+
+      label.on('mouseover', () => {
+        setHoveredSlug(slug);
+        poly.bringToFront();
+        label.setZIndexOffset(950);
+      });
+
+      label.on('mouseout', () => {
+        setHoveredSlug((prev) => (prev === slug ? null : prev));
+        label.setZIndexOffset(0);
+      });
+
       labelLayersRef.current[slug] = label;
     });
-
-    // Chilika Lake geographic overlay
-    L.polygon(CHILIKA_LAKE_LATLNGS, {
-      color: '#FFFFFF',
-      weight: 1,
-      fillColor: '#0284C7',
-      fillOpacity: 0.78,
-      interactive: false,
-    }).addTo(map);
 
     map.on('zoomend', () => {
       const z = map.getZoom();
@@ -341,12 +315,30 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
       cancelAnimationFrame(rafId);
       map.remove();
       mapRef.current = null;
+      tileLayerRef.current = null;
       polygonLayersRef.current = {};
-      markerLayersRef.current = {};
-      haloLayersRef.current = {};
       labelLayersRef.current = {};
     };
   }, [geoPolygons, focusDistrictBounds, navigate]);
+
+  // Swap basemap tile layer cleanly when user switches Map / Satellite / Terrain
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const cfg = BASEMAP_LAYERS[basemapStyle];
+    if (tileLayerRef.current) {
+      map.removeLayer(tileLayerRef.current);
+    }
+    const nextLayer = L.tileLayer(cfg.url, {
+      opacity: cfg.opacity,
+      maxZoom: 18,
+      errorTileUrl: TRANSPARENT_TILE_FALLBACK,
+    });
+    nextLayer.addTo(map);
+    nextLayer.bringToBack();
+    tileLayerRef.current = nextLayer;
+  }, [basemapStyle]);
 
   // Smoothly return to full Odisha bounds if parent clears map filter externally
   useEffect(() => {
@@ -367,17 +359,16 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
     }
   }, [filteredByMap, prefersReducedMotion]);
 
-  // Sync polygon fills, active listing halos, and zoom-aware labels whenever mode or data updates
+  // Sync polygon fills and all 30 district name badges cleanly
   useEffect(() => {
-    const showAllLabels = currentZoom >= baseZoomRef.current + 0.75;
+    const isZoomedIn = currentZoom >= baseZoomRef.current + 0.65;
+    const isSatellite = basemapStyle === 'satellite';
 
     geoPolygons.forEach((geo) => {
       const slug = geo.district.slug;
       const poly = polygonLayersRef.current[slug];
-      const marker = markerLayersRef.current[slug];
-      const halo = haloLayersRef.current[slug];
       const label = labelLayersRef.current[slug];
-      if (!poly || !marker || !halo || !label) return;
+      if (!poly || !label) return;
 
       const count = countsByDistrict[slug] || 0;
       const avgRent = avgRentByDistrict[slug] || 0;
@@ -386,38 +377,41 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
       const isHovered = hoveredSlug === slug;
 
       let fillColor = '#E2E8F0';
-      let strokeColor = '#475569';
-      let strokeWeight = 1;
-      let useWhiteText = false;
+      let strokeColor = isSatellite ? '#FFFFFF' : '#1E293B';
+      let strokeWeight = 1.2;
+      let fillOpacity = isSatellite ? 0.34 : 0.44;
 
       if (mapMode === 'rent') {
         const heat = getRentHeatmapStyle(avgRent);
         fillColor = isHovered ? heat.hover : heat.fill;
+        fillOpacity = avgRent > 0 ? (isSatellite ? 0.56 : 0.66) : isSatellite ? 0.22 : 0.32;
         if (isSelected) {
           strokeColor = '#0F3D6E';
-          strokeWeight = 3;
+          strokeWeight = 2.8;
         } else if (isHovered) {
           strokeColor = '#0F3D6E';
-          strokeWeight = 2;
-        } else {
-          strokeColor = '#64748B';
-          strokeWeight = 1;
+          strokeWeight = 2.2;
         }
-        useWhiteText = !heat.darkText;
       } else {
         const palette = DISTRICT_ATLAS_COLORS[slug] || {
           fill: '#E2E8F0',
           hover: '#CBD5E1',
         };
         fillColor = isSelected ? '#0F3D6E' : isHovered ? palette.hover : palette.fill;
-        strokeColor = isSelected ? '#FFFFFF' : isHovered ? '#0F3D6E' : '#475569';
-        strokeWeight = isSelected ? 2.6 : isHovered ? 2 : 1;
-        useWhiteText = isSelected;
+        fillOpacity = isSelected ? 0.52 : isHovered ? 0.54 : isSatellite ? 0.3 : 0.42;
+        strokeColor = isSelected
+          ? '#FFFFFF'
+          : isHovered
+            ? '#0F3D6E'
+            : isSatellite
+              ? 'rgba(255,255,255,0.85)'
+              : '#334155';
+        strokeWeight = isSelected ? 2.6 : isHovered ? 2.1 : 1.15;
       }
 
       poly.setStyle({
         fillColor,
-        fillOpacity: mapMode === 'rent' ? (avgRent > 0 ? 0.92 : 0.72) : isSelected ? 0.94 : 0.88,
+        fillOpacity,
         color: strokeColor,
         weight: strokeWeight,
       });
@@ -426,69 +420,102 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
         poly.bringToFront();
       }
 
-      halo.setStyle({
-        fillOpacity:
-          mapMode === 'count' && hasListings && !isSelected
-            ? 0.26
-            : mapMode === 'rent' && isSelected
-              ? 0.22
-              : 0,
-      });
-      if (halo.options.fillOpacity && halo.options.fillOpacity > 0) halo.bringToFront();
-
-      marker.setStyle({
-        radius: isSelected ? 4.8 : hasListings ? 4 : 2.5,
-        fillColor: isSelected
-          ? '#0F3D6E'
-          : mapMode === 'rent'
-            ? avgRent > 0
-              ? '#0F3D6E'
-              : '#94A3B8'
-            : hasListings
-              ? '#EA580C'
-              : '#1E293B',
-        color: '#FFFFFF',
-        weight: isSelected || hasListings ? 1.4 : 0.9,
-      });
-      marker.bringToFront();
-
-      const shouldShowLabel =
-        isSelected ||
-        isHovered ||
-        (mapMode === 'rent' && avgRent > 0) ||
-        MAJOR_LABELS.has(slug) ||
-        showAllLabels;
-
-      let labelText = geo.district.name;
-      if (mapMode === 'rent') {
-        if (avgRent > 0 && (isSelected || isHovered || showAllLabels || MAJOR_LABELS.has(slug))) {
-          labelText = `${geo.district.name} · ${formatCompactRent(avgRent)}`;
-        }
-      } else if (hasListings && (isSelected || isHovered || showAllLabels)) {
-        labelText = `${geo.district.name} (${count})`;
+      if (isSelected) {
+        label.setZIndexOffset(850);
+      } else if (hasListings) {
+        label.setZIndexOffset(350);
+      } else if (!isHovered) {
+        label.setZIndexOffset(0);
       }
 
       const el = label.getElement();
       if (el) {
-        el.style.display = shouldShowLabel ? 'flex' : 'none';
-        el.style.alignItems = 'center';
-        el.style.justifyContent = 'center';
-        el.style.pointerEvents = 'none';
+        el.style.pointerEvents = 'auto';
+        el.style.overflow = 'visible';
 
-        let span = el.querySelector('span');
-        if (!span) {
-          span = document.createElement('span');
-          el.appendChild(span);
+        let badge = el.querySelector('.odisha-district-badge') as HTMLDivElement | null;
+        if (!badge) {
+          badge = document.createElement('div');
+          badge.className = 'odisha-district-badge';
+          el.appendChild(badge);
         }
-        span.textContent = labelText;
-        span.style.fontFamily = 'var(--font-sans, sans-serif)';
-        span.style.fontSize = isSelected || isHovered ? '11px' : '10px';
-        span.style.fontWeight = isSelected || isHovered ? '700' : '600';
-        span.style.color = useWhiteText ? '#FFFFFF' : '#0F172A';
-        span.style.textShadow = useWhiteText
-          ? '0 1px 3px rgba(15, 23, 42, 0.85)'
-          : '0 1px 2px rgba(255, 255, 255, 0.95), 0 0 4px rgba(255, 255, 255, 0.9)';
-        span.style.whiteSpace = 'nowrap';
+
+        // Clear and rebuild safe DOM nodes inside badge (no raw HTML injection)
+        while (badge.firstChild) {
+          badge.removeChild(badge.firstChild);
+        }
+
+        badge.style.display = 'inline-flex';
+        badge.style.alignItems = 'center';
+        badge.style.gap = '4px';
+        badge.style.transform = 'translate(-50%, -50%)';
+        badge.style.whiteSpace = 'nowrap';
+        badge.style.borderRadius = '6px';
+        badge.style.padding = isSelected || isHovered || isZoomedIn ? '2px 6px' : '1px 5px';
+        badge.style.fontFamily = 'var(--font-sans, sans-serif)';
+        badge.style.fontSize = isSelected || isHovered || isZoomedIn ? '10.5px' : '9px';
+        badge.style.fontWeight = isSelected || isHovered || hasListings ? '700' : '600';
+        badge.style.lineHeight = '1.25';
+        badge.style.cursor = 'pointer';
+        badge.style.transition = 'transform 140ms ease, background-color 140ms ease';
+
+        if (isSelected) {
+          badge.style.backgroundColor = '#0F3D6E';
+          badge.style.color = '#FFFFFF';
+          badge.style.border = '1.5px solid #FFFFFF';
+          badge.style.boxShadow = '0 3px 10px rgba(15, 61, 110, 0.35)';
+        } else if (isHovered) {
+          badge.style.backgroundColor = '#FFFFFF';
+          badge.style.color = '#0F3D6E';
+          badge.style.border = '1.5px solid #EA580C';
+          badge.style.boxShadow = '0 3px 10px rgba(15, 23, 42, 0.2)';
+        } else {
+          badge.style.backgroundColor = isSatellite
+            ? 'rgba(15, 23, 42, 0.78)'
+            : 'rgba(255, 255, 255, 0.88)';
+          badge.style.color = isSatellite ? '#F8FAFC' : '#0F172A';
+          badge.style.border = isSatellite
+            ? '1px solid rgba(255, 255, 255, 0.35)'
+            : '1px solid rgba(15, 61, 110, 0.22)';
+          badge.style.boxShadow = '0 1px 3px rgba(15, 23, 42, 0.14)';
+        }
+
+        if (hasListings) {
+          const dot = document.createElement('span');
+          dot.style.display = 'inline-block';
+          dot.style.width = '6px';
+          dot.style.height = '6px';
+          dot.style.borderRadius = '9999px';
+          dot.style.flexShrink = '0';
+          dot.style.backgroundColor = isSelected ? '#FDBA74' : '#EA580C';
+          badge.appendChild(dot);
+        }
+
+        const nameNode = document.createElement('span');
+        nameNode.textContent = geo.district.name;
+        badge.appendChild(nameNode);
+
+        if (mapMode === 'rent' && avgRent > 0) {
+          const metricNode = document.createElement('span');
+          metricNode.textContent = formatCompactRent(avgRent);
+          metricNode.style.fontFamily = 'var(--font-mono, monospace)';
+          metricNode.style.fontSize = '8.5px';
+          metricNode.style.opacity = isSelected ? '0.95' : '0.85';
+          metricNode.style.color = isSelected ? '#FDE68A' : '#C2410C';
+          badge.appendChild(metricNode);
+        } else if (hasListings) {
+          const countNode = document.createElement('span');
+          countNode.textContent = `${count}`;
+          countNode.style.fontFamily = 'var(--font-mono, monospace)';
+          countNode.style.fontSize = '8.5px';
+          countNode.style.padding = '0 3px';
+          countNode.style.borderRadius = '4px';
+          countNode.style.backgroundColor = isSelected
+            ? 'rgba(255, 255, 255, 0.2)'
+            : 'rgba(234, 88, 12, 0.12)';
+          countNode.style.color = isSelected ? '#FFFFFF' : '#C2410C';
+          badge.appendChild(countNode);
+        }
       }
     });
   }, [
@@ -496,6 +523,7 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
     countsByDistrict,
     avgRentByDistrict,
     mapMode,
+    basemapStyle,
     activeSlug,
     hoveredSlug,
     currentZoom,
@@ -542,7 +570,7 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
       <div className="flex flex-col gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs font-semibold text-[#0D9488]">
-            {mapMode === 'rent' ? 'District Avg. Rental Heatmap' : 'Interactive Leaflet Atlas'}
+            {mapMode === 'rent' ? 'District Avg. Rental Heatmap' : 'Realistic Odisha Geo Map'}
           </p>
           <h3 className="mt-0.5 font-display text-lg font-bold text-slate-900">
             All 30 Districts of Odisha
@@ -650,9 +678,32 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
       )}
 
       {/* Interactive Leaflet Map Viewport (isolated stacking context) */}
-      <div className="relative isolate my-3.5 h-[380px] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-[#E6F2FA]">
+      <div className="relative isolate my-3.5 h-[440px] sm:h-[470px] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-[#E6F2FA]">
+        {/* Basemap Style Toggle (Map / Satellite / Terrain) */}
+        <div
+          role="group"
+          aria-label="Map background layer"
+          className="pointer-events-auto absolute left-3 top-3 z-[800] inline-flex items-center rounded-lg border border-slate-200/90 bg-white/95 p-0.5 shadow-sm backdrop-blur-xs"
+        >
+          {(['topo', 'satellite', 'terrain'] as BasemapStyle[]).map((styleKey) => (
+            <button
+              key={styleKey}
+              type="button"
+              aria-pressed={basemapStyle === styleKey}
+              onClick={() => setBasemapStyle(styleKey)}
+              className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                basemapStyle === styleKey
+                  ? 'bg-[#0F3D6E] text-white'
+                  : 'text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              {BASEMAP_LAYERS[styleKey].label}
+            </button>
+          ))}
+        </div>
+
         {isZoomedIntoDistrict && (
-          <div className="pointer-events-auto absolute right-3 top-3 z-[800] flex items-center gap-2 rounded-lg border border-slate-200 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-xs backdrop-blur-xs">
+          <div className="pointer-events-auto absolute right-3 top-3 z-[800] flex items-center gap-2 rounded-lg border border-slate-200 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-sm backdrop-blur-xs">
             <span className="text-[#0F3D6E]">
               {displayGeo ? displayGeo.district.name : 'Zoomed'}
             </span>
@@ -670,7 +721,7 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
         <div
           ref={containerRef}
           aria-label="Interactive 30-district Leaflet map of Odisha"
-          className="h-full w-full [&_.leaflet-container]:bg-[#E6F2FA]"
+          className="h-full w-full [&_.leaflet-container]:bg-[#DCECF7]"
         />
       </div>
 
@@ -690,7 +741,7 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
             ))}
             <span className="inline-flex items-center gap-1.5">
               <span
-                className="h-3 w-3 rounded-sm border border-slate-300 bg-[#F1F5F9]"
+                className="h-3 w-3 rounded-sm border border-slate-300 bg-[#E2E8F0]"
                 aria-hidden="true"
               />
               No data
@@ -713,18 +764,18 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="inline-flex items-center overflow-hidden rounded-sm border border-slate-300">
-                <span className="h-3 w-1.5 bg-[#A7F3D0]" />
-                <span className="h-3 w-1.5 bg-[#FED7AA]" />
+                <span className="h-3 w-1.5 bg-[#6EE7B7]" />
+                <span className="h-3 w-1.5 bg-[#FDBA74]" />
                 <span className="h-3 w-1.5 bg-[#FDE68A]" />
-                <span className="h-3 w-1.5 bg-[#BFDBFE]" />
+                <span className="h-3 w-1.5 bg-[#93C5FD]" />
               </span>
-              30-district atlas view
+              All 30 districts labeled
             </span>
           </div>
         )}
 
         <span className="text-[11px] text-slate-500">
-          Click any district to fly to bounds &amp; filter listings
+          Click any district to zoom &amp; filter listings
         </span>
       </div>
     </div>

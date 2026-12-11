@@ -10,6 +10,7 @@ import { Layout } from './components/Layout';
 import { ScrollToTop } from './components/ScrollToTop';
 import { AuthProvider } from './context/AuthContext';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { CalculatorPage } from './pages/CalculatorPage';
 import { DistrictsDirectoryPage } from './pages/DistrictsDirectoryPage';
 import { HomePage } from './pages/HomePage';
 import { ListPropertyWizardPage } from './pages/ListPropertyWizardPage';
@@ -70,6 +71,7 @@ export default function App() {
               />
               <Route path="/property/:slug" element={<PropertyDetailPage />} />
               <Route path="/saved" element={<SavedPropertiesPage />} />
+              <Route path="/calculator" element={<CalculatorPage />} />
 
               <Route path="/owner/login" element={<OwnerAuthPage />} />
               <Route path="/owner/dashboard" element={<OwnerDashboardPage />} />

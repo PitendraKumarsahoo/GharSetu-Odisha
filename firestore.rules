@@ -352,6 +352,126 @@ service cloud.firestore {
         data.createdAt is timestamp;
     }
 
+    function isValidDateKey(dateKey) {
+      return dateKey is string &&
+        dateKey.size() == 10 &&
+        dateKey.matches('^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$');
+    }
+
+    function isValidPropertyDailyStat(data, statId) {
+      return data.keys().hasAll(['propertyId', 'ownerUid', 'date', 'viewsCount', 'enquiriesCount', 'sharesCount', 'updatedAt']) &&
+        data.keys().hasOnly(['propertyId', 'ownerUid', 'date', 'viewsCount', 'enquiriesCount', 'sharesCount', 'updatedAt']) &&
+        isValidId(data.propertyId) &&
+        isValidString(data.ownerUid, 1, 128) &&
+        isValidDateKey(data.date) &&
+        statId == data.propertyId + '__' + data.date &&
+        data.viewsCount is int && data.viewsCount >= 0 && data.viewsCount <= 1000000 &&
+        data.enquiriesCount is int && data.enquiriesCount >= 0 && data.enquiriesCount <= 1000000 &&
+        data.sharesCount is int && data.sharesCount >= 0 && data.sharesCount <= 1000000 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCheckState(val) {
+      return val in ['pending', 'verified', 'flagged'];
+    }
+
+    function isValidTenantScreening(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'propertyId', 'propertyTitle', 'propertyCode',
+          'applicantName', 'applicantPhone', 'tenantType', 'occupantsCount', 'monthlyIncome',
+          'idType', 'govIdChecked', 'incomeProofChecked', 'employmentChecked',
+          'addressRefChecked', 'policeIntimationChecked', 'occupantsVerified',
+          'depositAgreed', 'moveInChecklistReady', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerUid', 'propertyId', 'propertyTitle', 'propertyCode', 'enquiryId',
+          'applicantName', 'applicantPhone', 'applicantEmail', 'tenantType', 'occupantsCount',
+          'moveInDate', 'monthlyIncome', 'idType', 'idLastFour', 'employerOrInstitute',
+          'govIdChecked', 'incomeProofChecked', 'employmentChecked', 'addressRefChecked',
+          'policeIntimationChecked', 'occupantsVerified', 'depositAgreed', 'moveInChecklistReady',
+          'status', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidString(data.ownerUid, 1, 128) &&
+        isValidId(data.propertyId) &&
+        isValidString(data.propertyTitle, 2, 140) &&
+        isValidString(data.propertyCode, 2, 32) &&
+        (!('enquiryId' in data) || isMaxStr(data.enquiryId, 128)) &&
+        isValidString(data.applicantName, 2, 100) &&
+        isValidString(data.applicantPhone, 8, 20) &&
+        (!('applicantEmail' in data) || isMaxStr(data.applicantEmail, 200)) &&
+        isValidString(data.tenantType, 2, 50) &&
+        data.occupantsCount is int && data.occupantsCount >= 1 && data.occupantsCount <= 50 &&
+        (!('moveInDate' in data) || isMaxStr(data.moveInDate, 20)) &&
+        isBoundedNum(data.monthlyIncome, 10000000) &&
+        data.idType in ['Aadhaar (Masked)', 'PAN', 'Passport', 'Voter ID', 'Driving License', 'Employee / Student ID'] &&
+        (!('idLastFour' in data) || isMaxStr(data.idLastFour, 12)) &&
+        (!('employerOrInstitute' in data) || isMaxStr(data.employerOrInstitute, 140)) &&
+        isValidCheckState(data.govIdChecked) &&
+        isValidCheckState(data.incomeProofChecked) &&
+        isValidCheckState(data.employmentChecked) &&
+        isValidCheckState(data.addressRefChecked) &&
+        isValidCheckState(data.policeIntimationChecked) &&
+        isValidCheckState(data.occupantsVerified) &&
+        isValidCheckState(data.depositAgreed) &&
+        isValidCheckState(data.moveInChecklistReady) &&
+        data.status in ['in_progress', 'approved', 'hold', 'rejected'] &&
+        (!('notes' in data) || isMaxStr(data.notes, 1000)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRentalAgreement(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'propertyId', 'propertyCode', 'propertyTitle', 'agreementType',
+          'ownerName', 'tenantName', 'tenantPhone', 'propertyAddress', 'districtName',
+          'monthlyRent', 'securityDeposit', 'maintenanceCharge', 'leaseMonths',
+          'startDate', 'noticePeriodDays', 'escalationPct', 'lateFeePerDay',
+          'jurisdictionDistrict', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerUid', 'propertyId', 'propertyCode', 'propertyTitle', 'screeningId',
+          'agreementType', 'ownerName', 'ownerAddress', 'tenantName', 'tenantPhone',
+          'tenantIdRef', 'tenantPermanentAddress', 'propertyAddress', 'districtName',
+          'blockOrUlb', 'monthlyRent', 'securityDeposit', 'maintenanceCharge',
+          'leaseMonths', 'startDate', 'noticePeriodDays', 'escalationPct', 'lateFeePerDay',
+          'meterReadingElec', 'jurisdictionDistrict', 'customClauses', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidString(data.ownerUid, 1, 128) &&
+        isValidId(data.propertyId) &&
+        isValidString(data.propertyCode, 2, 32) &&
+        isValidString(data.propertyTitle, 2, 140) &&
+        (!('screeningId' in data) || isMaxStr(data.screeningId, 128)) &&
+        data.agreementType in [
+          '11-Month Residential Leave & License',
+          'Fixed-Term Family Tenancy',
+          'PG / Shared Room Agreement',
+          'Commercial Shop / Office Lease'
+        ] &&
+        isValidString(data.ownerName, 2, 120) &&
+        (!('ownerAddress' in data) || isMaxStr(data.ownerAddress, 300)) &&
+        isValidString(data.tenantName, 2, 100) &&
+        isValidString(data.tenantPhone, 8, 20) &&
+        (!('tenantIdRef' in data) || isMaxStr(data.tenantIdRef, 80)) &&
+        (!('tenantPermanentAddress' in data) || isMaxStr(data.tenantPermanentAddress, 300)) &&
+        isValidString(data.propertyAddress, 4, 300) &&
+        isValidString(data.districtName, 2, 60) &&
+        (!('blockOrUlb' in data) || isMaxStr(data.blockOrUlb, 100)) &&
+        isBoundedNum(data.monthlyRent, 10000000) &&
+        isBoundedNum(data.securityDeposit, 50000000) &&
+        isBoundedNum(data.maintenanceCharge, 1000000) &&
+        data.leaseMonths is int && data.leaseMonths >= 1 && data.leaseMonths <= 120 &&
+        isValidString(data.startDate, 4, 20) &&
+        data.noticePeriodDays is int && data.noticePeriodDays >= 0 && data.noticePeriodDays <= 180 &&
+        isBoundedNum(data.escalationPct, 50) &&
+        isBoundedNum(data.lateFeePerDay, 50000) &&
+        (!('meterReadingElec' in data) || isMaxStr(data.meterReadingElec, 40)) &&
+        isValidString(data.jurisdictionDistrict, 2, 60) &&
+        (!('customClauses' in data) || isMaxStr(data.customClauses, 1500)) &&
+        data.status in ['draft', 'finalized'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
     // --- Collection Rules ---
 
     match /test/connection {
@@ -696,6 +816,92 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming()) && incoming().actorUid == request.auth.uid && incoming().createdAt == request.time;
       allow update, delete: if false;
+    }
+
+    match /property_daily_stats/{statId} {
+      allow get: if isValidId(statId) && (
+        resource == null ||
+        (isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin())) ||
+        get(/databases/$(database)/documents/properties/$(existing().propertyId)).data.status in ['published', 'rented']
+      );
+      allow list: if isSignedIn() && (
+        resource.data.ownerUid == request.auth.uid || isAdmin()
+      );
+      allow create: if isValidId(statId) &&
+        isValidPropertyDailyStat(incoming(), statId) &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/properties/$(incoming().propertyId)) &&
+        get(/databases/$(database)/documents/properties/$(incoming().propertyId)).data.status in ['published', 'rented'] &&
+        get(/databases/$(database)/documents/properties/$(incoming().propertyId)).data.ownerId == incoming().ownerUid && (
+          (incoming().viewsCount == 1 && incoming().enquiriesCount == 0 && incoming().sharesCount == 0) ||
+          (incoming().viewsCount == 0 && incoming().enquiriesCount == 1 && incoming().sharesCount == 0) ||
+          (incoming().viewsCount == 0 && incoming().enquiriesCount == 0 && incoming().sharesCount == 1)
+        );
+      allow update: if isValidId(statId) &&
+        isValidPropertyDailyStat(incoming(), statId) &&
+        incoming().propertyId == existing().propertyId &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().date == existing().date &&
+        incoming().updatedAt == request.time &&
+        get(/databases/$(database)/documents/properties/$(existing().propertyId)).data.status in ['published', 'rented'] && (
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['viewsCount', 'updatedAt']) &&
+            incoming().viewsCount == existing().viewsCount + 1
+          ) || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['enquiriesCount', 'updatedAt']) &&
+            incoming().enquiriesCount == existing().enquiriesCount + 1
+          ) || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['sharesCount', 'updatedAt']) &&
+            incoming().sharesCount == existing().sharesCount + 1
+          )
+        );
+      allow delete: if isValidId(statId) && (
+        isAdmin() || (isSignedIn() && existing().ownerUid == request.auth.uid)
+      );
+    }
+
+    match /tenant_screenings/{screeningId} {
+      allow get: if isValidId(screeningId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(screeningId) &&
+        isSignedIn() &&
+        isValidTenantScreening(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/properties/$(incoming().propertyId)) &&
+        isParentPropertyOwner(incoming().propertyId);
+      allow update: if isValidId(screeningId) &&
+        isSignedIn() &&
+        isValidTenantScreening(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().propertyId == existing().propertyId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (isAdmin() || isOwner(existing().ownerUid));
+      allow delete: if isValidId(screeningId) && isSignedIn() && (isAdmin() || isOwner(existing().ownerUid));
+    }
+
+    match /rental_agreements/{agreementId} {
+      allow get: if isValidId(agreementId) && isSignedIn() && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isValidId(agreementId) &&
+        isSignedIn() &&
+        isValidRentalAgreement(incoming()) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/properties/$(incoming().propertyId)) &&
+        isParentPropertyOwner(incoming().propertyId);
+      allow update: if isValidId(agreementId) &&
+        isSignedIn() &&
+        isValidRentalAgreement(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().propertyId == existing().propertyId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (isAdmin() || isOwner(existing().ownerUid));
+      allow delete: if isValidId(agreementId) && isSignedIn() && (isAdmin() || isOwner(existing().ownerUid));
     }
   }
 }

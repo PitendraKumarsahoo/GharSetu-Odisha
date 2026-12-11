@@ -504,30 +504,33 @@ export const AdminDashboardPage: React.FC = () => {
   if (!firebaseUser) {
     return (
       <div className="mx-auto max-w-md px-4 py-20">
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-[#0F3D6E]">
-            <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+        <div className="surface-architectural overflow-hidden rounded-2xl">
+          <div className="h-1.5 w-full bg-gradient-to-r from-[#071E36] via-[#C89B54] to-[#EA580C]" />
+          <div className="p-8">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2F7] text-[#0F3D6E]">
+              <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <h1 className="mt-5 font-display text-2xl font-extrabold text-[#071E36]">
+              Operations &amp; Moderation Console
+            </h1>
+            <p className="mt-2 text-sm text-slate-600">
+              Sign in with an authorized GharSetu Odisha administrator Google account to access
+              moderation, identity verification, and governance controls.
+            </p>
+            <button
+              type="button"
+              onClick={() => signInWithGoogle()}
+              className="mt-6 w-full rounded-xl bg-gradient-to-b from-[#0F3D6E] to-[#0A2C52] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:from-[#0C335E] hover:to-[#071E36] transition-all"
+            >
+              Sign In with Google
+            </button>
+            <Link
+              to="/"
+              className="mt-4 block text-center text-xs font-medium text-slate-500 hover:text-slate-700"
+            >
+              Return to Public Marketplace
+            </Link>
           </div>
-          <h1 className="mt-5 font-display text-2xl font-bold text-slate-900">
-            Operations &amp; Moderation Console
-          </h1>
-          <p className="mt-2 text-sm text-slate-600">
-            Sign in with an authorized GharSetu Odisha administrator Google account to access
-            moderation, identity verification, and governance controls.
-          </p>
-          <button
-            type="button"
-            onClick={() => signInWithGoogle()}
-            className="mt-6 w-full rounded-lg bg-[#0F3D6E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0B2E54] transition-colors"
-          >
-            Sign In with Google
-          </button>
-          <Link
-            to="/"
-            className="mt-4 block text-center text-xs font-medium text-slate-500 hover:text-slate-700"
-          >
-            Return to Public Marketplace
-          </Link>
         </div>
       </div>
     );
@@ -568,117 +571,126 @@ export const AdminDashboardPage: React.FC = () => {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Header */}
-      <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-            GharSetu Odisha Internal Operations
-          </p>
-          <h1 className="mt-1 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-            Moderation &amp; Coverage Console
-          </h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Signed in as {firebaseUser.email} &middot; Platform listing data only
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => loadConsoleData()}
-            disabled={dataLoading}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${dataLoading ? 'animate-spin' : ''}`} />
-            Refresh Data
-          </button>
-          <Link
-            to="/odisha-rentals"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F3D6E] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#0B2E54]"
-          >
-            View Live Marketplace
-            <ExternalLink className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-      </div>
-
-      {toast && (
-        <div className="mt-4 flex items-center justify-between rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-          <span className="flex items-center gap-2 font-medium">
-            <CheckCircle2 className="h-4 w-4 text-emerald-700" />
-            {toast}
-          </span>
-          <button type="button" onClick={() => setToast(null)} aria-label="Dismiss notification">
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-      )}
-
-      {error && (
-        <div className="mt-4 flex items-center justify-between rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
-          <span className="flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 text-red-700 shrink-0" />
-            {error}
-          </span>
-          <button type="button" onClick={() => setError(null)} aria-label="Dismiss error">
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-      )}
-
-      {/* Real Database Summary Strip */}
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Total Listings</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-slate-900">
-            {metrics.totalProperties}
-          </p>
-          <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
-            {metrics.publishedCount} live &middot; {metrics.rentedCount} rented
-          </p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Pending Review</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-amber-700">
-            {metrics.pendingReviewCount}
-          </p>
-          <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
-            {metrics.duplicateFlags} duplicate flag{metrics.duplicateFlags === 1 ? '' : 's'}
-          </p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Owner Accounts</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-slate-900">
-            {metrics.totalOwners}
-          </p>
-          <p className="mt-0.5 text-xs text-slate-500">Registered owners</p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Pending ID Checks</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#0F3D6E]">
-            {metrics.pendingVerifications}
-          </p>
-          <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
-            {verifications.length} total requests
-          </p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Open Reports</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-red-700">
-            {metrics.openReports}
-          </p>
-          <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
-            {metrics.totalEnquiries} total enquiries
-          </p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">District Coverage</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-slate-900">
-            {metrics.districtsWithListings}/30
-          </p>
-          <p className="mt-0.5 text-xs text-slate-500">Districts with listings</p>
+    <div>
+      {/* Coastal Navy Operations Header */}
+      <div className="banner-coastal-navy relative overflow-hidden border-b border-[#143B64] text-white">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#0D9488] via-[#C89B54] to-[#EA580C]"
+        />
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#D4A85F]">
+                GharSetu Odisha Internal Operations
+              </p>
+              <h1 className="mt-1 font-display text-2xl font-extrabold text-white sm:text-3xl">
+                Moderation &amp; Coverage Console
+              </h1>
+              <p className="mt-1 text-sm text-slate-300">
+                Signed in as {firebaseUser.email} &middot; Platform listing data only
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => loadConsoleData()}
+                disabled={dataLoading}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/20 disabled:opacity-50"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${dataLoading ? 'animate-spin' : ''}`} />
+                Refresh Data
+              </button>
+              <Link
+                to="/odisha-rentals"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-b from-[#F06418] to-[#EA580C] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:from-[#EA580C] hover:to-[#C2410C]"
+              >
+                View Live Marketplace
+                <ExternalLink className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
+
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        {toast && (
+          <div className="mb-4 flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+            <span className="flex items-center gap-2 font-medium">
+              <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+              {toast}
+            </span>
+            <button type="button" onClick={() => setToast(null)} aria-label="Dismiss notification">
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+
+        {error && (
+          <div className="mb-4 flex items-center justify-between rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
+            <span className="flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 text-red-700 shrink-0" />
+              {error}
+            </span>
+            <button type="button" onClick={() => setError(null)} aria-label="Dismiss error">
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        )}
+
+        {/* Real Database Summary Strip */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="surface-architectural rounded-2xl p-4">
+            <p className="text-xs font-semibold text-slate-500">Total Listings</p>
+            <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#071E36]">
+              {metrics.totalProperties}
+            </p>
+            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+              {metrics.publishedCount} live &middot; {metrics.rentedCount} rented
+            </p>
+          </div>
+          <div className="surface-architectural rounded-2xl p-4">
+            <p className="text-xs font-semibold text-slate-500">Pending Review</p>
+            <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-amber-700">
+              {metrics.pendingReviewCount}
+            </p>
+            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+              {metrics.duplicateFlags} duplicate flag{metrics.duplicateFlags === 1 ? '' : 's'}
+            </p>
+          </div>
+          <div className="surface-architectural rounded-2xl p-4">
+            <p className="text-xs font-semibold text-slate-500">Owner Accounts</p>
+            <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#071E36]">
+              {metrics.totalOwners}
+            </p>
+            <p className="mt-0.5 text-xs text-slate-500">Registered owners</p>
+          </div>
+          <div className="surface-architectural rounded-2xl p-4">
+            <p className="text-xs font-semibold text-slate-500">Pending ID Checks</p>
+            <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#0F3D6E]">
+              {metrics.pendingVerifications}
+            </p>
+            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+              {verifications.length} total requests
+            </p>
+          </div>
+          <div className="surface-architectural rounded-2xl p-4">
+            <p className="text-xs font-semibold text-slate-500">Open Reports</p>
+            <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-red-700">
+              {metrics.openReports}
+            </p>
+            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+              {metrics.totalEnquiries} total enquiries
+            </p>
+          </div>
+          <div className="surface-architectural rounded-2xl p-4">
+            <p className="text-xs font-semibold text-slate-500">District Coverage</p>
+            <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#071E36]">
+              {metrics.districtsWithListings}/30
+            </p>
+            <p className="mt-0.5 text-xs text-slate-500">Districts with listings</p>
+          </div>
+        </div>
 
       {/* Navigation Tabs */}
       <div className="mt-6 flex items-center gap-1 overflow-x-auto border-b border-slate-200">
@@ -1697,6 +1709,7 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 };

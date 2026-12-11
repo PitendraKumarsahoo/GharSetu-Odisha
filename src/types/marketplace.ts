@@ -295,6 +295,17 @@ export interface EnquiryItem {
   updatedAt: unknown;
 }
 
+export interface PropertyDailyStat {
+  id: string;
+  propertyId: string;
+  ownerUid: string;
+  date: string;
+  viewsCount: number;
+  enquiriesCount: number;
+  sharesCount: number;
+  updatedAt: unknown;
+}
+
 export interface ReportItem {
   id: string;
   propertyId: string;
@@ -385,4 +396,84 @@ export interface SearchFilters {
   availability: 'available_only' | 'include_rented' | 'available_soon';
   verifiedOnly: boolean;
   sort: SortOption;
+}
+
+export type ScreeningCheckState = 'pending' | 'verified' | 'flagged';
+export type TenantScreeningStatus = 'in_progress' | 'approved' | 'hold' | 'rejected';
+export type ScreeningIdType =
+  | 'Aadhaar (Masked)'
+  | 'PAN'
+  | 'Passport'
+  | 'Voter ID'
+  | 'Driving License'
+  | 'Employee / Student ID';
+
+export interface TenantScreeningItem {
+  id: string;
+  ownerUid: string;
+  propertyId: string;
+  propertyTitle: string;
+  propertyCode: string;
+  enquiryId?: string;
+  applicantName: string;
+  applicantPhone: string;
+  applicantEmail?: string;
+  tenantType: string;
+  occupantsCount: number;
+  moveInDate?: string;
+  monthlyIncome: number;
+  idType: ScreeningIdType;
+  idLastFour?: string;
+  employerOrInstitute?: string;
+  govIdChecked: ScreeningCheckState;
+  incomeProofChecked: ScreeningCheckState;
+  employmentChecked: ScreeningCheckState;
+  addressRefChecked: ScreeningCheckState;
+  policeIntimationChecked: ScreeningCheckState;
+  occupantsVerified: ScreeningCheckState;
+  depositAgreed: ScreeningCheckState;
+  moveInChecklistReady: ScreeningCheckState;
+  status: TenantScreeningStatus;
+  notes?: string;
+  createdAt: unknown;
+  updatedAt: unknown;
+}
+
+export type RentalAgreementType =
+  | '11-Month Residential Leave & License'
+  | 'Fixed-Term Family Tenancy'
+  | 'PG / Shared Room Agreement'
+  | 'Commercial Shop / Office Lease';
+
+export interface RentalAgreementItem {
+  id: string;
+  ownerUid: string;
+  propertyId: string;
+  propertyCode: string;
+  propertyTitle: string;
+  screeningId?: string;
+  agreementType: RentalAgreementType;
+  ownerName: string;
+  ownerAddress?: string;
+  tenantName: string;
+  tenantPhone: string;
+  tenantIdRef?: string;
+  tenantPermanentAddress?: string;
+  propertyAddress: string;
+  districtName: string;
+  blockOrUlb?: string;
+  monthlyRent: number;
+  securityDeposit: number;
+  maintenanceCharge: number;
+  leaseMonths: number;
+  startDate: string;
+  noticePeriodDays: number;
+  escalationPct: number;
+  lateFeePerDay: number;
+  meterReadingElec?: string;
+  jurisdictionDistrict: string;
+  customClauses?: string;
+  status: 'draft' | 'finalized';
+  createdAt: unknown;
+  updatedAt: unknown;
 }

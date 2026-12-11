@@ -98,15 +98,21 @@ export const RentalSafetyModal: React.FC<RentalSafetyModalProps> = ({
         }
       }}
     >
-      <div className="relative w-full max-w-[560px] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xl text-slate-900">
+      <div className="relative w-full max-w-[560px] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-[#E5DFD3] bg-white p-5 sm:p-7 shadow-[0_24px_60px_-15px_rgba(7,30,54,0.35)] text-slate-900">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1 rounded-t-2xl bg-gradient-to-r from-[#0F3D6E] via-[#C89B54] to-[#EA580C]"
+        />
         {/* Header with Warning Icon and Close Button */}
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex items-start justify-between gap-4 pt-1">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-amber-200 bg-amber-50 text-amber-700">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-200 bg-amber-50 text-amber-700">
               <ShieldAlert className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-xs font-semibold text-[#0F3D6E]">GharSetu Odisha Safety Notice</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0F3D6E]">
+                GharSetu Odisha Safety Notice
+              </p>
               <h2
                 id="rental-safety-modal-title"
                 className="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900"

@@ -147,38 +147,49 @@ export const OwnerAuthPage: React.FC = () => {
   }
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-12 sm:px-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <p className="text-xs font-semibold text-[#0D9488]">Property Owner Account</p>
-        <h1 className="mt-1 font-display text-2xl font-extrabold text-slate-900">
-          {firebaseUser ? 'Complete Your Owner Profile' : 'Sign In as Property Owner'}
-        </h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Renters and visitors never need an account. Only property owners sign in to publish and
-          manage rental listings across Odisha.
-        </p>
+    <div>
+      <div className="banner-coastal-navy relative overflow-hidden border-b border-[#143B64] text-white">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#0D9488] via-[#C89B54] to-[#EA580C]"
+        />
+        <div className="mx-auto max-w-4xl px-4 py-9 sm:px-6 text-center">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#D4A85F]">
+            Property Owner Portal
+          </p>
+          <h1 className="mt-1.5 font-display text-2xl font-extrabold text-white sm:text-3xl">
+            {firebaseUser ? 'Complete Your Owner Profile' : 'Sign In as Property Owner'}
+          </h1>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-slate-200">
+            Renters and visitors never need an account. Only property owners sign in to publish and
+            manage rental listings across Odisha.
+          </p>
+        </div>
+      </div>
 
-        {!firebaseUser ? (
-          <div className="mt-6 space-y-4">
-            <button
-              type="button"
-              onClick={signInWithGoogle}
-              className="flex w-full items-center justify-center gap-3 rounded-lg bg-[#0F3D6E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#0A294B] transition-colors"
-            >
-              Continue with Google Account
-            </button>
-            {authError && (
-              <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800">
-                {authError}
-              </p>
-            )}
-            <div className="border-t border-slate-100 pt-4 text-xs text-slate-500 space-y-1.5">
-              <p>• Your Google account secures your listings and enquiry inbox.</p>
-              <p>• Complete your owner profile after signing in to publish rental properties.</p>
+      <div className="mx-auto max-w-xl px-4 py-10 sm:px-6">
+        <div className="surface-architectural rounded-2xl p-6 sm:p-8">
+          {!firebaseUser ? (
+            <div className="space-y-4">
+              <button
+                type="button"
+                onClick={signInWithGoogle}
+                className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#0F3D6E] px-5 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#071E36] transition-colors"
+              >
+                Continue with Google Account
+              </button>
+              {authError && (
+                <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+                  {authError}
+                </p>
+              )}
+              <div className="border-t border-[#EFEAE0] pt-4 text-xs text-slate-600 space-y-1.5">
+                <p>• Your Google account secures your listings and enquiry inbox.</p>
+                <p>• Complete your owner profile after signing in to publish rental properties.</p>
+              </div>
             </div>
-          </div>
-        ) : (
-          <form onSubmit={handleCompleteProfile} className="mt-6 space-y-5">
+          ) : (
+            <form onSubmit={handleCompleteProfile} className="space-y-5">
             <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
               <div>
                 <p className="font-semibold text-slate-900">{firebaseUser.email}</p>
@@ -329,6 +340,7 @@ export const OwnerAuthPage: React.FC = () => {
             </button>
           </form>
         )}
+        </div>
       </div>
     </div>
   );

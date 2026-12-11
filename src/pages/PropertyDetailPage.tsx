@@ -39,6 +39,7 @@ import {
   PropertyUnit,
 } from '../types/marketplace';
 import { getAvailabilityDisplay, PropertyCard } from '../components/PropertyCard';
+import { NeighborhoodScoreCard } from '../components/NeighborhoodScoreCard';
 import { PropertyMapPanel } from '../components/PropertyMapPanel';
 import { RentalCalculatorWidget } from '../components/RentalCalculatorWidget';
 
@@ -181,7 +182,7 @@ export const PropertyDetailPage: React.FC = () => {
         });
 
         // Increment view count safely once
-        incrementPropertyCounter(prop.id, 'viewsCount', prop.viewsCount || 0);
+        incrementPropertyCounter(prop.id, 'viewsCount', prop.viewsCount || 0, prop.ownerId);
       })
       .catch(() => {
         if (!mounted) return;
@@ -232,7 +233,7 @@ export const PropertyDetailPage: React.FC = () => {
   const handleShare = async () => {
     if (!property) return;
     const url = window.location.href;
-    incrementPropertyCounter(property.id, 'sharesCount', property.sharesCount || 0);
+    incrementPropertyCounter(property.id, 'sharesCount', property.sharesCount || 0, property.ownerId);
     if (navigator.share) {
       try {
         await navigator.share({
@@ -411,7 +412,7 @@ export const PropertyDetailPage: React.FC = () => {
       <section className="mt-5">
         {photos.length > 0 ? (
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
-            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#F3EFE7] lg:col-span-8 aspect-[16/10]">
+            <div className="surface-architectural relative overflow-hidden rounded-2xl bg-[#EFEAE0] lg:col-span-8 aspect-[16/10]">
               {(() => {
                 const activePhoto = photos[activePhotoIdx] || photos[0];
                 const mainSrc = activePhoto?.largeUrl || '';
@@ -420,8 +421,8 @@ export const PropertyDetailPage: React.FC = () => {
 
                 if (isFailed) {
                   return (
-                    <div className="flex h-full w-full flex-col items-center justify-center bg-slate-100 px-4 text-center text-slate-600">
-                      <Home className="h-9 w-9 text-slate-400" aria-hidden="true" />
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-[#F6F3EC] px-4 text-center text-slate-600">
+                      <Home className="h-9 w-9 text-[#0F3D6E]/45" aria-hidden="true" />
                       <p className="mt-2 text-sm font-medium">Property image unavailable</p>
                     </div>
                   );
@@ -430,9 +431,7 @@ export const PropertyDetailPage: React.FC = () => {
                 return (
                   <>
                     {!isLoaded && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-slate-100 text-xs font-medium text-slate-600">
-                        Loading image...
-                      </div>
+                      <div className="absolute inset-0 skeleton-shimmer" aria-hidden="true" />
                     )}
                     <img
                       src={mainSrc}
@@ -448,7 +447,7 @@ export const PropertyDetailPage: React.FC = () => {
                   </>
                 );
               })()}
-              <div className="absolute bottom-3 left-3 rounded-md bg-slate-900/75 px-2.5 py-1 text-xs font-medium text-white">
+              <div className="absolute bottom-3 left-3 rounded-lg bg-[#071E36]/85 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs">
                 {photos[activePhotoIdx]?.category} · {activePhotoIdx + 1} / {photos.length}
               </div>
               {photos.length > 1 && (
@@ -459,7 +458,7 @@ export const PropertyDetailPage: React.FC = () => {
                     onClick={() =>
                       setActivePhotoIdx((i) => (i - 1 + photos.length) % photos.length)
                     }
-                    className="rounded-full bg-white/90 p-2 text-slate-800 shadow hover:bg-white"
+                    className="rounded-lg bg-white/95 p-2 text-slate-800 shadow-md hover:bg-white"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -467,7 +466,7 @@ export const PropertyDetailPage: React.FC = () => {
                     type="button"
                     aria-label="Next photo"
                     onClick={() => setActivePhotoIdx((i) => (i + 1) % photos.length)}
-                    className="rounded-full bg-white/90 p-2 text-slate-800 shadow hover:bg-white"
+                    className="rounded-lg bg-white/95 p-2 text-slate-800 shadow-md hover:bg-white"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -484,15 +483,15 @@ export const PropertyDetailPage: React.FC = () => {
                     key={photo.id}
                     type="button"
                     onClick={() => setActivePhotoIdx(idx)}
-                    className={`relative aspect-[4/3] overflow-hidden rounded-lg border bg-slate-100 transition-all ${
+                    className={`relative aspect-[4/3] overflow-hidden rounded-xl border bg-[#EFEAE0] transition-all ${
                       activePhotoIdx === idx
-                        ? 'border-[#0F3D6E] ring-2 ring-[#0F3D6E]/30'
-                        : 'border-slate-200 opacity-85 hover:opacity-100'
+                        ? 'border-[#0F3D6E] ring-2 ring-[#0F3D6E]/35'
+                        : 'border-[#E5DFD3] opacity-85 hover:opacity-100'
                     }`}
                   >
                     {thumbFailed ? (
                       <span className="flex h-full w-full items-center justify-center px-1 text-[10px] font-medium text-slate-500">
-                        Property image unavailable
+                        Image unavailable
                       </span>
                     ) : (
                       <img
@@ -509,8 +508,8 @@ export const PropertyDetailPage: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-slate-500">
-            <Home className="h-10 w-10 text-slate-400" aria-hidden="true" />
+          <div className="surface-architectural flex h-64 flex-col items-center justify-center rounded-2xl text-slate-500">
+            <Home className="h-10 w-10 text-[#0F3D6E]/45" aria-hidden="true" />
             <p className="mt-2 text-sm font-medium">Photos not uploaded by owner yet</p>
           </div>
         )}
@@ -520,7 +519,7 @@ export const PropertyDetailPage: React.FC = () => {
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-8">
           {/* Primary Header Card */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+          <section className="surface-architectural rounded-2xl p-5 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
@@ -529,11 +528,11 @@ export const PropertyDetailPage: React.FC = () => {
                   <AvailIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   {avail.label}
                 </span>
-                <span className="text-xs font-medium text-slate-600">
+                <span className="text-xs font-semibold text-slate-700">
                   {property.propertyType}
                   {property.bhkLabel ? ` · ${property.bhkLabel}` : ''}
                 </span>
-                <span className="font-mono text-xs text-slate-400">{property.propertyCode}</span>
+                <span className="font-mono text-xs text-slate-500">{property.propertyCode}</span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -543,7 +542,7 @@ export const PropertyDetailPage: React.FC = () => {
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     isSaved
                       ? 'border-[#EA580C] bg-[#EA580C] text-white'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      : 'border-[#D8D0C1] bg-[#FAF8F4] text-slate-700 hover:bg-white'
                   }`}
                 >
                   <Heart className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`} />
@@ -552,7 +551,7 @@ export const PropertyDetailPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleShare}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8D0C1] bg-[#FAF8F4] px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-white"
                 >
                   <Share2 className="h-3.5 w-3.5" />
                   {shareCopied ? 'Copied' : 'Share'}
@@ -560,7 +559,7 @@ export const PropertyDetailPage: React.FC = () => {
               </div>
             </div>
 
-            <h1 className="mt-3 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
+            <h1 className="mt-3.5 font-display text-2xl font-extrabold text-[#071E36] sm:text-3xl">
               {property.title}
             </h1>
             <p className="mt-1.5 text-sm text-slate-600">
@@ -571,16 +570,16 @@ export const PropertyDetailPage: React.FC = () => {
             </p>
 
             {/* Key Specs Strip */}
-            <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-4">
+            <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-[#EFEAE0] pt-5 sm:grid-cols-4">
               <div>
                 <dt className="text-xs text-slate-500">Monthly Rent</dt>
-                <dd className="mt-0.5 font-mono text-xl font-bold text-[#0F3D6E] tabular-nums">
+                <dd className="mt-0.5 font-mono text-xl font-extrabold text-[#071E36] tabular-nums">
                   {formatINR(property.monthlyRent)}
                 </dd>
               </div>
               <div>
                 <dt className="text-xs text-slate-500">Security Deposit</dt>
-                <dd className="mt-0.5 font-mono text-base font-semibold text-slate-900 tabular-nums">
+                <dd className="mt-0.5 font-mono text-base font-bold text-slate-900 tabular-nums">
                   {formatINR(property.securityDeposit)}
                 </dd>
               </div>
@@ -601,8 +600,8 @@ export const PropertyDetailPage: React.FC = () => {
 
           {/* Description & Overview */}
           {property.description && (
-            <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-              <h2 className="font-display text-lg font-semibold text-slate-900">
+            <section className="surface-architectural rounded-2xl p-5 sm:p-6">
+              <h2 className="font-display text-lg font-bold text-[#071E36]">
                 Property Overview
               </h2>
               <p className="mt-3 whitespace-pre-line text-sm text-slate-700 leading-relaxed">
@@ -612,9 +611,9 @@ export const PropertyDetailPage: React.FC = () => {
           )}
 
           {/* Detailed Property Specifications */}
-          <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="font-display text-lg font-semibold text-slate-900">
-              Property & Room Details
+          <section className="surface-architectural rounded-2xl p-5 sm:p-6">
+            <h2 className="font-display text-lg font-bold text-[#071E36]">
+              Property &amp; Room Details
             </h2>
             <dl className="mt-4 grid grid-cols-2 gap-y-4 gap-x-6 text-sm sm:grid-cols-3">
               <div>
@@ -723,9 +722,9 @@ export const PropertyDetailPage: React.FC = () => {
           </section>
 
           {/* Transparent Rent Breakdown */}
-          <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="font-display text-lg font-semibold text-slate-900">
-              Rent & Cost Breakdown
+          <section className="surface-architectural rounded-2xl p-5 sm:p-6">
+            <h2 className="font-display text-lg font-bold text-[#071E36]">
+              Rent &amp; Cost Breakdown
             </h2>
             <dl className="mt-4 grid grid-cols-2 gap-4 text-sm sm:grid-cols-3">
               <div>
@@ -778,10 +777,10 @@ export const PropertyDetailPage: React.FC = () => {
           {/* Furnishing & Amenities */}
           {((property.furnishingItems && property.furnishingItems.length > 0) ||
             (property.amenities && property.amenities.length > 0)) && (
-            <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
+            <section className="surface-architectural rounded-2xl p-5 sm:p-6 space-y-5">
               {property.amenities && property.amenities.length > 0 && (
                 <div>
-                  <h2 className="font-display text-lg font-semibold text-slate-900">Amenities</h2>
+                  <h2 className="font-display text-lg font-bold text-[#071E36]">Amenities</h2>
                   <div className="mt-3 grid grid-cols-2 gap-2 text-sm text-slate-700 sm:grid-cols-3">
                     {property.amenities.map((a) => (
                       <div key={a} className="flex items-center gap-2">
@@ -794,8 +793,8 @@ export const PropertyDetailPage: React.FC = () => {
               )}
 
               {property.furnishingItems && property.furnishingItems.length > 0 && (
-                <div className="border-t border-slate-100 pt-4">
-                  <h3 className="text-sm font-semibold text-slate-900">
+                <div className="border-t border-[#EFEAE0] pt-4">
+                  <h3 className="text-sm font-bold text-slate-900">
                     Included Furnishings ({property.furnishingStatus})
                   </h3>
                   <p className="mt-2 text-sm text-slate-700">
@@ -807,20 +806,20 @@ export const PropertyDetailPage: React.FC = () => {
           )}
 
           {/* Tenant Preferences & Property Rules */}
-          <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="font-display text-lg font-semibold text-slate-900">
-              Tenant Preferences & Rules
+          <section className="surface-architectural rounded-2xl p-5 sm:p-6">
+            <h2 className="font-display text-lg font-bold text-[#071E36]">
+              Tenant Preferences &amp; Rules
             </h2>
             <div className="mt-3 text-sm text-slate-700">
               <p>
-                <span className="font-medium text-slate-900">Preferred Tenants:</span>{' '}
+                <span className="font-semibold text-slate-900">Preferred Tenants:</span>{' '}
                 {property.tenantPreferences?.length
                   ? property.tenantPreferences.join(', ')
                   : 'Any Suitable Tenant'}
               </p>
               {property.minRentalPeriodMonths ? (
                 <p className="mt-1.5">
-                  <span className="font-medium text-slate-900">Minimum Rental Period:</span>{' '}
+                  <span className="font-semibold text-slate-900">Minimum Rental Period:</span>{' '}
                   {property.minRentalPeriodMonths} months
                 </p>
               ) : null}
@@ -850,14 +849,14 @@ export const PropertyDetailPage: React.FC = () => {
 
           {/* Multi-unit Inventory (if enabled) */}
           {property.multiUnitEnabled && units.length > 0 && (
-            <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-              <h2 className="font-display text-lg font-semibold text-slate-900">
+            <section className="surface-architectural rounded-2xl p-5 sm:p-6">
+              <h2 className="font-display text-lg font-bold text-[#071E36]">
                 Available Units in This Property ({units.length})
               </h2>
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 text-xs text-slate-500">
+                    <tr className="border-b border-[#E5DFD3] text-xs text-slate-500">
                       <th className="py-2 pr-4">Unit</th>
                       <th className="py-2 pr-4">Floor</th>
                       <th className="py-2 pr-4">Type</th>
@@ -865,16 +864,16 @@ export const PropertyDetailPage: React.FC = () => {
                       <th className="py-2">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#EFEAE0]">
                     {units.map((u) => (
                       <tr key={u.id}>
-                        <td className="py-2.5 pr-4 font-medium text-slate-900">{u.unitNumber}</td>
+                        <td className="py-2.5 pr-4 font-semibold text-slate-900">{u.unitNumber}</td>
                         <td className="py-2.5 pr-4 text-slate-600">{u.floorLabel}</td>
                         <td className="py-2.5 pr-4 text-slate-600">{u.unitType}</td>
                         <td className="py-2.5 pr-4 font-mono tabular-nums text-slate-900">
                           {formatINR(u.monthlyRent)}
                         </td>
-                        <td className="py-2.5 text-xs font-medium capitalize text-slate-700">
+                        <td className="py-2.5 text-xs font-semibold capitalize text-slate-700">
                           {u.availabilityStatus.replace('_', ' ')}
                         </td>
                       </tr>
@@ -894,10 +893,10 @@ export const PropertyDetailPage: React.FC = () => {
               : '';
             if (!activeVideoUrl) return null;
             return (
-              <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-                <h2 className="font-display text-lg font-semibold text-slate-900">Property Video</h2>
+              <section className="surface-architectural rounded-2xl p-5 sm:p-6">
+                <h2 className="font-display text-lg font-bold text-[#071E36]">Property Video</h2>
                 {videoError ? (
-                  <div className="mt-3 flex h-48 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-sm font-medium text-slate-600">
+                  <div className="mt-3 flex h-48 items-center justify-center rounded-xl border border-[#E5DFD3] bg-[#F6F3EC] text-sm font-medium text-slate-600">
                     Property video unavailable
                   </div>
                 ) : (
@@ -906,7 +905,7 @@ export const PropertyDetailPage: React.FC = () => {
                     controls
                     preload="metadata"
                     onError={() => setVideoError(true)}
-                    className="mt-3 w-full max-h-96 rounded-lg bg-slate-900"
+                    className="mt-3 w-full max-h-96 rounded-xl bg-slate-900"
                   />
                 )}
               </section>
@@ -916,12 +915,15 @@ export const PropertyDetailPage: React.FC = () => {
           {/* Location & Administrative Details */}
           <PropertyMapPanel property={property} />
 
+          {/* Neighborhood Amenity Score Card */}
+          <NeighborhoodScoreCard property={property} />
+
           {/* Safety Section */}
-          <section className="rounded-xl border border-amber-200 bg-amber-50/70 p-5 sm:p-6">
+          <section className="rounded-2xl border border-[#E5C99B] bg-[#FCF7EC] p-5 sm:p-6">
             <div className="flex items-start gap-3">
-              <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#D97706]" aria-hidden="true" />
+              <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#B45309]" aria-hidden="true" />
               <div>
-                <h2 className="font-display text-base font-semibold text-slate-900">
+                <h2 className="font-display text-base font-bold text-[#071E36]">
                   Safety Before You Pay
                 </h2>
                 <ul className="mt-2 space-y-1.5 text-xs text-slate-700">
@@ -949,91 +951,99 @@ export const PropertyDetailPage: React.FC = () => {
         <aside className="space-y-6 lg:col-span-4">
           <div className="sticky top-24 space-y-6">
             {/* Owner Card */}
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <p className="text-xs font-medium text-slate-500">
-                    {ownerPub?.ownerType || property.ownerType || 'Property Owner'}
+            <div className="surface-architectural overflow-hidden rounded-2xl">
+              <div className="banner-coastal-navy px-5 py-4 text-white">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#D4A85F]">
+                      {ownerPub?.ownerType || property.ownerType || 'Property Owner'}
+                    </p>
+                    <h2 className="mt-0.5 font-display text-lg font-extrabold text-white">
+                      {ownerPub?.displayName || property.ownerName}
+                    </h2>
+                  </div>
+                  {ownerPub?.identityVerified || property.propertyVerified ? (
+                    <span className="inline-flex items-center gap-1 rounded bg-[#0D9488]/25 px-2 py-0.5 text-xs font-semibold text-[#5EEAD4]">
+                      <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      Verified
+                    </span>
+                  ) : null}
+                </div>
+              </div>
+
+              <div className="p-5">
+                {/* Real verification statuses */}
+                <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-slate-600">
+                  {ownerPub?.phoneVerified && <span className="text-[#0F766E]">✓ Phone Verified</span>}
+                  {ownerPub?.emailVerified && <span className="text-[#0F766E]">✓ Email Verified</span>}
+                  {ownerPub?.identityVerified && <span className="text-[#0F766E]">✓ Identity Verified</span>}
+                  {property.propertyVerified && <span className="text-[#0F766E]">✓ Property Verified</span>}
+                  {!ownerPub?.phoneVerified &&
+                    !ownerPub?.identityVerified &&
+                    !property.propertyVerified && <span>Verification pending / basic account</span>}
+                </div>
+
+                {Boolean(ownerPub?.memberSince) && (
+                  <p className="mt-2 text-xs text-slate-500">
+                    Member since {formatTimestamp(ownerPub?.memberSince)}
                   </p>
-                  <h2 className="mt-0.5 font-display text-lg font-bold text-slate-900">
-                    {ownerPub?.displayName || property.ownerName}
-                  </h2>
-                </div>
-                {ownerPub?.identityVerified || property.propertyVerified ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D9488]">
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                    Verified
-                  </span>
-                ) : null}
+                )}
+
+                {/* Protected Contact Actions */}
+                {!isRented && (
+                  <div className="mt-4 space-y-2.5 border-t border-[#EFEAE0] pt-4">
+                    {!contactRevealed ? (
+                      <button
+                        type="button"
+                        onClick={handleRevealContact}
+                        disabled={contactLoading}
+                        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F3D6E] px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#071E36] disabled:opacity-60 transition-colors"
+                      >
+                        <Phone className="h-4 w-4" aria-hidden="true" />
+                        {contactLoading ? 'Checking contact options...' : 'Contact Owner'}
+                      </button>
+                    ) : (
+                      <div className="space-y-2 rounded-xl border border-[#E5DFD3] bg-[#F6F3EC] p-3 text-sm">
+                        {contactInfo?.showPhone && contactInfo.contactPhone ? (
+                          <a
+                            href={`tel:${contactInfo.contactPhone}`}
+                            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F3D6E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#071E36]"
+                          >
+                            <Phone className="h-4 w-4" />
+                            Call {contactInfo.contactPhone}
+                          </a>
+                        ) : (
+                          <p className="text-xs text-slate-600">
+                            Owner prefers enquiries via the form below rather than direct phone calls.
+                          </p>
+                        )}
+
+                        {whatsappUrl && (
+                          <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0D9488]"
+                          >
+                            <MessageCircle className="h-4 w-4" />
+                            WhatsApp Owner
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
-
-              {/* Real verification statuses */}
-              <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600">
-                {ownerPub?.phoneVerified && <span>✓ Phone Verified</span>}
-                {ownerPub?.emailVerified && <span>✓ Email Verified</span>}
-                {ownerPub?.identityVerified && <span>✓ Identity Verified</span>}
-                {property.propertyVerified && <span>✓ Property Verified</span>}
-                {!ownerPub?.phoneVerified &&
-                  !ownerPub?.identityVerified &&
-                  !property.propertyVerified && <span>Verification pending / basic account</span>}
-              </div>
-
-              {Boolean(ownerPub?.memberSince) && (
-                <p className="mt-2 text-xs text-slate-500">
-                  Member since {formatTimestamp(ownerPub?.memberSince)}
-                </p>
-              )}
-
-              {/* Protected Contact Actions */}
-              {!isRented && (
-                <div className="mt-4 space-y-2.5 border-t border-slate-100 pt-4">
-                  {!contactRevealed ? (
-                    <button
-                      type="button"
-                      onClick={handleRevealContact}
-                      disabled={contactLoading}
-                      className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F3D6E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0B2E54] disabled:opacity-60 transition-colors"
-                    >
-                      <Phone className="h-4 w-4" aria-hidden="true" />
-                      {contactLoading ? 'Checking contact options...' : 'Contact Owner'}
-                    </button>
-                  ) : (
-                    <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm">
-                      {contactInfo?.showPhone && contactInfo.contactPhone ? (
-                        <a
-                          href={`tel:${contactInfo.contactPhone}`}
-                          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F3D6E] px-4 py-2 text-sm font-semibold text-white"
-                        >
-                          <Phone className="h-4 w-4" />
-                          Call {contactInfo.contactPhone}
-                        </a>
-                      ) : (
-                        <p className="text-xs text-slate-600">
-                          Owner prefers enquiries via the form below rather than direct phone calls.
-                        </p>
-                      )}
-
-                      {whatsappUrl && (
-                        <a
-                          href={whatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
-                        >
-                          <MessageCircle className="h-4 w-4" />
-                          WhatsApp Owner
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
             </div>
 
             {/* Direct Enquiry Form (No Account Required) */}
             {!isRented && (
-              <div className="rounded-xl border border-slate-200 bg-white p-5">
-                <h2 className="font-display text-base font-semibold text-slate-900">
+              <div className="surface-architectural relative overflow-hidden rounded-2xl p-5">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0F3D6E] via-[#0D9488] to-[#EA580C]"
+                />
+                <h2 className="pt-1 font-display text-base font-extrabold text-[#071E36]">
                   Send Enquiry to Owner
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">

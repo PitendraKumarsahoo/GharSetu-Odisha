@@ -13,6 +13,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { PropertyListing } from '../types/marketplace';
+import { computeOdishaNeighborhoodScore } from '../data/odishaNeighborhoodData';
 import { formatINR, isDisplayableMediaUrl } from '../lib/marketplaceService';
 import { getSavedPropertyIds, toggleSavedPropertyId } from '../lib/localPreferences';
 
@@ -26,8 +27,8 @@ export function getAvailabilityDisplay(status: PropertyListing['availabilityStat
     case 'available':
       return {
         label: 'Available',
-        className: 'bg-emerald-700 text-white',
-        textClass: 'text-emerald-700',
+        className: 'bg-[#0F766E] text-white',
+        textClass: 'text-[#0F766E]',
         Icon: CheckCircle2,
       };
     case 'available_soon':
@@ -129,11 +130,13 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
     .filter(Boolean)
     .join(', ');
 
+  const neighborhoodScore = computeOdishaNeighborhoodScore(property);
+
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg">
+    <article className="surface-architectural surface-architectural-hover group flex flex-col overflow-hidden rounded-2xl">
       <Link
         to={`/property/${property.slug || property.id}`}
-        className="relative block aspect-[16/10] w-full overflow-hidden bg-[#F3EFE7]"
+        className="relative block aspect-[16/10] w-full overflow-hidden bg-[#EFEAE0]"
       >
         {coverUrl && !imgError ? (
           <>
@@ -151,11 +154,11 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
                 imgLoaded ? 'opacity-100' : 'opacity-0'
               }`}
             />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/65 via-slate-950/20 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#071E36]/75 via-[#071E36]/20 to-transparent" />
           </>
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F3EFE7] to-slate-100 px-4 text-center text-slate-500">
-            <Home className="h-8 w-8 text-slate-400" aria-hidden="true" />
+          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F6F3EC] to-[#E9E2D4] px-4 text-center text-slate-500">
+            <Home className="h-8 w-8 text-[#0F3D6E]/45" aria-hidden="true" />
             <span className="mt-2 text-xs font-medium text-slate-600">
               {coverUrl && imgError ? 'Property image unavailable' : 'Photos not uploaded'}
             </span>
@@ -198,40 +201,44 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
           </div>
         </div>
 
-        {/* Bottom Overlay: Media count */}
-        {(photoCount > 0 || hasVideo) && coverUrl && !imgError && (
-          <div className="absolute bottom-2.5 left-3 flex items-center gap-3 text-[11px] font-medium text-white">
-            {photoCount > 0 && (
-              <span className="inline-flex items-center gap-1">
+        {/* Bottom Overlay: Property Code & Media count */}
+        <div className="absolute inset-x-3 bottom-2.5 flex items-center justify-between text-[11px] font-medium text-white">
+          <div className="flex items-center gap-3">
+            {photoCount > 0 && coverUrl && !imgError && (
+              <span className="inline-flex items-center gap-1 drop-shadow-xs">
                 <Camera className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="tabular-nums">{photoCount}</span>
               </span>
             )}
-            {hasVideo && (
-              <span className="inline-flex items-center gap-1">
+            {hasVideo && coverUrl && !imgError && (
+              <span className="inline-flex items-center gap-1 drop-shadow-xs">
                 <Video className="h-3.5 w-3.5" aria-hidden="true" />
                 Video
               </span>
             )}
           </div>
-        )}
 
-        {copied && (
-          <div className="absolute bottom-2.5 right-3 rounded-md bg-slate-900/90 px-2.5 py-1 text-xs font-medium text-white">
-            Link copied
-          </div>
-        )}
+          {copied ? (
+            <span className="rounded bg-[#071E36]/90 px-2 py-0.5 text-[11px] font-semibold text-white">
+              Link copied
+            </span>
+          ) : (
+            <span className="font-mono text-[10px] tracking-wider text-white/85 drop-shadow-xs">
+              {property.propertyCode}
+            </span>
+          )}
+        </div>
       </Link>
 
       <div className="flex flex-1 flex-col p-5">
-        {/* Rent & Deposit Lead Row */}
+        {/* Rent & Verified Lead Row */}
         <div className="flex items-baseline justify-between gap-2">
-          <div className="font-mono text-xl font-bold text-[#0F3D6E] tabular-nums">
+          <div className="font-mono text-xl font-extrabold text-[#071E36] tabular-nums">
             {formatINR(property.monthlyRent)}
             <span className="font-sans text-xs font-medium text-slate-500"> / month</span>
           </div>
           {isOwnerVerified && (
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D9488] shrink-0">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F766E] shrink-0">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               Verified Owner
             </span>
@@ -251,29 +258,35 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
         </p>
 
         {/* Clean Unboxed Specs Line */}
-        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600">
-          <span className="font-medium text-slate-800">
+        <div className="mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[#EFEAE0] pt-3 text-xs text-slate-600">
+          <span className="font-semibold text-slate-900">
             {property.bhkLabel || property.propertyType}
           </span>
           {typeof property.bathrooms === 'number' && property.bathrooms > 0 && (
             <>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true" className="text-slate-300">
+                |
+              </span>
               <span>{property.bathrooms} Bath</span>
             </>
           )}
           {typeof property.areaSqFt === 'number' && property.areaSqFt > 0 && (
             <>
-              <span aria-hidden="true">·</span>
+              <span aria-hidden="true" className="text-slate-300">
+                |
+              </span>
               <span className="tabular-nums">
                 {property.areaSqFt} {property.areaUnit || 'sq ft'}
               </span>
             </>
           )}
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="text-slate-300">
+            |
+          </span>
           <span>{property.furnishingStatus}</span>
         </div>
 
-        <div className="mt-2 text-xs text-slate-500 tabular-nums">
+        <div className="mt-1.5 text-xs text-slate-500 tabular-nums">
           Deposit {formatINR(property.securityDeposit)}
           {property.maintenanceCharge > 0 && (
             <>
@@ -283,11 +296,20 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
           )}
         </div>
 
-        <div className="mt-auto pt-4 mt-4 flex items-center justify-between gap-2 border-t border-slate-100 text-xs">
-          <span className="text-slate-500 truncate">
+        <div className="mt-2.5 flex items-center justify-between gap-2 rounded-lg border border-[#EFEAE0] bg-[#FAF8F4] px-2.5 py-1.5 text-[11px] text-slate-700">
+          <span className="truncate font-medium">
+            {neighborhoodScore.tierLabel}
+          </span>
+          <span className="shrink-0 font-mono font-bold text-[#0F766E] tabular-nums">
+            Score {neighborhoodScore.overallScore}/100
+          </span>
+        </div>
+
+        <div className="mt-auto pt-4 mt-3.5 flex items-center justify-between gap-2 border-t border-[#EFEAE0] text-xs">
+          <span className="font-medium text-slate-600 truncate">
             {property.tenantPreferences?.length
               ? `${property.tenantPreferences.slice(0, 2).join(', ')}`
-              : 'Owner Listed'}
+              : 'Direct Owner Listing'}
           </span>
           <Link
             to={`/property/${property.slug || property.id}`}

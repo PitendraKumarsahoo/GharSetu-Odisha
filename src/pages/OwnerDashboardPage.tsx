@@ -18,9 +18,12 @@ import {
 import { useAuth } from '../context/AuthContext';
 import {
   deleteOwnerProperty,
+  fetchOwnerDailyStats,
   fetchOwnerEnquiries,
   fetchOwnerNotifications,
   fetchOwnerProperties,
+  fetchOwnerRentalAgreements,
+  fetchOwnerTenantScreenings,
   fetchOwnerVerifications,
   fetchPropertyHistory,
   formatINR,
@@ -37,12 +40,23 @@ import {
   EnquiryItem,
   NotificationItem,
   OwnerVerification,
+  PropertyDailyStat,
   PropertyHistory,
   PropertyListing,
+  RentalAgreementItem,
+  TenantScreeningItem,
 } from '../types/marketplace';
+import { OwnerLeadAnalytics } from '../components/OwnerLeadAnalytics';
+import { OwnerTenantScreeningTab } from '../components/OwnerTenantScreeningTab';
 import { getAvailabilityDisplay } from '../components/PropertyCard';
 
-type DashboardTab = 'properties' | 'enquiries' | 'notifications' | 'verification';
+type DashboardTab =
+  | 'properties'
+  | 'analytics'
+  | 'enquiries'
+  | 'screening'
+  | 'notifications'
+  | 'verification';
 
 export const OwnerDashboardPage: React.FC = () => {
   const { firebaseUser, profile, loading, isAdmin, signOutUser } = useAuth();
@@ -52,8 +66,13 @@ export const OwnerDashboardPage: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [properties, setProperties] = useState<PropertyListing[]>([]);
   const [enquiries, setEnquiries] = useState<EnquiryItem[]>([]);
+  const [dailyStats, setDailyStats] = useState<PropertyDailyStat[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [verifications, setVerifications] = useState<OwnerVerification[]>([]);
+  const [screenings, setScreenings] = useState<TenantScreeningItem[]>([]);
+  const [agreements, setAgreements] = useState<RentalAgreementItem[]>([]);
+  const [screeningPreselectedEnquiry, setScreeningPreselectedEnquiry] =
+    useState<EnquiryItem | null>(null);
   const [dataLoading, setDataLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -95,16 +114,22 @@ export const OwnerDashboardPage: React.FC = () => {
   const loadOwnerData = async (uid: string) => {
     setDataLoading(true);
     try {
-      const [propsRes, enqRes, notifRes, verRes] = await Promise.all([
+      const [propsRes, enqRes, statsRes, notifRes, verRes, scrRes, agrRes] = await Promise.all([
         fetchOwnerProperties(uid),
         fetchOwnerEnquiries(uid),
+        fetchOwnerDailyStats(uid).catch(() => []),
         fetchOwnerNotifications(uid).catch(() => []),
         fetchOwnerVerifications(uid).catch(() => []),
+        fetchOwnerTenantScreenings(uid).catch(() => []),
+        fetchOwnerRentalAgreements(uid).catch(() => []),
       ]);
       setProperties(propsRes);
       setEnquiries(enqRes);
+      setDailyStats(statsRes);
       setNotifications(notifRes);
       setVerifications(verRes);
+      setScreenings(scrRes);
+      setAgreements(agrRes);
       setError(null);
     } catch {
       setError('Unable to load your dashboard data. Please refresh and try again.');
@@ -273,113 +298,124 @@ export const OwnerDashboardPage: React.FC = () => {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Header */}
-      <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            <span>{profile.ownerType}</span>
-            <span>·</span>
-            <span>Member since {formatTimestamp(profile.createdAt)}</span>
-          </div>
-          <h1 className="mt-1 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
-            {profile.fullName}
-          </h1>
-          <div className="mt-2 flex flex-wrap items-center gap-3 text-xs font-medium">
-            <span className={profile.phoneVerified ? 'text-emerald-700' : 'text-slate-500'}>
-              {profile.phoneVerified ? '✓ Phone Verified' : '○ Phone Unverified'}
-            </span>
-            <span className={profile.emailVerified ? 'text-emerald-700' : 'text-slate-500'}>
-              {profile.emailVerified ? '✓ Email Verified' : '○ Email Unverified'}
-            </span>
-            <span className={profile.identityVerified ? 'text-[#0D9488]' : 'text-slate-500'}>
-              {profile.identityVerified
-                ? '✓ Identity Verified'
-                : `Identity: ${profile.verificationStatus}`}
-            </span>
+    <div>
+      {/* Coastal Navy Portfolio Header */}
+      <div className="banner-coastal-navy relative overflow-hidden border-b border-[#143B64] text-white">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#0D9488] via-[#C89B54] to-[#EA580C]"
+        />
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#D4A85F] font-semibold">
+                <span>{profile.ownerType}</span>
+                <span>·</span>
+                <span>Member since {formatTimestamp(profile.createdAt)}</span>
+              </div>
+              <h1 className="mt-1 font-display text-2xl font-extrabold text-white sm:text-3xl">
+                {profile.fullName}
+              </h1>
+              <div className="mt-2.5 flex flex-wrap items-center gap-3 text-xs font-medium">
+                <span className={profile.phoneVerified ? 'text-[#5EEAD4]' : 'text-slate-300'}>
+                  {profile.phoneVerified ? '✓ Phone Verified' : '○ Phone Unverified'}
+                </span>
+                <span className={profile.emailVerified ? 'text-[#5EEAD4]' : 'text-slate-300'}>
+                  {profile.emailVerified ? '✓ Email Verified' : '○ Email Unverified'}
+                </span>
+                <span className={profile.identityVerified ? 'text-[#5EEAD4]' : 'text-slate-300'}>
+                  {profile.identityVerified
+                    ? '✓ Identity Verified'
+                    : `Identity: ${profile.verificationStatus}`}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                to="/owner/list-property"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#F06418] to-[#EA580C] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(234,88,12,0.75)] hover:from-[#EA580C] hover:to-[#C2410C] transition-all"
+              >
+                <Plus className="h-4 w-4" />
+                Add Property
+              </Link>
+              {isAdmin && (
+                <Link
+                  to="/admin"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-white/20"
+                >
+                  <ShieldCheck className="h-4 w-4 text-[#5EEAD4]" />
+                  Moderation Console
+                </Link>
+              )}
+              <button
+                type="button"
+                onClick={() => signOutUser().then(() => navigate('/'))}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-slate-100 hover:bg-white/20"
+              >
+                <LogOut className="h-4 w-4" />
+                Sign Out
+              </button>
+            </div>
           </div>
         </div>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Link
-            to="/owner/list-property"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#EA580C] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#C2410C] transition-colors"
-          >
-            <Plus className="h-4 w-4" />
-            Add Property
-          </Link>
-          {isAdmin && (
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        {/* Real Portfolio Metrics */}
+        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {[
+            { label: 'Available', value: metrics.published },
+            { label: 'Rented', value: metrics.rented },
+            { label: 'Under Review', value: metrics.pending },
+            { label: 'Drafts', value: metrics.drafts },
+            { label: 'Property Views', value: metrics.totalViews },
+            { label: 'Enquiries', value: metrics.totalEnquiries },
+          ].map((stat) => (
+            <div key={stat.label} className="surface-architectural rounded-2xl p-4 sm:p-5">
+              <dt className="text-xs font-semibold text-slate-500">{stat.label}</dt>
+              <dd className="mt-1 font-mono text-2xl font-extrabold text-[#071E36] tabular-nums">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        {/* Tabs */}
+        <div className="mt-8 flex items-center gap-2 overflow-x-auto border-b border-[#E5DFD3] pb-3 no-scrollbar">
+          {[
+            { id: 'properties', label: `My Properties (${properties.length})` },
+            { id: 'analytics', label: 'Lead Analytics' },
+            {
+              id: 'enquiries',
+              label: `Enquiries (${metrics.totalEnquiries}${
+                metrics.newEnquiries > 0 ? ` · ${metrics.newEnquiries} new` : ''
+              })`,
+            },
+            {
+              id: 'screening',
+              label: `Screening & Agreements (${screenings.length + agreements.length})`,
+            },
+            {
+              id: 'notifications',
+              label: `Notifications (${notifications.filter((n) => !n.read).length})`,
+            },
+            { id: 'verification', label: 'Verification & Profile' },
+          ].map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setTab(t.id as DashboardTab)}
+              className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                tab === t.id
+                  ? 'bg-[#0F3D6E] text-white shadow-xs'
+                  : 'text-slate-600 hover:bg-white hover:text-[#071E36]'
+              }`}
             >
-              <ShieldCheck className="h-4 w-4 text-[#0D9488]" />
-              Moderation Console
-            </Link>
-          )}
-          <button
-            type="button"
-            onClick={() => signOutUser().then(() => navigate('/'))}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
-          >
-            <LogOut className="h-4 w-4" />
-            Sign Out
-          </button>
+              {t.label}
+            </button>
+          ))}
         </div>
-      </div>
-
-      {/* Real Portfolio Metrics */}
-      <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-        {[
-          { label: 'Available', value: metrics.published },
-          { label: 'Rented', value: metrics.rented },
-          { label: 'Under Review', value: metrics.pending },
-          { label: 'Drafts', value: metrics.drafts },
-          { label: 'Property Views', value: metrics.totalViews },
-          { label: 'Enquiries', value: metrics.totalEnquiries },
-        ].map((stat) => (
-          <div
-            key={stat.label}
-            className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"
-          >
-            <dt className="text-xs font-medium text-slate-500">{stat.label}</dt>
-            <dd className="mt-1 font-mono text-2xl font-bold text-[#0F3D6E] tabular-nums">
-              {stat.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      {/* Tabs */}
-      <div className="mt-8 flex items-center gap-2 overflow-x-auto border-b border-slate-200 pb-3">
-        {[
-          { id: 'properties', label: `My Properties (${properties.length})` },
-          {
-            id: 'enquiries',
-            label: `Enquiries (${metrics.totalEnquiries}${
-              metrics.newEnquiries > 0 ? ` · ${metrics.newEnquiries} new` : ''
-            })`,
-          },
-          {
-            id: 'notifications',
-            label: `Notifications (${notifications.filter((n) => !n.read).length})`,
-          },
-          { id: 'verification', label: 'Verification & Profile' },
-        ].map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTab(t.id as DashboardTab)}
-            className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-              tab === t.id
-                ? 'bg-[#0F3D6E] text-white'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
 
       {error && (
         <div className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
@@ -589,6 +625,21 @@ export const OwnerDashboardPage: React.FC = () => {
         </div>
       )}
 
+      {tab === 'analytics' && (
+        <OwnerLeadAnalytics
+          properties={properties}
+          enquiries={enquiries}
+          dailyStats={dailyStats}
+          onUpdateEnquiryStatus={async (enquiryId, status) => {
+            await updateEnquiryStatus(enquiryId, status);
+            if (firebaseUser) {
+              await loadOwnerData(firebaseUser.uid);
+            }
+          }}
+          onViewEnquiriesTab={() => setTab('enquiries')}
+        />
+      )}
+
       {tab === 'enquiries' && (
         <div className="mt-6 space-y-4">
           {enquiries.length === 0 ? (
@@ -634,7 +685,17 @@ export const OwnerDashboardPage: React.FC = () => {
                   )}
                 </div>
 
-                <div className="shrink-0">
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setScreeningPreselectedEnquiry(enq);
+                      setTab('screening');
+                    }}
+                    className="rounded-lg border border-[#0F3D6E]/25 bg-[#F6F3EC] px-3 py-1.5 text-xs font-semibold text-[#0F3D6E] hover:bg-[#0F3D6E] hover:text-white transition-colors"
+                  >
+                    Screen / Agreement
+                  </button>
                   <select
                     aria-label="Enquiry status"
                     value={enq.status}
@@ -655,6 +716,20 @@ export const OwnerDashboardPage: React.FC = () => {
             ))
           )}
         </div>
+      )}
+
+      {tab === 'screening' && firebaseUser && (
+        <OwnerTenantScreeningTab
+          ownerUid={firebaseUser.uid}
+          profile={profile}
+          properties={properties}
+          enquiries={enquiries}
+          screenings={screenings}
+          agreements={agreements}
+          preselectedEnquiry={screeningPreselectedEnquiry}
+          onClearPreselectedEnquiry={() => setScreeningPreselectedEnquiry(null)}
+          onRefresh={() => loadOwnerData(firebaseUser.uid)}
+        />
       )}
 
       {tab === 'notifications' && (
@@ -996,6 +1071,7 @@ export const OwnerDashboardPage: React.FC = () => {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 };
