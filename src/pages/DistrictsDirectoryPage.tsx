@@ -63,37 +63,37 @@ export const DistrictsDirectoryPage: React.FC = () => {
   }, [regionFilter, searchText]);
 
   return (
-    <div className="bg-[#F1F2FC]">
-      {/* Deep Navy Directory Hero */}
-      <div className="banner-coastal-navy relative overflow-hidden border-b border-white/10 text-white">
+    <div className="bg-[#FFFFFF] text-[#172033]">
+      {/* Bright Lavender & Soft Blue Directory Banner */}
+      <div className="banner-coastal-navy relative overflow-hidden border-b border-[#E8EAF0]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#4169F5]/20 blur-3xl"
+          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#5146E5]/10 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6]"
+          className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#5146E5] via-[#8B5CF6] to-[#0DAB9A]"
         />
         <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <p className="text-[12px] font-semibold tracking-wide text-[#16B8A6]">
+          <p className="text-[12px] font-bold tracking-wide text-[#097B6E]">
             Official State Directory &middot; {ODISHA_GEOGRAPHY_METADATA.totalDistricts} Districts
             &middot; {ODISHA_GEOGRAPHY_METADATA.totalBlocks} Blocks
           </p>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="mt-1.5 font-display text-[26px] sm:text-[30px] font-bold tracking-tight text-white">
+              <h1 className="mt-1.5 font-display text-[26px] sm:text-[30px] font-extrabold tracking-tight text-[#172033]">
                 Explore Odisha Rentals by District
               </h1>
-              <p className="mt-2 max-w-3xl text-[13px] sm:text-[14px] text-slate-200 leading-relaxed">
+              <p className="mt-2 max-w-3xl text-[13px] sm:text-[14px] text-[#64748B] leading-relaxed">
                 Select any district to inspect its official blocks, urban local bodies, and live
                 rental listings across Odisha.
               </p>
             </div>
             <Link
               to="/calculator"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-[#172747] px-4 py-2.5 text-[13px] font-semibold text-white hover:border-[#4169F5] hover:bg-[#1E325B] transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#E8EAF0] bg-[#FFFFFF] px-4 py-2.5 text-[13px] font-semibold text-[#172033] shadow-xs hover:border-[#5146E5] hover:bg-[#F5F3FF] transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
-              <Calculator className="h-4 w-4 text-[#16B8A6]" aria-hidden="true" />
+              <Calculator className="h-4 w-4 text-[#5146E5]" aria-hidden="true" />
               <span>Rent &amp; EMI Calculator</span>
             </Link>
           </div>
@@ -107,8 +107,8 @@ export const DistrictsDirectoryPage: React.FC = () => {
                   onClick={() => setRegionFilter(reg)}
                   className={`rounded-xl px-3.5 py-2 text-[12px] font-semibold transition-all ${
                     regionFilter === reg
-                      ? 'bg-gradient-to-r from-[#4169F5] to-[#7955E8] text-white shadow-sm'
-                      : 'border border-white/15 bg-[#172747]/80 text-slate-200 hover:bg-[#1E325B] hover:text-white'
+                      ? 'bg-gradient-to-r from-[#5146E5] to-[#8B5CF6] text-white shadow-sm'
+                      : 'border border-[#E8EAF0] bg-[#FFFFFF] text-[#64748B] hover:border-[#5146E5]/40 hover:bg-[#F5F3FF] hover:text-[#172033]'
                   }`}
                 >
                   {reg}
@@ -118,7 +118,7 @@ export const DistrictsDirectoryPage: React.FC = () => {
 
             <div className="relative w-full sm:w-80">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096]"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
                 aria-hidden="true"
               />
               <input
@@ -127,7 +127,7 @@ export const DistrictsDirectoryPage: React.FC = () => {
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="Search district, block, or town..."
                 aria-label="Filter districts and blocks"
-                className="w-full rounded-xl border border-white/20 bg-white py-2.5 pl-9 pr-3 text-[13px] text-[#17233D] placeholder:text-[#718096] focus:border-[#4169F5] focus:outline-none"
+                className="w-full rounded-xl border border-[#E8EAF0] bg-[#FFFFFF] py-2.5 pl-9 pr-3 text-[13px] text-[#172033] placeholder:text-[#64748B]/70 shadow-xs focus:border-[#5146E5] focus:outline-none"
               />
             </div>
           </div>
@@ -153,46 +153,46 @@ export const DistrictsDirectoryPage: React.FC = () => {
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-[11px] font-semibold tracking-wide text-[#4169F5]">
+                      <p className="text-[11px] font-bold tracking-wide text-[#5146E5]">
                         {dist.region} Odisha &middot; HQ: {dist.headquarters}
                       </p>
-                      <h2 className="mt-1 font-display text-[17px] font-bold text-[#17233D] group-hover:text-[#4169F5]">
+                      <h2 className="mt-1 font-display text-[17px] font-bold text-[#172033] group-hover:text-[#5146E5] transition-colors">
                         {dist.name}
                       </h2>
                     </div>
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F1F2FC] text-[#4169F5] group-hover:bg-gradient-to-br group-hover:from-[#4169F5] group-hover:to-[#7955E8] group-hover:text-white transition-all">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E8EAF0] bg-[#F5F3FF] text-[#5146E5] group-hover:bg-gradient-to-br group-hover:from-[#5146E5] group-hover:to-[#8B5CF6] group-hover:text-white transition-all">
                       <MapPin className="h-4 w-4" aria-hidden="true" />
                     </div>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[12px] font-medium text-[#718096] tabular-nums">
+                  <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[12px] font-medium text-[#64748B] tabular-nums">
                     <span>{dist.subdivisions.length} Subdivisions</span>
-                    <span className="text-slate-300">|</span>
+                    <span className="text-[#CBD5E1]">|</span>
                     <span>{dist.blocks.length} Blocks</span>
-                    <span className="text-slate-300">|</span>
+                    <span className="text-[#CBD5E1]">|</span>
                     <span>{dist.ulbs.length} ULBs</span>
                   </div>
 
-                  <div className="mt-3.5 border-t border-[#F1F2FC] pt-3.5 text-[12px]">
+                  <div className="mt-3.5 border-t border-[#E8EAF0] pt-3.5 text-[12px]">
                     {loading ? (
-                      <span className="text-[#718096]">Checking listings...</span>
+                      <span className="text-[#64748B]">Checking listings...</span>
                     ) : count > 0 ? (
                       <div>
-                        <p className="font-mono font-bold text-[#16B8A6] tabular-nums">
+                        <p className="font-mono font-bold text-[#097B6E] tabular-nums">
                           {count} active {count === 1 ? 'listing' : 'listings'}
                         </p>
                         {topTypes.length > 0 && (
-                          <p className="mt-1 text-[#718096]">
+                          <p className="mt-1 text-[#64748B]">
                             Available: {topTypes.join(', ')}
                           </p>
                         )}
                       </div>
                     ) : (
-                      <p className="text-[#718096]">
+                      <p className="text-[#64748B]">
                         No active listings yet —{' '}
                         <Link
                           to="/owner/list-property"
-                          className="font-semibold text-[#F28A35] hover:underline"
+                          className="font-semibold text-[#C05408] hover:underline"
                         >
                           Be the first to list
                         </Link>
@@ -201,10 +201,10 @@ export const DistrictsDirectoryPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#F1F2FC] pt-3.5">
+                <div className="mt-4 flex items-center justify-between border-t border-[#E8EAF0] pt-3.5">
                   <Link
                     to={`/odisha/${dist.slug}`}
-                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#4169F5] group-hover:text-[#7955E8] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#5146E5] group-hover:text-[#C05408] transition-colors"
                   >
                     <span>Explore {dist.name}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

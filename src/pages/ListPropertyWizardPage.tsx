@@ -241,7 +241,6 @@ export const ListPropertyWizardPage: React.FC = () => {
     }
   }, [firebaseUser, profile, loading, navigate, contactPhone]);
 
-  // Load existing property for edit or duplicate
   useEffect(() => {
     const targetId = editId || duplicateId;
     if (!targetId) {
@@ -374,7 +373,6 @@ export const ListPropertyWizardPage: React.FC = () => {
     });
   }, [editId, duplicateId]);
 
-  // Persist local draft progress automatically
   useEffect(() => {
     if (editId || duplicateId) return;
     const draftPayload = {
@@ -584,7 +582,6 @@ export const ListPropertyWizardPage: React.FC = () => {
     let workingPhotos = [...photos];
     let activeVideo = options?.skipVideo ? null : videoData;
 
-    // --- STAGE A: Save Draft first (creates or updates the single properties/{propertyId} doc) ---
     try {
       setPublishStageStatus('Saving property...');
       const ownerBadges: string[] = [];
@@ -710,7 +707,6 @@ export const ListPropertyWizardPage: React.FC = () => {
     }
 
     let mediaUploadedInRun = false;
-    // --- STAGE B: Upload pending Images ---
     const pendingIndices = workingPhotos
       .map((item, index) => (item.file && item.uploadStatus !== 'uploaded' ? index : -1))
       .filter((idx) => idx >= 0);
@@ -760,7 +756,6 @@ export const ListPropertyWizardPage: React.FC = () => {
           );
           setPhotos(workingPhotos);
 
-          // Persist any already-uploaded photos onto the saved draft before stopping
           await syncPropertyMediaToDraft({
             propertyId: activePropertyId,
             images: toMediaImageArray(workingPhotos),
@@ -778,7 +773,6 @@ export const ListPropertyWizardPage: React.FC = () => {
       }
     }
 
-    // --- STAGE C: Upload optional Video separately ---
     if (pendingVideoFile && !options?.skipVideo) {
       setPublishStageStatus('Uploading video...');
       try {
@@ -809,7 +803,6 @@ export const ListPropertyWizardPage: React.FC = () => {
       }
     }
 
-    // Sync final verified media URLs onto the saved draft document when media changed
     if (mediaUploadedInRun || options?.skipVideo) {
       try {
         setPublishStageStatus('Saving uploaded media...');
@@ -833,7 +826,6 @@ export const ListPropertyWizardPage: React.FC = () => {
       return;
     }
 
-    // --- STAGE D & E: Validate listing & Publish SAME document ---
     try {
       setPublishStageStatus('Validating listing...');
       const targetStatus = settings?.requireAdminApproval ? 'pending_review' : 'published';
@@ -865,31 +857,38 @@ export const ListPropertyWizardPage: React.FC = () => {
 
   if (loading || !firebaseUser) {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-12">
-        <div className="surface-architectural rounded-[16px] p-6 text-[13px] font-medium text-[#718096]">
-          Loading wizard...
+      <div className="min-h-screen bg-[#FFFFFF] px-4 py-12">
+        <div className="mx-auto max-w-4xl">
+          <div className="surface-architectural rounded-[16px] p-6 text-[13px] font-medium text-[#64748B]">
+            Loading wizard...
+          </div>
         </div>
       </div>
     );
   }
 
+  const inputCls =
+    'mt-1.5 w-full rounded-[12px] border border-[#E8EAF0] bg-[#F8FAFC] px-3 py-2 text-[13px] text-[#172033] placeholder:text-[#64748B]/70 focus:border-[#5146E5] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#5146E5]/15';
+  const inputLgCls =
+    'mt-1.5 w-full rounded-[12px] border border-[#E8EAF0] bg-[#F8FAFC] px-3.5 py-2.5 text-[13px] text-[#172033] placeholder:text-[#64748B]/70 focus:border-[#5146E5] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#5146E5]/15';
+
   return (
-    <div className="bg-[#F1F2FC] min-h-screen">
-      <div className="banner-coastal-navy relative overflow-hidden border-b border-white/10 text-white">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#172033]">
+      <div className="banner-coastal-navy relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6]"
+          className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#5146E5] via-[#8B5CF6] to-[#0DAB9A]"
         />
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#16B8A6]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#097B6E]">
               Step {step} of {STEPS.length} · {STEPS[step - 1]}
             </p>
-            <span className="font-mono text-[12px] font-bold text-[#F28A35] tabular-nums">
+            <span className="font-mono text-[12px] font-bold text-[#C05408] tabular-nums">
               {Math.round((step / STEPS.length) * 100)}% complete
             </span>
           </div>
-          <h1 className="mt-1.5 font-display text-[26px] font-extrabold text-white sm:text-[30px]">
+          <h1 className="mt-1.5 font-display text-[26px] font-extrabold text-[#172033] sm:text-[30px]">
             {editId ? 'Edit Rental Listing' : 'Create Rental Property Listing'}
           </h1>
 
@@ -907,7 +906,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                   title={label}
                   aria-label={`Step ${num}: ${label}`}
                   className={`h-2.5 flex-1 min-w-5 rounded-full transition-colors ${
-                    active ? 'bg-[#F28A35]' : done ? 'bg-[#16B8A6]' : 'bg-white/20'
+                    active ? 'bg-[#F58A35]' : done ? 'bg-[#0DAB9A]' : 'bg-[#E8EAF0]'
                   }`}
                 />
               );
@@ -918,15 +917,15 @@ export const ListPropertyWizardPage: React.FC = () => {
 
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
         {hasSavedDraftPrompt && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[#F28A35]/30 bg-[#F28A35]/10 p-4 text-[12px]">
-            <span className="font-semibold text-[#17233D]">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[#F58A35]/35 bg-[#FFF2E8] p-4 text-[12px]">
+            <span className="font-semibold text-[#172033]">
               You have an unfinished property draft saved locally.
             </span>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={restoreLocalDraft}
-                className="btn-gradient-primary rounded-[10px] px-3.5 py-1.5 font-semibold text-white"
+                className="btn-gradient-primary rounded-[10px] px-3.5 py-1.5 font-semibold"
               >
                 Continue Listing
               </button>
@@ -936,7 +935,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                   localStorage.removeItem(DRAFT_STORAGE_KEY);
                   setHasSavedDraftPrompt(false);
                 }}
-                className="rounded-[10px] border border-[#17233D]/15 bg-white px-3.5 py-1.5 font-medium text-[#17233D] hover:bg-[#F7F8FE]"
+                className="rounded-[10px] border border-[#E8EAF0] bg-[#FFFFFF] px-3.5 py-1.5 font-medium text-[#172033] hover:bg-[#F5F3FF]"
               >
                 Discard Draft
               </button>
@@ -945,1509 +944,1510 @@ export const ListPropertyWizardPage: React.FC = () => {
         )}
 
         <div className="surface-architectural rounded-[18px] p-5 sm:p-7">
-        {/* Step 1: Property Type */}
-        {step === 1 && (
-          <div className="space-y-5">
-            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
-              1. What kind of property are you renting out?
-            </h2>
+          {/* Step 1: Property Type */}
+          {step === 1 && (
+            <div className="space-y-5">
+              <h2 className="font-display text-[17px] font-bold text-[#172033]">
+                1. What kind of property are you renting out?
+              </h2>
 
-            <div className="grid grid-cols-3 gap-2.5">
-              {(['residential', 'commercial', 'other'] as PropertyCategory[]).map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => {
-                    setCategory(cat);
-                    const first = PROPERTY_TYPES.find((t) => t.category === cat);
-                    if (first) setPropertyType(first.value);
-                  }}
-                  className={`rounded-[12px] border py-2.5 text-[13px] font-semibold capitalize transition-all ${
-                    category === cat
-                      ? 'btn-gradient-primary border-transparent text-white shadow-sm'
-                      : 'border-[#17233D]/10 bg-[#F7F8FE] text-[#17233D] hover:bg-[#F1F2FC]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-              {PROPERTY_TYPES.filter((t) => t.category === category).map((t) => (
-                <button
-                  key={t.value}
-                  type="button"
-                  onClick={() => setPropertyType(t.value)}
-                  className={`rounded-[12px] border p-3 text-left text-[13px] font-medium transition-all ${
-                    propertyType === t.value
-                      ? 'border-[#4169F5] bg-[#4169F5]/8 text-[#4169F5] ring-1 ring-[#4169F5]'
-                      : 'border-[#17233D]/10 bg-white text-[#17233D] hover:border-[#4169F5]/40'
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Step 2: Location */}
-        {step === 2 && (
-          <div className="space-y-4">
-            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
-              2. Odisha Location (District &rarr; Block / ULB &rarr; Locality)
-            </h2>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">District *</label>
-                <select
-                  value={districtSlug}
-                  onChange={(e) => {
-                    setDistrictSlug(e.target.value);
-                    setBlockSlug('');
-                    setUlbName('');
-                    setSubdivision('');
-                  }}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                >
-                  {ODISHA_DISTRICTS.map((d) => (
-                    <option key={d.slug} value={d.slug}>
-                      {d.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">Subdivision</label>
-                <select
-                  value={subdivision}
-                  onChange={(e) => setSubdivision(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                >
-                  <option value="">Select Subdivision</option>
-                  {selectedDistrict?.subdivisions.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Block (Rural / Semi-Urban)
-                </label>
-                <select
-                  value={blockSlug}
-                  onChange={(e) => setBlockSlug(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                >
-                  <option value="">Not applicable / Select Block</option>
-                  {selectedDistrict?.blocks.map((b) => (
-                    <option key={b.slug} value={b.slug}>
-                      {b.name} Block
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Urban Local Body (City / Town / NAC)
-                </label>
-                <select
-                  value={ulbName}
-                  onChange={(e) => setUlbName(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                >
-                  <option value="">Not inside ULB / Select Town</option>
-                  {selectedDistrict?.ulbs.map((u) => (
-                    <option key={u.name} value={u.name}>
-                      {u.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Locality / Village / Ward *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={locality}
-                  onChange={(e) => setLocality(e.target.value)}
-                  placeholder="e.g. Saheed Nagar, Bidanasi, Gopalpur"
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">PIN Code</label>
-                <input
-                  type="text"
-                  maxLength={6}
-                  value={pincode}
-                  onChange={(e) => setPincode(e.target.value)}
-                  placeholder="e.g. 751007"
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Tahasil (Optional)
-                </label>
-                <input
-                  type="text"
-                  value={tahasil}
-                  onChange={(e) => setTahasil(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Nearby Landmark
-                </label>
-                <input
-                  type="text"
-                  value={landmark}
-                  onChange={(e) => setLandmark(e.target.value)}
-                  placeholder="e.g. Near Medical Square, Railway Station"
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-
-              <div className="sm:col-span-2">
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Full Address (Street / Plot / House No. — Optional)
-                </label>
-                <input
-                  type="text"
-                  maxLength={300}
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  placeholder="e.g. Plot 42, Lane 3, near Sai Mandir Road"
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Latitude (Optional)
-                </label>
-                <input
-                  type="number"
-                  step="any"
-                  value={approxLat}
-                  onChange={(e) => setApproxLat(e.target.value)}
-                  placeholder="e.g. 20.2961"
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Longitude (Optional)
-                </label>
-                <input
-                  type="number"
-                  step="any"
-                  value={approxLng}
-                  onChange={(e) => setApproxLng(e.target.value)}
-                  placeholder="e.g. 85.8245"
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <label className="block text-[12px] font-semibold text-[#17233D]">
-                Address & Location Privacy
-              </label>
-              <div className="mt-1.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => setLocationPrivacy('approximate')}
-                  className={`rounded-[12px] border p-3.5 text-left text-[12px] transition-colors ${
-                    locationPrivacy === 'approximate'
-                      ? 'border-[#4169F5] bg-[#4169F5]/8 text-[#17233D]'
-                      : 'border-[#17233D]/10 bg-[#F7F8FE] text-[#718096]'
-                  }`}
-                >
-                  <p className="font-semibold text-[#17233D]">Approximate Area Only</p>
-                  <p className="mt-0.5">Public visitors see locality & landmark, not house number.</p>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLocationPrivacy('exact_after_contact')}
-                  className={`rounded-[12px] border p-3.5 text-left text-[12px] transition-colors ${
-                    locationPrivacy === 'exact_after_contact'
-                      ? 'border-[#4169F5] bg-[#4169F5]/8 text-[#17233D]'
-                      : 'border-[#17233D]/10 bg-[#F7F8FE] text-[#718096]'
-                  }`}
-                >
-                  <p className="font-semibold text-[#17233D]">Exact Directions After Contact</p>
-                  <p className="mt-0.5">Share exact house/plot location only when contacted.</p>
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Step 3: Property Details */}
-        {step === 3 && (
-          <div className="space-y-4">
-            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
-              3. Basic Property Details
-            </h2>
-
-            <div>
-              <label className="block text-[12px] font-semibold text-[#17233D]">
-                Listing Title *
-              </label>
-              <input
-                type="text"
-                required
-                maxLength={140}
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. 2 BHK Semi-Furnished Family Flat in Saheed Nagar"
-                className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-[12px] font-semibold text-[#17233D]">
-                Description (Max 3,000 chars)
-              </label>
-              <textarea
-                rows={4}
-                maxLength={3000}
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Describe natural light, ventilation, water supply, nearby schools/offices, and access..."
-                className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">Floor</label>
-                <select
-                  value={floorLabel}
-                  onChange={(e) => setFloorLabel(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                >
-                  {[
-                    'Ground Floor',
-                    '1st Floor',
-                    '2nd Floor',
-                    '3rd Floor',
-                    '4th Floor',
-                    '5th+ Floor',
-                    'Entire Building',
-                  ].map((f) => (
-                    <option key={f} value={f}>
-                      {f}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">Total Floors</label>
-                <input
-                  type="number"
-                  min={1}
-                  max={60}
-                  value={totalFloors}
-                  onChange={(e) => setTotalFloors(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">Property Age</label>
-                <select
-                  value={propertyAge}
-                  onChange={(e) => setPropertyAge(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                >
-                  <option value="New Construction">New Construction</option>
-                  <option value="1-3 Years">1-3 Years</option>
-                  <option value="3-5 Years">3-5 Years</option>
-                  <option value="5-10 Years">5-10 Years</option>
-                  <option value="10+ Years">10+ Years</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">Area</label>
-                <div className="mt-1.5 flex gap-1.5">
-                  <input
-                    type="number"
-                    min={0}
-                    value={areaSqFt}
-                    onChange={(e) => setAreaSqFt(e.target.value)}
-                    className="w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                  />
-                  <select
-                    value={areaUnit}
-                    onChange={(e) => setAreaUnit(e.target.value)}
-                    className="rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2 text-[12px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+              <div className="grid grid-cols-3 gap-2.5">
+                {(['residential', 'commercial', 'other'] as PropertyCategory[]).map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setCategory(cat);
+                      const first = PROPERTY_TYPES.find((t) => t.category === cat);
+                      if (first) setPropertyType(first.value);
+                    }}
+                    className={`rounded-[12px] border py-2.5 text-[13px] font-semibold capitalize transition-all ${
+                      category === cat
+                        ? 'btn-gradient-primary border-transparent shadow-sm'
+                        : 'border-[#E8EAF0] bg-[#F8FAFC] text-[#172033] hover:bg-[#F5F3FF]'
+                    }`}
                   >
-                    <option value="sq ft">sq ft</option>
-                    <option value="sq yd">sq yd</option>
-                    <option value="decimal">decimal</option>
-                  </select>
-                </div>
+                    {cat}
+                  </button>
+                ))}
               </div>
 
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">Facing</label>
-                <select
-                  value={facing}
-                  onChange={(e) => setFacing(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                >
-                  {['East', 'North', 'North-East', 'South', 'West', 'Other'].map((f) => (
-                    <option key={f} value={f}>
-                      {f}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Road Width (ft)
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  value={roadWidthFt}
-                  onChange={(e) => setRoadWidthFt(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                {PROPERTY_TYPES.filter((t) => t.category === category).map((t) => (
+                  <button
+                    key={t.value}
+                    type="button"
+                    onClick={() => setPropertyType(t.value)}
+                    className={`rounded-[12px] border p-3 text-left text-[13px] font-medium transition-all ${
+                      propertyType === t.value
+                        ? 'border-[#5146E5] bg-[#F5F3FF] text-[#5146E5] ring-1 ring-[#5146E5]'
+                        : 'border-[#E8EAF0] bg-[#F8FAFC] text-[#64748B] hover:border-[#5146E5]/50 hover:text-[#172033]'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
               </div>
             </div>
+          )}
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Furnishing Status *
-                </label>
-                <select
-                  value={furnishingStatus}
-                  onChange={(e) => setFurnishingStatus(e.target.value as FurnishingStatus)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                >
-                  <option value="Unfurnished">Unfurnished</option>
-                  <option value="Semi-Furnished">Semi-Furnished</option>
-                  <option value="Fully Furnished">Fully Furnished</option>
-                </select>
-              </div>
+          {/* Step 2: Location */}
+          {step === 2 && (
+            <div className="space-y-4">
+              <h2 className="font-display text-[17px] font-bold text-[#172033]">
+                2. Odisha Location (District &rarr; Block / ULB &rarr; Locality)
+              </h2>
 
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">Parking</label>
-                <input
-                  type="text"
-                  value={parkingType}
-                  onChange={(e) => setParkingType(e.target.value)}
-                  placeholder="e.g. Covered Car & Bike, Open Street"
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-            </div>
-
-            {furnishingStatus !== 'Unfurnished' && (
-              <div>
-                <span className="block text-[12px] font-semibold text-[#17233D]">
-                  Included Furnishing Items
-                </span>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {FURNISHING_ITEMS.map((item) => {
-                    const active = furnishingItems.includes(item);
-                    return (
-                      <button
-                        key={item}
-                        type="button"
-                        onClick={() =>
-                          setFurnishingItems((prev) =>
-                            active ? prev.filter((x) => x !== item) : [...prev, item]
-                          )
-                        }
-                        className={`rounded-[10px] border px-2.5 py-1 text-[12px] font-medium transition-colors ${
-                          active
-                            ? 'border-[#4169F5] bg-[#4169F5] text-white'
-                            : 'border-[#17233D]/15 bg-white text-[#17233D] hover:bg-[#F7F8FE]'
-                        }`}
-                      >
-                        {item}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Step 4: Rooms & Layout */}
-        {step === 4 && (
-          <div className="space-y-5">
-            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
-              4. Rooms, Layout & Inventory
-            </h2>
-
-            {selectedTypeMeta?.supportsBhk && (
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#17233D]">BHK</label>
+                  <label className="block text-[12px] font-semibold text-[#172033]">District *</label>
                   <select
-                    value={bhkLabel}
-                    onChange={(e) => setBhkLabel(e.target.value)}
-                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    value={districtSlug}
+                    onChange={(e) => {
+                      setDistrictSlug(e.target.value);
+                      setBlockSlug('');
+                      setUlbName('');
+                      setSubdivision('');
+                    }}
+                    className={inputCls}
                   >
-                    {BHK_OPTIONS.map((b) => (
-                      <option key={b} value={b}>
-                        {b}
+                    {ODISHA_DISTRICTS.map((d) => (
+                      <option key={d.slug} value={d.slug}>
+                        {d.name}
                       </option>
                     ))}
                   </select>
                 </div>
+
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#17233D]">Bedrooms</label>
+                  <label className="block text-[12px] font-semibold text-[#172033]">Subdivision</label>
+                  <select
+                    value={subdivision}
+                    onChange={(e) => setSubdivision(e.target.value)}
+                    className={inputCls}
+                  >
+                    <option value="">Select Subdivision</option>
+                    {selectedDistrict?.subdivisions.map((s) => (
+                      <option key={s} value={s}>
+                        {s}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Block (Rural / Semi-Urban)
+                  </label>
+                  <select
+                    value={blockSlug}
+                    onChange={(e) => setBlockSlug(e.target.value)}
+                    className={inputCls}
+                  >
+                    <option value="">Not applicable / Select Block</option>
+                    {selectedDistrict?.blocks.map((b) => (
+                      <option key={b.slug} value={b.slug}>
+                        {b.name} Block
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Urban Local Body (City / Town / NAC)
+                  </label>
+                  <select
+                    value={ulbName}
+                    onChange={(e) => setUlbName(e.target.value)}
+                    className={inputCls}
+                  >
+                    <option value="">Not inside ULB / Select Town</option>
+                    {selectedDistrict?.ulbs.map((u) => (
+                      <option key={u.name} value={u.name}>
+                        {u.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Locality / Village / Ward *
+                  </label>
                   <input
-                    type="number"
-                    min={0}
-                    max={20}
-                    value={bedrooms}
-                    onChange={(e) => setBedrooms(e.target.value)}
-                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    type="text"
+                    required
+                    value={locality}
+                    onChange={(e) => setLocality(e.target.value)}
+                    placeholder="e.g. Saheed Nagar, Bidanasi, Gopalpur"
+                    className={inputCls}
                   />
                 </div>
+
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#17233D]">Bathrooms</label>
+                  <label className="block text-[12px] font-semibold text-[#172033]">PIN Code</label>
                   <input
-                    type="number"
-                    min={0}
-                    max={20}
-                    value={bathrooms}
-                    onChange={(e) => setBathrooms(e.target.value)}
-                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    type="text"
+                    maxLength={6}
+                    value={pincode}
+                    onChange={(e) => setPincode(e.target.value)}
+                    placeholder="e.g. 751007"
+                    className={`${inputCls} font-mono`}
                   />
                 </div>
+
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#17233D]">Balconies</label>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Tahasil (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={tahasil}
+                    onChange={(e) => setTahasil(e.target.value)}
+                    className={inputCls}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Nearby Landmark
+                  </label>
+                  <input
+                    type="text"
+                    value={landmark}
+                    onChange={(e) => setLandmark(e.target.value)}
+                    placeholder="e.g. Near Medical Square, Railway Station"
+                    className={inputCls}
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Full Address (Street / Plot / House No. — Optional)
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={300}
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    placeholder="e.g. Plot 42, Lane 3, near Sai Mandir Road"
+                    className={inputCls}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Latitude (Optional)
+                  </label>
                   <input
                     type="number"
-                    min={0}
-                    max={10}
-                    value={balconies}
-                    onChange={(e) => setBalconies(e.target.value)}
-                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    step="any"
+                    value={approxLat}
+                    onChange={(e) => setApproxLat(e.target.value)}
+                    placeholder="e.g. 20.2961"
+                    className={`${inputCls} font-mono`}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Longitude (Optional)
+                  </label>
+                  <input
+                    type="number"
+                    step="any"
+                    value={approxLng}
+                    onChange={(e) => setApproxLng(e.target.value)}
+                    placeholder="e.g. 85.8245"
+                    className={`${inputCls} font-mono`}
                   />
                 </div>
               </div>
-            )}
 
-            {selectedTypeMeta?.supportsPgRooms && (
-              <div className="space-y-4 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4">
-                <p className="text-[12px] font-bold text-[#17233D]">Room / PG Configuration</p>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <div>
-                    <label className="block text-[12px] font-medium text-[#718096]">Bed Count</label>
-                    <input
-                      type="number"
-                      min={1}
-                      value={pgBedCount}
-                      onChange={(e) => setPgBedCount(e.target.value)}
-                      className="mt-1 w-full rounded-[10px] border border-[#17233D]/15 bg-white px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[12px] font-medium text-[#718096]">Bed Type</label>
-                    <select
-                      value={pgBedType}
-                      onChange={(e) => setPgBedType(e.target.value as typeof pgBedType)}
-                      className="mt-1 w-full rounded-[10px] border border-[#17233D]/15 bg-white px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:outline-none"
-                    >
-                      <option value="Single Bed">Single Bed</option>
-                      <option value="Double Bed">Double Bed</option>
-                      <option value="Shared Bed">Shared Bed</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-[12px] font-medium text-[#718096]">Bathroom</label>
-                    <select
-                      value={pgBathroomType}
-                      onChange={(e) =>
-                        setPgBathroomType(e.target.value as typeof pgBathroomType)
-                      }
-                      className="mt-1 w-full rounded-[10px] border border-[#17233D]/15 bg-white px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:outline-none"
-                    >
-                      <option value="Attached Bathroom">Attached Bathroom</option>
-                      <option value="Common Bathroom">Common Bathroom</option>
-                    </select>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-4 text-[12px] text-[#17233D]">
-                  <label className="flex items-center gap-1.5">
-                    <input
-                      type="checkbox"
-                      checked={pgMeals}
-                      onChange={(e) => setPgMeals(e.target.checked)}
-                      className="accent-[#4169F5]"
-                    />
-                    Meals Included
-                  </label>
-                  <label className="flex items-center gap-1.5">
-                    <input
-                      type="checkbox"
-                      checked={pgWifi}
-                      onChange={(e) => setPgWifi(e.target.checked)}
-                      className="accent-[#4169F5]"
-                    />
-                    Wi-Fi Included
-                  </label>
-                  <label className="flex items-center gap-1.5">
-                    <input
-                      type="checkbox"
-                      checked={pgLaundry}
-                      onChange={(e) => setPgLaundry(e.target.checked)}
-                      className="accent-[#4169F5]"
-                    />
-                    Laundry
-                  </label>
-                  <label className="flex items-center gap-1.5">
-                    <input
-                      type="checkbox"
-                      checked={pgHousekeeping}
-                      onChange={(e) => setPgHousekeeping(e.target.checked)}
-                      className="accent-[#4169F5]"
-                    />
-                    Housekeeping
-                  </label>
+              <div className="pt-2">
+                <label className="block text-[12px] font-semibold text-[#172033]">
+                  Address &amp; Location Privacy
+                </label>
+                <div className="mt-1.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={() => setLocationPrivacy('approximate')}
+                    className={`rounded-[12px] border p-3.5 text-left text-[12px] transition-colors ${
+                      locationPrivacy === 'approximate'
+                        ? 'border-[#5146E5] bg-[#F5F3FF] text-[#172033] ring-1 ring-[#5146E5]'
+                        : 'border-[#E8EAF0] bg-[#F8FAFC] text-[#64748B] hover:border-[#5146E5]/40'
+                    }`}
+                  >
+                    <p className="font-semibold text-[#172033]">Approximate Area Only</p>
+                    <p className="mt-0.5">Public visitors see locality &amp; landmark, not house number.</p>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLocationPrivacy('exact_after_contact')}
+                    className={`rounded-[12px] border p-3.5 text-left text-[12px] transition-colors ${
+                      locationPrivacy === 'exact_after_contact'
+                        ? 'border-[#5146E5] bg-[#F5F3FF] text-[#172033] ring-1 ring-[#5146E5]'
+                        : 'border-[#E8EAF0] bg-[#F8FAFC] text-[#64748B] hover:border-[#5146E5]/40'
+                    }`}
+                  >
+                    <p className="font-semibold text-[#172033]">Exact Directions After Contact</p>
+                    <p className="mt-0.5">Share exact house/plot location only when contacted.</p>
+                  </button>
                 </div>
               </div>
-            )}
+            </div>
+          )}
 
-            {selectedTypeMeta?.supportsCommercial && (
-              <div className="space-y-3 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4">
-                <p className="text-[12px] font-bold text-[#17233D]">Commercial Specifications</p>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-[12px] font-medium text-[#718096]">Frontage (ft)</label>
+          {/* Step 3: Property Details */}
+          {step === 3 && (
+            <div className="space-y-4">
+              <h2 className="font-display text-[17px] font-bold text-[#172033]">
+                3. Basic Property Details
+              </h2>
+
+              <div>
+                <label className="block text-[12px] font-semibold text-[#172033]">
+                  Listing Title *
+                </label>
+                <input
+                  type="text"
+                  required
+                  maxLength={140}
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="e.g. 2 BHK Semi-Furnished Family Flat in Saheed Nagar"
+                  className={inputCls}
+                />
+              </div>
+
+              <div>
+                <label className="block text-[12px] font-semibold text-[#172033]">
+                  Description (Max 3,000 chars)
+                </label>
+                <textarea
+                  rows={4}
+                  maxLength={3000}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Describe natural light, ventilation, water supply, nearby schools/offices, and access..."
+                  className={inputCls}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">Floor</label>
+                  <select
+                    value={floorLabel}
+                    onChange={(e) => setFloorLabel(e.target.value)}
+                    className={inputCls}
+                  >
+                    {[
+                      'Ground Floor',
+                      '1st Floor',
+                      '2nd Floor',
+                      '3rd Floor',
+                      '4th Floor',
+                      '5th+ Floor',
+                      'Entire Building',
+                    ].map((f) => (
+                      <option key={f} value={f}>
+                        {f}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">Total Floors</label>
+                  <input
+                    type="number"
+                    min={1}
+                    max={60}
+                    value={totalFloors}
+                    onChange={(e) => setTotalFloors(e.target.value)}
+                    className={`${inputCls} font-mono`}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">Property Age</label>
+                  <select
+                    value={propertyAge}
+                    onChange={(e) => setPropertyAge(e.target.value)}
+                    className={inputCls}
+                  >
+                    <option value="New Construction">New Construction</option>
+                    <option value="1-3 Years">1-3 Years</option>
+                    <option value="3-5 Years">3-5 Years</option>
+                    <option value="5-10 Years">5-10 Years</option>
+                    <option value="10+ Years">10+ Years</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">Area</label>
+                  <div className="mt-1.5 flex gap-1.5">
                     <input
                       type="number"
                       min={0}
-                      value={frontageFt}
-                      onChange={(e) => setFrontageFt(e.target.value)}
-                      className="mt-1 w-full rounded-[10px] border border-[#17233D]/15 bg-white px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:outline-none"
+                      value={areaSqFt}
+                      onChange={(e) => setAreaSqFt(e.target.value)}
+                      className="w-full rounded-[12px] border border-[#E8EAF0] bg-[#F8FAFC] px-2.5 py-2 text-[13px] font-mono text-[#172033] focus:border-[#5146E5] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#5146E5]/15"
                     />
-                  </div>
-                  <div>
-                    <label className="block text-[12px] font-medium text-[#718096]">Washrooms</label>
-                    <input
-                      type="number"
-                      min={0}
-                      value={bathrooms}
-                      onChange={(e) => setBathrooms(e.target.value)}
-                      className="mt-1 w-full rounded-[10px] border border-[#17233D]/15 bg-white px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:outline-none"
-                    />
+                    <select
+                      value={areaUnit}
+                      onChange={(e) => setAreaUnit(e.target.value)}
+                      className="rounded-[12px] border border-[#E8EAF0] bg-[#F8FAFC] px-2 text-[12px] text-[#172033] focus:border-[#5146E5] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#5146E5]/15"
+                    >
+                      <option value="sq ft">sq ft</option>
+                      <option value="sq yd">sq yd</option>
+                      <option value="decimal">decimal</option>
+                    </select>
                   </div>
                 </div>
+
                 <div>
-                  <span className="block text-[12px] font-medium text-[#718096]">Suitable Business Use</span>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {COMMERCIAL_SUITABLE_USES.map((use) => {
-                      const active = suitableUses.includes(use);
+                  <label className="block text-[12px] font-semibold text-[#172033]">Facing</label>
+                  <select
+                    value={facing}
+                    onChange={(e) => setFacing(e.target.value)}
+                    className={inputCls}
+                  >
+                    {['East', 'North', 'North-East', 'South', 'West', 'Other'].map((f) => (
+                      <option key={f} value={f}>
+                        {f}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Road Width (ft)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={roadWidthFt}
+                    onChange={(e) => setRoadWidthFt(e.target.value)}
+                    className={`${inputCls} font-mono`}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Furnishing Status *
+                  </label>
+                  <select
+                    value={furnishingStatus}
+                    onChange={(e) => setFurnishingStatus(e.target.value as FurnishingStatus)}
+                    className={inputCls}
+                  >
+                    <option value="Unfurnished">Unfurnished</option>
+                    <option value="Semi-Furnished">Semi-Furnished</option>
+                    <option value="Fully Furnished">Fully Furnished</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">Parking</label>
+                  <input
+                    type="text"
+                    value={parkingType}
+                    onChange={(e) => setParkingType(e.target.value)}
+                    placeholder="e.g. Covered Car & Bike, Open Street"
+                    className={inputCls}
+                  />
+                </div>
+              </div>
+
+              {furnishingStatus !== 'Unfurnished' && (
+                <div>
+                  <span className="block text-[12px] font-semibold text-[#172033]">
+                    Included Furnishing Items
+                  </span>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {FURNISHING_ITEMS.map((item) => {
+                      const active = furnishingItems.includes(item);
                       return (
                         <button
-                          key={use}
+                          key={item}
                           type="button"
                           onClick={() =>
-                            setSuitableUses((prev) =>
-                              active ? prev.filter((u) => u !== use) : [...prev, use]
+                            setFurnishingItems((prev) =>
+                              active ? prev.filter((x) => x !== item) : [...prev, item]
                             )
                           }
                           className={`rounded-[10px] border px-2.5 py-1 text-[12px] font-medium transition-colors ${
                             active
-                              ? 'border-[#4169F5] bg-[#4169F5] text-white'
-                              : 'border-[#17233D]/15 bg-white text-[#17233D] hover:bg-[#F1F2FC]'
+                              ? 'border-[#5146E5] bg-[#5146E5] text-white'
+                              : 'border-[#E8EAF0] bg-[#F8FAFC] text-[#64748B] hover:bg-[#F5F3FF] hover:text-[#172033]'
                           }`}
                         >
-                          {use}
+                          {item}
                         </button>
                       );
                     })}
                   </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
+          )}
 
-            {/* Optional Multi-Unit Inventory */}
-            <div className="border-t border-[#17233D]/10 pt-4">
-              <label className="flex items-center gap-2 text-[12px] font-semibold text-[#17233D]">
-                <input
-                  type="checkbox"
-                  checked={multiUnitEnabled}
-                  onChange={(e) => setMultiUnitEnabled(e.target.checked)}
-                  className="accent-[#4169F5]"
-                />
-                This building has multiple rentable units (flats, rooms, or shops)
-              </label>
+          {/* Step 4: Rooms & Layout */}
+          {step === 4 && (
+            <div className="space-y-5">
+              <h2 className="font-display text-[17px] font-bold text-[#172033]">
+                4. Rooms, Layout &amp; Inventory
+              </h2>
 
-              {multiUnitEnabled && (
-                <div className="mt-3 space-y-2.5">
-                  {units.map((u, idx) => (
-                    <div
-                      key={idx}
-                      className="grid grid-cols-2 gap-2 rounded-[12px] border border-[#17233D]/10 bg-[#F7F8FE] p-3 sm:grid-cols-5"
+              {selectedTypeMeta?.supportsBhk && (
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                  <div>
+                    <label className="block text-[12px] font-semibold text-[#172033]">BHK</label>
+                    <select
+                      value={bhkLabel}
+                      onChange={(e) => setBhkLabel(e.target.value)}
+                      className={inputCls}
                     >
-                      <input
-                        placeholder="Unit #"
-                        value={u.unitNumber}
-                        onChange={(e) =>
-                          setUnits((prev) =>
-                            prev.map((x, i) =>
-                              i === idx ? { ...x, unitNumber: e.target.value } : x
-                            )
-                          )
-                        }
-                        className="rounded-[8px] border border-[#17233D]/15 bg-white px-2.5 py-1.5 text-[12px]"
-                      />
-                      <input
-                        placeholder="Floor"
-                        value={u.floorLabel}
-                        onChange={(e) =>
-                          setUnits((prev) =>
-                            prev.map((x, i) =>
-                              i === idx ? { ...x, floorLabel: e.target.value } : x
-                            )
-                          )
-                        }
-                        className="rounded-[8px] border border-[#17233D]/15 bg-white px-2.5 py-1.5 text-[12px]"
-                      />
-                      <input
-                        type="number"
-                        placeholder="Rent ₹"
-                        value={u.monthlyRent}
-                        onChange={(e) =>
-                          setUnits((prev) =>
-                            prev.map((x, i) =>
-                              i === idx ? { ...x, monthlyRent: Number(e.target.value) } : x
-                            )
-                          )
-                        }
-                        className="rounded-[8px] border border-[#17233D]/15 bg-white px-2.5 py-1.5 text-[12px] font-mono"
-                      />
-                      <select
-                        value={u.availabilityStatus}
-                        onChange={(e) =>
-                          setUnits((prev) =>
-                            prev.map((x, i) =>
-                              i === idx
-                                ? {
-                                    ...x,
-                                    availabilityStatus: e.target
-                                      .value as PropertyUnit['availabilityStatus'],
-                                  }
-                                : x
-                            )
-                          )
-                        }
-                        className="rounded-[8px] border border-[#17233D]/15 bg-white px-2 py-1.5 text-[12px]"
-                      >
-                        <option value="available">Available</option>
-                        <option value="currently_rented">Rented</option>
-                        <option value="reserved">Reserved</option>
-                        <option value="maintenance">Maintenance</option>
-                      </select>
-                      <button
-                        type="button"
-                        onClick={() => setUnits((prev) => prev.filter((_, i) => i !== idx))}
-                        className="text-[12px] font-semibold text-red-700 hover:underline"
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  ))}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setUnits((prev) => [
-                        ...prev,
-                        {
-                          unitNumber: `Unit ${prev.length + 1}`,
-                          floorLabel: '1st Floor',
-                          unitType: propertyType,
-                          monthlyRent: Number(monthlyRent || 0),
-                          securityDeposit: Number(securityDeposit || 0),
-                          availabilityStatus: 'available',
-                        },
-                      ])
-                    }
-                    className="rounded-[10px] border border-[#17233D]/15 bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#17233D] hover:bg-[#F7F8FE]"
-                  >
-                    + Add Rentable Unit
-                  </button>
+                      {BHK_OPTIONS.map((b) => (
+                        <option key={b} value={b}>
+                          {b}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[12px] font-semibold text-[#172033]">Bedrooms</label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={20}
+                      value={bedrooms}
+                      onChange={(e) => setBedrooms(e.target.value)}
+                      className={`${inputCls} font-mono`}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[12px] font-semibold text-[#172033]">Bathrooms</label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={20}
+                      value={bathrooms}
+                      onChange={(e) => setBathrooms(e.target.value)}
+                      className={`${inputCls} font-mono`}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[12px] font-semibold text-[#172033]">Balconies</label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={10}
+                      value={balconies}
+                      onChange={(e) => setBalconies(e.target.value)}
+                      className={`${inputCls} font-mono`}
+                    />
+                  </div>
                 </div>
               )}
-            </div>
-          </div>
-        )}
 
-        {/* Step 5: Facilities & Rules */}
-        {step === 5 && (
-          <div className="space-y-5">
-            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
-              5. Facilities, Amenities & House Rules
-            </h2>
+              {selectedTypeMeta?.supportsPgRooms && (
+                <div className="space-y-4 rounded-[14px] border border-[#E8EAF0] bg-[#F8FAFC] p-4">
+                  <p className="text-[12px] font-bold text-[#172033]">Room / PG Configuration</p>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div>
+                      <label className="block text-[12px] font-medium text-[#64748B]">Bed Count</label>
+                      <input
+                        type="number"
+                        min={1}
+                        value={pgBedCount}
+                        onChange={(e) => setPgBedCount(e.target.value)}
+                        className="mt-1 w-full rounded-[10px] border border-[#E8EAF0] bg-[#FFFFFF] px-3 py-2 text-[13px] font-mono text-[#172033] focus:border-[#5146E5] focus:outline-none focus:ring-2 focus:ring-[#5146E5]/15"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[12px] font-medium text-[#64748B]">Bed Type</label>
+                      <select
+                        value={pgBedType}
+                        onChange={(e) => setPgBedType(e.target.value as typeof pgBedType)}
+                        className="mt-1 w-full rounded-[10px] border border-[#E8EAF0] bg-[#FFFFFF] px-3 py-2 text-[13px] text-[#172033] focus:border-[#5146E5] focus:outline-none focus:ring-2 focus:ring-[#5146E5]/15"
+                      >
+                        <option value="Single Bed">Single Bed</option>
+                        <option value="Double Bed">Double Bed</option>
+                        <option value="Shared Bed">Shared Bed</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-[12px] font-medium text-[#64748B]">Bathroom</label>
+                      <select
+                        value={pgBathroomType}
+                        onChange={(e) =>
+                          setPgBathroomType(e.target.value as typeof pgBathroomType)
+                        }
+                        className="mt-1 w-full rounded-[10px] border border-[#E8EAF0] bg-[#FFFFFF] px-3 py-2 text-[13px] text-[#172033] focus:border-[#5146E5] focus:outline-none focus:ring-2 focus:ring-[#5146E5]/15"
+                      >
+                        <option value="Attached Bathroom">Attached Bathroom</option>
+                        <option value="Common Bathroom">Common Bathroom</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-4 text-[12px] text-[#172033]">
+                    <label className="flex items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={pgMeals}
+                        onChange={(e) => setPgMeals(e.target.checked)}
+                        className="accent-[#5146E5]"
+                      />
+                      Meals Included
+                    </label>
+                    <label className="flex items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={pgWifi}
+                        onChange={(e) => setPgWifi(e.target.checked)}
+                        className="accent-[#5146E5]"
+                      />
+                      Wi-Fi Included
+                    </label>
+                    <label className="flex items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={pgLaundry}
+                        onChange={(e) => setPgLaundry(e.target.checked)}
+                        className="accent-[#5146E5]"
+                      />
+                      Laundry
+                    </label>
+                    <label className="flex items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={pgHousekeeping}
+                        onChange={(e) => setPgHousekeeping(e.target.checked)}
+                        className="accent-[#5146E5]"
+                      />
+                      Housekeeping
+                    </label>
+                  </div>
+                </div>
+              )}
 
-            <div className="flex flex-wrap gap-2">
-              {(category === 'commercial' ? COMMERCIAL_AMENITIES : RESIDENTIAL_AMENITIES).map(
-                (am) => {
-                  const active = amenities.includes(am);
-                  return (
+              {selectedTypeMeta?.supportsCommercial && (
+                <div className="space-y-3 rounded-[14px] border border-[#E8EAF0] bg-[#F8FAFC] p-4">
+                  <p className="text-[12px] font-bold text-[#172033]">Commercial Specifications</p>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[12px] font-medium text-[#64748B]">Frontage (ft)</label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={frontageFt}
+                        onChange={(e) => setFrontageFt(e.target.value)}
+                        className="mt-1 w-full rounded-[10px] border border-[#E8EAF0] bg-[#FFFFFF] px-3 py-2 text-[13px] font-mono text-[#172033] focus:border-[#5146E5] focus:outline-none focus:ring-2 focus:ring-[#5146E5]/15"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[12px] font-medium text-[#64748B]">Washrooms</label>
+                      <input
+                        type="number"
+                        min={0}
+                        value={bathrooms}
+                        onChange={(e) => setBathrooms(e.target.value)}
+                        className="mt-1 w-full rounded-[10px] border border-[#E8EAF0] bg-[#FFFFFF] px-3 py-2 text-[13px] font-mono text-[#172033] focus:border-[#5146E5] focus:outline-none focus:ring-2 focus:ring-[#5146E5]/15"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <span className="block text-[12px] font-medium text-[#64748B]">Suitable Business Use</span>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {COMMERCIAL_SUITABLE_USES.map((use) => {
+                        const active = suitableUses.includes(use);
+                        return (
+                          <button
+                            key={use}
+                            type="button"
+                            onClick={() =>
+                              setSuitableUses((prev) =>
+                                active ? prev.filter((u) => u !== use) : [...prev, use]
+                              )
+                            }
+                            className={`rounded-[10px] border px-2.5 py-1 text-[12px] font-medium transition-colors ${
+                              active
+                                ? 'border-[#5146E5] bg-[#5146E5] text-white'
+                                : 'border-[#E8EAF0] bg-[#FFFFFF] text-[#64748B] hover:bg-[#F5F3FF] hover:text-[#172033]'
+                            }`}
+                          >
+                            {use}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Optional Multi-Unit Inventory */}
+              <div className="border-t border-[#E8EAF0] pt-4">
+                <label className="flex items-center gap-2 text-[12px] font-semibold text-[#172033]">
+                  <input
+                    type="checkbox"
+                    checked={multiUnitEnabled}
+                    onChange={(e) => setMultiUnitEnabled(e.target.checked)}
+                    className="accent-[#5146E5]"
+                  />
+                  This building has multiple rentable units (flats, rooms, or shops)
+                </label>
+
+                {multiUnitEnabled && (
+                  <div className="mt-3 space-y-2.5">
+                    {units.map((u, idx) => (
+                      <div
+                        key={idx}
+                        className="grid grid-cols-2 gap-2 rounded-[12px] border border-[#E8EAF0] bg-[#F8FAFC] p-3 sm:grid-cols-5"
+                      >
+                        <input
+                          placeholder="Unit #"
+                          value={u.unitNumber}
+                          onChange={(e) =>
+                            setUnits((prev) =>
+                              prev.map((x, i) =>
+                                i === idx ? { ...x, unitNumber: e.target.value } : x
+                              )
+                            )
+                          }
+                          className="rounded-[8px] border border-[#E8EAF0] bg-[#FFFFFF] px-2.5 py-1.5 text-[12px] text-[#172033]"
+                        />
+                        <input
+                          placeholder="Floor"
+                          value={u.floorLabel}
+                          onChange={(e) =>
+                            setUnits((prev) =>
+                              prev.map((x, i) =>
+                                i === idx ? { ...x, floorLabel: e.target.value } : x
+                              )
+                            )
+                          }
+                          className="rounded-[8px] border border-[#E8EAF0] bg-[#FFFFFF] px-2.5 py-1.5 text-[12px] text-[#172033]"
+                        />
+                        <input
+                          type="number"
+                          placeholder="Rent ₹"
+                          value={u.monthlyRent}
+                          onChange={(e) =>
+                            setUnits((prev) =>
+                              prev.map((x, i) =>
+                                i === idx ? { ...x, monthlyRent: Number(e.target.value) } : x
+                              )
+                            )
+                          }
+                          className="rounded-[8px] border border-[#E8EAF0] bg-[#FFFFFF] px-2.5 py-1.5 text-[12px] font-mono text-[#172033]"
+                        />
+                        <select
+                          value={u.availabilityStatus}
+                          onChange={(e) =>
+                            setUnits((prev) =>
+                              prev.map((x, i) =>
+                                i === idx
+                                  ? {
+                                      ...x,
+                                      availabilityStatus: e.target
+                                        .value as PropertyUnit['availabilityStatus'],
+                                    }
+                                  : x
+                              )
+                            )
+                          }
+                          className="rounded-[8px] border border-[#E8EAF0] bg-[#FFFFFF] px-2 py-1.5 text-[12px] text-[#172033]"
+                        >
+                          <option value="available">Available</option>
+                          <option value="currently_rented">Rented</option>
+                          <option value="reserved">Reserved</option>
+                          <option value="maintenance">Maintenance</option>
+                        </select>
+                        <button
+                          type="button"
+                          onClick={() => setUnits((prev) => prev.filter((_, i) => i !== idx))}
+                          className="text-[12px] font-semibold text-rose-600 hover:underline"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    ))}
                     <button
-                      key={am}
                       type="button"
                       onClick={() =>
-                        setAmenities((prev) =>
-                          active ? prev.filter((x) => x !== am) : [...prev, am]
-                        )
+                        setUnits((prev) => [
+                          ...prev,
+                          {
+                            unitNumber: `Unit ${prev.length + 1}`,
+                            floorLabel: '1st Floor',
+                            unitType: propertyType,
+                            monthlyRent: Number(monthlyRent || 0),
+                            securityDeposit: Number(securityDeposit || 0),
+                            availabilityStatus: 'available',
+                          },
+                        ])
                       }
-                      className={`rounded-[10px] border px-3 py-1.5 text-[12px] font-semibold transition-colors ${
-                        active
-                          ? 'border-[#0F9687] bg-[#0F9687] text-white shadow-xs'
-                          : 'border-[#17233D]/15 bg-[#F7F8FE] text-[#17233D] hover:bg-[#F1F2FC]'
-                      }`}
+                      className="rounded-[10px] border border-[#E8EAF0] bg-[#F8FAFC] px-3.5 py-1.5 text-[12px] font-semibold text-[#172033] hover:bg-[#F5F3FF]"
                     >
-                      {am}
+                      + Add Rentable Unit
                     </button>
-                  );
-                }
-              )}
-            </div>
-
-            <div className="border-t border-[#17233D]/10 pt-4 space-y-3">
-              <p className="text-[12px] font-bold text-[#17233D]">Property Rules</p>
-              <div className="flex flex-wrap gap-4 text-[12px] text-[#17233D]">
-                <label className="flex items-center gap-1.5">
-                  <input
-                    type="checkbox"
-                    checked={petsAllowed}
-                    onChange={(e) => setPetsAllowed(e.target.checked)}
-                    className="accent-[#4169F5]"
-                  />
-                  Pets Allowed
-                </label>
-                <label className="flex items-center gap-1.5">
-                  <input
-                    type="checkbox"
-                    checked={smokingAllowed}
-                    onChange={(e) => setSmokingAllowed(e.target.checked)}
-                    className="accent-[#4169F5]"
-                  />
-                  Smoking Allowed
-                </label>
-                <label className="flex items-center gap-1.5">
-                  <input
-                    type="checkbox"
-                    checked={nonVegAllowed}
-                    onChange={(e) => setNonVegAllowed(e.target.checked)}
-                    className="accent-[#4169F5]"
-                  />
-                  Non-Veg Cooking Allowed
-                </label>
+                  </div>
+                )}
               </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            </div>
+          )}
+
+          {/* Step 5: Facilities & Rules */}
+          {step === 5 && (
+            <div className="space-y-5">
+              <h2 className="font-display text-[17px] font-bold text-[#172033]">
+                5. Facilities, Amenities &amp; House Rules
+              </h2>
+
+              <div className="flex flex-wrap gap-2">
+                {(category === 'commercial' ? COMMERCIAL_AMENITIES : RESIDENTIAL_AMENITIES).map(
+                  (am) => {
+                    const active = amenities.includes(am);
+                    return (
+                      <button
+                        key={am}
+                        type="button"
+                        onClick={() =>
+                          setAmenities((prev) =>
+                            active ? prev.filter((x) => x !== am) : [...prev, am]
+                          )
+                        }
+                        className={`rounded-[10px] border px-3 py-1.5 text-[12px] font-semibold transition-colors ${
+                          active
+                            ? 'border-[#0DAB9A] bg-[#0DAB9A] text-white shadow-xs'
+                            : 'border-[#E8EAF0] bg-[#F8FAFC] text-[#64748B] hover:bg-[#F5F3FF] hover:text-[#172033]'
+                        }`}
+                      >
+                        {am}
+                      </button>
+                    );
+                  }
+                )}
+              </div>
+
+              <div className="border-t border-[#E8EAF0] pt-4 space-y-3">
+                <p className="text-[12px] font-bold text-[#172033]">Property Rules</p>
+                <div className="flex flex-wrap gap-4 text-[12px] text-[#172033]">
+                  <label className="flex items-center gap-1.5">
+                    <input
+                      type="checkbox"
+                      checked={petsAllowed}
+                      onChange={(e) => setPetsAllowed(e.target.checked)}
+                      className="accent-[#5146E5]"
+                    />
+                    Pets Allowed
+                  </label>
+                  <label className="flex items-center gap-1.5">
+                    <input
+                      type="checkbox"
+                      checked={smokingAllowed}
+                      onChange={(e) => setSmokingAllowed(e.target.checked)}
+                      className="accent-[#5146E5]"
+                    />
+                    Smoking Allowed
+                  </label>
+                  <label className="flex items-center gap-1.5">
+                    <input
+                      type="checkbox"
+                      checked={nonVegAllowed}
+                      onChange={(e) => setNonVegAllowed(e.target.checked)}
+                      className="accent-[#5146E5]"
+                    />
+                    Non-Veg Cooking Allowed
+                  </label>
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-[12px] font-semibold text-[#172033]">Notice Period (Days)</label>
+                    <input
+                      type="number"
+                      min={0}
+                      value={noticePeriodDays}
+                      onChange={(e) => setNoticePeriodDays(e.target.value)}
+                      className={`${inputCls} font-mono`}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[12px] font-semibold text-[#172033]">Additional Notes</label>
+                    <input
+                      type="text"
+                      value={ruleNotes}
+                      onChange={(e) => setRuleNotes(e.target.value)}
+                      placeholder="e.g. Gate closes at 11 PM, Visitor parking outside"
+                      className={inputCls}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Step 6: Photos & Video */}
+          {step === 6 && (
+            <div className="space-y-5">
+              <h2 className="font-display text-[17px] font-bold text-[#172033]">
+                6. Select Genuine Property Photos &amp; Video
+              </h2>
+              <p className="text-[12px] text-[#64748B]">
+                Select up to {settings?.maxPhotosPerProperty || 15} real photos of your property. Your
+                listing draft is saved in Firestore first, then photos and optional video upload to
+                Firebase Storage for fast, permanent HTTPS delivery.
+              </p>
+
+              <label className="flex cursor-pointer flex-col items-center justify-center rounded-[16px] border-2 border-dashed border-[#5146E5]/35 bg-[#F5F3FF] p-6 text-center transition-colors hover:border-[#0DAB9A] hover:bg-[#F0F6FF]">
+                <ImagePlus className="h-8 w-8 text-[#5146E5]" />
+                <span className="mt-2 text-[14px] font-semibold text-[#172033]">
+                  Select Photos (Camera or Gallery)
+                </span>
+                <span className="mt-1 text-[12px] text-[#64748B]">JPG, PNG, or WebP</span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  disabled={submitting}
+                  onChange={handlePhotoFiles}
+                  className="hidden"
+                />
+              </label>
+
+              {photoError && (
+                <p className="rounded-[12px] border border-rose-200 bg-rose-50 p-3 text-[12px] text-rose-700">
+                  {photoError}
+                </p>
+              )}
+
+              {photos.length > 0 && (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {photos.map((photo, idx) => (
+                    <div
+                      key={photo.id}
+                      className="flex gap-3 rounded-[14px] border border-[#E8EAF0] bg-[#F8FAFC] p-3"
+                    >
+                      <img
+                        src={photo.uploadedUrl || photo.previewUrl}
+                        alt={photo.category}
+                        className="h-20 w-24 shrink-0 rounded-[10px] object-cover bg-[#E8EAF0]"
+                      />
+                      <div className="flex-1 space-y-2">
+                        <select
+                          value={photo.category}
+                          onChange={(e) =>
+                            setPhotos((prev) =>
+                              prev.map((p, i) =>
+                                i === idx ? { ...p, category: e.target.value } : p
+                              )
+                            )
+                          }
+                          className="w-full rounded-[8px] border border-[#E8EAF0] bg-[#FFFFFF] px-2 py-1 text-[12px] text-[#172033]"
+                        >
+                          {PHOTO_CATEGORIES.map((c) => (
+                            <option key={c} value={c}>
+                              {c}
+                            </option>
+                          ))}
+                        </select>
+
+                        <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                          <span
+                            className={`font-semibold ${
+                              photo.uploadStatus === 'uploaded'
+                                ? 'text-[#097B6E]'
+                                : photo.uploadStatus === 'failed'
+                                ? 'text-rose-600'
+                                : 'text-[#64748B]'
+                            }`}
+                          >
+                            {photo.uploadStatus === 'uploaded'
+                              ? 'Uploaded'
+                              : photo.uploadStatus === 'failed'
+                              ? 'Upload failed'
+                              : photo.uploadStatus === 'uploading'
+                              ? 'Uploading...'
+                              : 'Queued for upload'}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPhotos((prev) => {
+                                const picked = { ...prev[idx], isCover: true };
+                                const rest = prev
+                                  .filter((_, i) => i !== idx)
+                                  .map((p) => ({ ...p, isCover: false }));
+                                return [picked, ...rest];
+                              })
+                            }
+                            className={`inline-flex items-center gap-1 rounded-[8px] px-2 py-0.5 font-semibold ${
+                              idx === 0 || photo.isCover
+                                ? 'bg-[#5146E5] text-white'
+                                : 'border border-[#E8EAF0] bg-[#FFFFFF] text-[#172033]'
+                            }`}
+                          >
+                            <Star className="h-3 w-3" />
+                            {idx === 0 ? 'Cover Photo' : 'Set Cover'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (photo.previewUrl.startsWith('blob:')) {
+                                URL.revokeObjectURL(photo.previewUrl);
+                              }
+                              setPhotos((prev) => prev.filter((_, i) => i !== idx));
+                            }}
+                            className="inline-flex items-center gap-1 font-semibold text-rose-600 hover:underline"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="border-t border-[#E8EAF0] pt-4">
+                <label className="block text-[12px] font-semibold text-[#172033]">
+                  Optional Short Property Video (MP4 / WebM, max 15 MB)
+                </label>
+                <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#E8EAF0] bg-[#F8FAFC] px-3.5 py-2 text-[12px] font-semibold text-[#172033] hover:bg-[#F5F3FF]">
+                    <Upload className="h-3.5 w-3.5 text-[#0DAB9A]" />
+                    {pendingVideoFile || videoData ? 'Change Video' : 'Select Video'}
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm"
+                      disabled={submitting}
+                      onChange={handleVideoFile}
+                      className="hidden"
+                    />
+                  </label>
+                  {pendingVideoFile && (
+                    <span className="text-[12px] font-medium text-[#172033]">
+                      Selected: {pendingVideoFile.name} ({(pendingVideoFile.size / (1024 * 1024)).toFixed(1)} MB)
+                    </span>
+                  )}
+                  {!pendingVideoFile && videoData?.url && (
+                    <span className="text-[12px] font-semibold text-[#097B6E]">
+                      Uploaded video attached
+                    </span>
+                  )}
+                  {(pendingVideoFile || videoData) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPendingVideoFile(null);
+                        setVideoData(null);
+                        setVideoUploadFailed(false);
+                      }}
+                      className="text-[12px] font-semibold text-rose-600 hover:underline"
+                    >
+                      Remove Video
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Step 7: Rent & Deposit */}
+          {step === 7 && (
+            <div className="space-y-4">
+              <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#172033]">
+                7. Rent, Deposit &amp; Utility Charges
+              </h2>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#17233D]">Notice Period (Days)</label>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Monthly Rent (₹) *
+                  </label>
                   <input
                     type="number"
                     min={0}
-                    value={noticePeriodDays}
-                    onChange={(e) => setNoticePeriodDays(e.target.value)}
-                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    required
+                    value={monthlyRent}
+                    onChange={(e) => setMonthlyRent(e.target.value)}
+                    className={`${inputLgCls} font-mono tabular-nums`}
                   />
                 </div>
                 <div>
-                  <label className="block text-[12px] font-semibold text-[#17233D]">Additional Notes</label>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Security Deposit (₹) *
+                  </label>
                   <input
-                    type="text"
-                    value={ruleNotes}
-                    onChange={(e) => setRuleNotes(e.target.value)}
-                    placeholder="e.g. Gate closes at 11 PM, Visitor parking outside"
-                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    type="number"
+                    min={0}
+                    required
+                    value={securityDeposit}
+                    onChange={(e) => setSecurityDeposit(e.target.value)}
+                    className={`${inputLgCls} font-mono tabular-nums`}
+                  />
+                </div>
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Maintenance Charge (₹ / mo)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={maintenanceCharge}
+                    onChange={(e) => setMaintenanceCharge(e.target.value)}
+                    className={`${inputLgCls} font-mono tabular-nums`}
                   />
                 </div>
               </div>
-            </div>
-          </div>
-        )}
 
-        {/* Step 6: Photos & Video */}
-        {step === 6 && (
-          <div className="space-y-5">
-            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
-              6. Select Genuine Property Photos & Video
-            </h2>
-            <p className="text-[12px] text-[#718096]">
-              Select up to {settings?.maxPhotosPerProperty || 15} real photos of your property. Your
-              listing draft is saved in Firestore first, then photos and optional video upload to
-              Firebase Storage for fast, permanent HTTPS delivery.
-            </p>
+              <div className="rounded-[14px] border border-[#DCE7FA] bg-[#F0F6FF] p-4 text-[13px]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                  Transparent Estimated Monthly Cost
+                </p>
+                <p className="mt-1 font-mono text-[20px] font-bold text-[#097B6E] tabular-nums">
+                  {formatINR(estimatedMonthlyCost)} / month
+                </p>
+              </div>
 
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded-[16px] border-2 border-dashed border-[#4169F5]/30 bg-[#F7F8FE] p-6 text-center transition-colors hover:border-[#4169F5] hover:bg-[#F1F2FC]">
-              <ImagePlus className="h-8 w-8 text-[#4169F5]" />
-              <span className="mt-2 text-[14px] font-semibold text-[#17233D]">
-                Select Photos (Camera or Gallery)
-              </span>
-              <span className="mt-1 text-[12px] text-[#718096]">JPG, PNG, or WebP</span>
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                multiple
-                disabled={submitting}
-                onChange={handlePhotoFiles}
-                className="hidden"
-              />
-            </label>
-
-            {photoError && (
-              <p className="rounded-[12px] border border-red-200 bg-red-50 p-3 text-[12px] text-red-800">
-                {photoError}
-              </p>
-            )}
-
-            {photos.length > 0 && (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {photos.map((photo, idx) => (
-                  <div
-                    key={photo.id}
-                    className="flex gap-3 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-3"
-                  >
-                    <img
-                      src={photo.uploadedUrl || photo.previewUrl}
-                      alt={photo.category}
-                      className="h-20 w-24 shrink-0 rounded-[10px] object-cover bg-white"
-                    />
-                    <div className="flex-1 space-y-2">
-                      <select
-                        value={photo.category}
-                        onChange={(e) =>
-                          setPhotos((prev) =>
-                            prev.map((p, i) =>
-                              i === idx ? { ...p, category: e.target.value } : p
-                            )
-                          )
-                        }
-                        className="w-full rounded-[8px] border border-[#17233D]/15 bg-white px-2 py-1 text-[12px] text-[#17233D]"
-                      >
-                        {PHOTO_CATEGORIES.map((c) => (
-                          <option key={c} value={c}>
-                            {c}
-                          </option>
-                        ))}
-                      </select>
-
-                      <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                        <span
-                          className={`font-semibold ${
-                            photo.uploadStatus === 'uploaded'
-                              ? 'text-[#0F9687]'
-                              : photo.uploadStatus === 'failed'
-                              ? 'text-red-700'
-                              : 'text-[#718096]'
-                          }`}
-                        >
-                          {photo.uploadStatus === 'uploaded'
-                            ? 'Uploaded'
-                            : photo.uploadStatus === 'failed'
-                            ? 'Upload failed'
-                            : photo.uploadStatus === 'uploading'
-                            ? 'Uploading...'
-                            : 'Queued for upload'}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setPhotos((prev) => {
-                              const picked = { ...prev[idx], isCover: true };
-                              const rest = prev
-                                .filter((_, i) => i !== idx)
-                                .map((p) => ({ ...p, isCover: false }));
-                              return [picked, ...rest];
-                            })
-                          }
-                          className={`inline-flex items-center gap-1 rounded-[8px] px-2 py-0.5 font-semibold ${
-                            idx === 0 || photo.isCover
-                              ? 'bg-[#4169F5] text-white'
-                              : 'border border-[#17233D]/15 bg-white text-[#17233D]'
-                          }`}
-                        >
-                          <Star className="h-3 w-3" />
-                          {idx === 0 ? 'Cover Photo' : 'Set Cover'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (photo.previewUrl.startsWith('blob:')) {
-                              URL.revokeObjectURL(photo.previewUrl);
-                            }
-                            setPhotos((prev) => prev.filter((_, i) => i !== idx));
-                          }}
-                          className="inline-flex items-center gap-1 font-semibold text-red-700 hover:underline"
-                        >
-                          <Trash2 className="h-3 w-3" />
-                          Delete
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <div className="border-t border-[#17233D]/10 pt-4">
-              <label className="block text-[12px] font-semibold text-[#17233D]">
-                Optional Short Property Video (MP4 / WebM, max 15 MB)
-              </label>
-              <div className="mt-1.5 flex flex-wrap items-center gap-3">
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#17233D]/15 bg-white px-3.5 py-2 text-[12px] font-semibold text-[#17233D] hover:bg-[#F7F8FE]">
-                  <Upload className="h-3.5 w-3.5 text-[#4169F5]" />
-                  {pendingVideoFile || videoData ? 'Change Video' : 'Select Video'}
-                  <input
-                    type="file"
-                    accept="video/mp4,video/webm"
-                    disabled={submitting}
-                    onChange={handleVideoFile}
-                    className="hidden"
-                  />
-                </label>
-                {pendingVideoFile && (
-                  <span className="text-[12px] font-medium text-[#17233D]">
-                    Selected: {pendingVideoFile.name} ({(pendingVideoFile.size / (1024 * 1024)).toFixed(1)} MB)
-                  </span>
-                )}
-                {!pendingVideoFile && videoData?.url && (
-                  <span className="text-[12px] font-semibold text-[#0F9687]">
-                    Uploaded video attached
-                  </span>
-                )}
-                {(pendingVideoFile || videoData) && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPendingVideoFile(null);
-                      setVideoData(null);
-                      setVideoUploadFailed(false);
-                    }}
-                    className="text-[12px] font-semibold text-red-700 hover:underline"
-                  >
-                    Remove Video
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Step 7: Rent & Deposit */}
-        {step === 7 && (
-          <div className="space-y-4">
-            <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
-              7. Rent, Deposit & Utility Charges
-            </h2>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Monthly Rent (₹) *
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  required
-                  value={monthlyRent}
-                  onChange={(e) => setMonthlyRent(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] font-mono tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Security Deposit (₹) *
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  required
-                  value={securityDeposit}
-                  onChange={(e) => setSecurityDeposit(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] font-mono tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Maintenance Charge (₹ / mo)
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  value={maintenanceCharge}
-                  onChange={(e) => setMaintenanceCharge(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] font-mono tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <div className="rounded-[14px] border border-[#4169F5]/20 bg-[#F7F8FE] p-4 text-[13px]">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#718096]">
-                Transparent Estimated Monthly Cost
-              </p>
-              <p className="mt-1 font-mono text-[20px] font-bold text-[#4169F5] tabular-nums">
-                {formatINR(estimatedMonthlyCost)} / month
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">Electricity</label>
-                <select
-                  value={electricityArrangement}
-                  onChange={(e) =>
-                    setElectricityArrangement(e.target.value as typeof electricityArrangement)
-                  }
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                >
-                  <option value="Separate Meter">Separate Meter</option>
-                  <option value="Actual Usage">Actual Usage</option>
-                  <option value="Included">Included</option>
-                  <option value="Fixed Charge">Fixed Charge</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">Water Charge</label>
-                <select
-                  value={waterCharge}
-                  onChange={(e) => setWaterCharge(e.target.value as typeof waterCharge)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                >
-                  <option value="Included">Included</option>
-                  <option value="Separate">Separate</option>
-                  <option value="Fixed">Fixed</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <label className="flex items-center gap-2 text-[12px] font-semibold text-[#17233D] cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={brokerageApplicable}
-                  onChange={(e) => setBrokerageApplicable(e.target.checked)}
-                  className="h-4 w-4 accent-[#4169F5]"
-                />
-                Brokerage applicable
-              </label>
-              {brokerageApplicable && (
-                <input
-                  type="number"
-                  min={0}
-                  value={brokerageAmount}
-                  onChange={(e) => setBrokerageAmount(e.target.value)}
-                  placeholder="Brokerage amount ₹"
-                  className="w-52 rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2 text-[13px] text-[#17233D] font-mono tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* Step 8: Tenant Preferences */}
-        {step === 8 && (
-          <div className="space-y-4">
-            <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
-              8. Who Can Rent This Property?
-            </h2>
-            <p className="text-[12px] text-[#718096]">
-              Select all suitable tenant or business-use preferences for this listing.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {TENANT_PREFERENCES.map((pref) => {
-                const active = tenantPreferences.includes(pref);
-                return (
-                  <button
-                    key={pref}
-                    type="button"
-                    onClick={() =>
-                      setTenantPreferences((prev) =>
-                        active ? prev.filter((x) => x !== pref) : [...prev, pref]
-                      )
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">Electricity</label>
+                  <select
+                    value={electricityArrangement}
+                    onChange={(e) =>
+                      setElectricityArrangement(e.target.value as typeof electricityArrangement)
                     }
-                    className={`rounded-[12px] border px-3.5 py-2 text-[12px] font-semibold transition-colors ${
-                      active
-                        ? 'border-[#4169F5] bg-[#4169F5] text-white shadow-xs'
-                        : 'border-[#17233D]/12 bg-[#F7F8FE] text-[#17233D] hover:border-[#4169F5]/40'
-                    }`}
+                    className={inputLgCls}
                   >
-                    {pref}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* Step 9: Availability */}
-        {step === 9 && (
-          <div className="space-y-4">
-            <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
-              9. Availability & Rental Term
-            </h2>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => setAvailabilityStatus('available')}
-                className={`rounded-[14px] border p-4 text-left text-[13px] transition-colors ${
-                  availabilityStatus === 'available'
-                    ? 'border-[#16B8A6] bg-[#16B8A6]/10 text-[#17233D] shadow-xs'
-                    : 'border-[#17233D]/12 bg-[#F7F8FE] text-[#17233D] hover:border-[#16B8A6]/50'
-                }`}
-              >
-                <p className="font-bold text-[#0F9687]">Available Now</p>
-                <p className="mt-0.5 text-[12px] text-[#718096]">Ready for immediate move-in.</p>
-              </button>
-              <button
-                type="button"
-                onClick={() => setAvailabilityStatus('available_soon')}
-                className={`rounded-[14px] border p-4 text-left text-[13px] transition-colors ${
-                  availabilityStatus === 'available_soon'
-                    ? 'border-[#F28A35] bg-[#F28A35]/10 text-[#17233D] shadow-xs'
-                    : 'border-[#17233D]/12 bg-[#F7F8FE] text-[#17233D] hover:border-[#F28A35]/50'
-                }`}
-              >
-                <p className="font-bold text-[#C26216]">Available Soon</p>
-                <p className="mt-0.5 text-[12px] text-[#718096]">Specify move-in date below.</p>
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Available From
-                </label>
-                <input
-                  type="date"
-                  value={availableFrom}
-                  onChange={(e) => setAvailableFrom(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
+                    <option value="Separate Meter">Separate Meter</option>
+                    <option value="Actual Usage">Actual Usage</option>
+                    <option value="Included">Included</option>
+                    <option value="Fixed Charge">Fixed Charge</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">Water Charge</label>
+                  <select
+                    value={waterCharge}
+                    onChange={(e) => setWaterCharge(e.target.value as typeof waterCharge)}
+                    className={inputLgCls}
+                  >
+                    <option value="Included">Included</option>
+                    <option value="Separate">Separate</option>
+                    <option value="Fixed">Fixed</option>
+                  </select>
+                </div>
               </div>
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Min Rental Period (Months)
+
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <label className="flex items-center gap-2 text-[12px] font-semibold text-[#172033] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={brokerageApplicable}
+                    onChange={(e) => setBrokerageApplicable(e.target.checked)}
+                    className="h-4 w-4 accent-[#5146E5]"
+                  />
+                  Brokerage applicable
                 </label>
-                <input
-                  type="number"
-                  min={1}
-                  value={minRentalPeriodMonths}
-                  onChange={(e) => setMinRentalPeriodMonths(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] font-mono tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Preferred Duration (Months)
-                </label>
-                <input
-                  type="number"
-                  min={1}
-                  value={preferredDurationMonths}
-                  onChange={(e) => setPreferredDurationMonths(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] font-mono tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
+                {brokerageApplicable && (
+                  <input
+                    type="number"
+                    min={0}
+                    value={brokerageAmount}
+                    onChange={(e) => setBrokerageAmount(e.target.value)}
+                    placeholder="Brokerage amount ₹"
+                    className="w-52 rounded-[12px] border border-[#E8EAF0] bg-[#F8FAFC] px-3.5 py-2 text-[13px] text-[#172033] font-mono tabular-nums focus:border-[#5146E5] focus:bg-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#5146E5]/15"
+                  />
+                )}
               </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* Step 10: Contact Preferences */}
-        {step === 10 && (
-          <div className="space-y-4">
-            <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
-              10. Owner Contact Preferences
-            </h2>
-
-            <div className="space-y-2.5 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4 text-[13px] text-[#17233D]">
-              <label className="flex items-center gap-2.5 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={showPhone}
-                  onChange={(e) => setShowPhone(e.target.checked)}
-                  className="h-4 w-4 accent-[#4169F5]"
-                />
-                Show phone number when visitor clicks "Contact Owner"
-              </label>
-              <label className="flex items-center gap-2.5 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={allowWhatsApp}
-                  onChange={(e) => setAllowWhatsApp(e.target.checked)}
-                  className="h-4 w-4 accent-[#4169F5]"
-                />
-                Allow WhatsApp message button
-              </label>
-              <label className="flex items-center gap-2.5 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={allowEnquiry}
-                  onChange={(e) => setAllowEnquiry(e.target.checked)}
-                  className="h-4 w-4 accent-[#4169F5]"
-                />
-                Receive direct enquiries in Owner Dashboard Inbox
-              </label>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  Contact Mobile Number
-                </label>
-                <input
-                  type="tel"
-                  value={contactPhone}
-                  onChange={(e) => setContactPhone(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
-              </div>
-              <div>
-                <label className="block text-[12px] font-semibold text-[#17233D]">
-                  WhatsApp Number
-                </label>
-                <input
-                  type="tel"
-                  value={whatsappNumber}
-                  onChange={(e) => setWhatsappNumber(e.target.value)}
-                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
-                />
+          {/* Step 8: Tenant Preferences */}
+          {step === 8 && (
+            <div className="space-y-4">
+              <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#172033]">
+                8. Who Can Rent This Property?
+              </h2>
+              <p className="text-[12px] text-[#64748B]">
+                Select all suitable tenant or business-use preferences for this listing.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {TENANT_PREFERENCES.map((pref) => {
+                  const active = tenantPreferences.includes(pref);
+                  return (
+                    <button
+                      key={pref}
+                      type="button"
+                      onClick={() =>
+                        setTenantPreferences((prev) =>
+                          active ? prev.filter((x) => x !== pref) : [...prev, pref]
+                        )
+                      }
+                      className={`rounded-[12px] border px-3.5 py-2 text-[12px] font-semibold transition-colors ${
+                        active
+                          ? 'border-[#5146E5] bg-[#5146E5] text-white shadow-xs'
+                          : 'border-[#E8EAF0] bg-[#F8FAFC] text-[#64748B] hover:border-[#5146E5]/50 hover:text-[#172033]'
+                      }`}
+                    >
+                      {pref}
+                    </button>
+                  );
+                })}
               </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* Step 11: Preview */}
-        {step === 11 && (
-          <div className="space-y-4">
-            <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
-              11. Preview Your Public Listing
-            </h2>
-            <div className="rounded-[16px] border border-[#17233D]/12 bg-[#F7F8FE] p-5 space-y-3">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="font-bold uppercase tracking-wider text-[#4169F5]">
-                  {propertyType} {selectedTypeMeta?.supportsBhk ? `· ${bhkLabel}` : ''}
-                </span>
-                <span
-                  className={`rounded-md px-2.5 py-0.5 font-semibold text-white ${
-                    availabilityStatus === 'available' ? 'bg-[#0F9687]' : 'bg-[#C26216]'
+          {/* Step 9: Availability */}
+          {step === 9 && (
+            <div className="space-y-4">
+              <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#172033]">
+                9. Availability &amp; Rental Term
+              </h2>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => setAvailabilityStatus('available')}
+                  className={`rounded-[14px] border p-4 text-left text-[13px] transition-colors ${
+                    availabilityStatus === 'available'
+                      ? 'border-[#0DAB9A] bg-[#E6FAF7] text-[#172033] shadow-xs'
+                      : 'border-[#E8EAF0] bg-[#F8FAFC] text-[#64748B] hover:border-[#0DAB9A]/50'
                   }`}
                 >
-                  {availabilityStatus === 'available' ? 'AVAILABLE' : 'AVAILABLE SOON'}
-                </span>
+                  <p className="font-bold text-[#097B6E]">Available Now</p>
+                  <p className="mt-0.5 text-[12px] text-[#64748B]">Ready for immediate move-in.</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAvailabilityStatus('available_soon')}
+                  className={`rounded-[14px] border p-4 text-left text-[13px] transition-colors ${
+                    availabilityStatus === 'available_soon'
+                      ? 'border-[#F58A35] bg-[#FFF2E8] text-[#172033] shadow-xs'
+                      : 'border-[#E8EAF0] bg-[#F8FAFC] text-[#64748B] hover:border-[#F58A35]/50'
+                  }`}
+                >
+                  <p className="font-bold text-[#C05408]">Available Soon</p>
+                  <p className="mt-0.5 text-[12px] text-[#64748B]">Specify move-in date below.</p>
+                </button>
               </div>
-              <h3 className="font-display text-[18px] sm:text-[20px] font-bold text-[#17233D]">
-                {title || 'Untitled Listing'}
-              </h3>
-              <p className="text-[13px] text-[#718096]">
-                {[locality, ulbName, selectedDistrict?.name, 'Odisha'].filter(Boolean).join(', ')}
-                {pincode ? ` — ${pincode}` : ''}
-              </p>
-              {address && (
-                <p className="text-[12px] text-[#718096]">Address: {address}</p>
-              )}
-              <div className="flex flex-wrap gap-6 border-t border-[#17233D]/10 pt-3.5 text-[13px]">
-                <div>
-                  <span className="text-[11px] font-semibold text-[#718096]">Monthly Rent</span>
-                  <p className="font-mono text-[15px] font-bold text-[#17233D] tabular-nums">
-                    {formatINR(Number(monthlyRent || 0))}
-                  </p>
-                </div>
-                <div>
-                  <span className="text-[11px] font-semibold text-[#718096]">Deposit</span>
-                  <p className="font-mono text-[15px] font-semibold text-[#17233D] tabular-nums">
-                    {formatINR(Number(securityDeposit || 0))}
-                  </p>
-                </div>
-                <div>
-                  <span className="text-[11px] font-semibold text-[#718096]">Est. Monthly Cost</span>
-                  <p className="font-mono text-[15px] font-bold text-[#4169F5] tabular-nums">
-                    {formatINR(estimatedMonthlyCost)}
-                  </p>
-                </div>
-              </div>
-              <p className="text-[12px] text-[#718096]">
-                Photos attached: {photos.length} · Tenant Preferences:{' '}
-                {tenantPreferences.join(', ') || 'Any'}
-              </p>
-            </div>
-          </div>
-        )}
 
-        {/* Step 12: Staged Review & Publish */}
-        {step === 12 && (
-          <div className="space-y-5">
-            <div>
-              <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
-                12. Review & Publish Listing
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Available From
+                  </label>
+                  <input
+                    type="date"
+                    value={availableFrom}
+                    onChange={(e) => setAvailableFrom(e.target.value)}
+                    className={inputLgCls}
+                  />
+                </div>
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Min Rental Period (Months)
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    value={minRentalPeriodMonths}
+                    onChange={(e) => setMinRentalPeriodMonths(e.target.value)}
+                    className={`${inputLgCls} font-mono tabular-nums`}
+                  />
+                </div>
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Preferred Duration (Months)
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    value={preferredDurationMonths}
+                    onChange={(e) => setPreferredDurationMonths(e.target.value)}
+                    className={`${inputLgCls} font-mono tabular-nums`}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Step 10: Contact Preferences */}
+          {step === 10 && (
+            <div className="space-y-4">
+              <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#172033]">
+                10. Owner Contact Preferences
               </h2>
-              <p className="mt-1 text-[13px] text-[#718096]">
-                {settings?.requireAdminApproval
-                  ? 'Your listing is saved as a draft first, media is uploaded and verified, and then submitted for moderator review.'
-                  : 'Your listing is saved as a draft first, media is uploaded and verified, and then published to Odisha rental search.'}
-              </p>
+
+              <div className="space-y-2.5 rounded-[14px] border border-[#E8EAF0] bg-[#F8FAFC] p-4 text-[13px] text-[#172033]">
+                <label className="flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={showPhone}
+                    onChange={(e) => setShowPhone(e.target.checked)}
+                    className="h-4 w-4 accent-[#5146E5]"
+                  />
+                  Show phone number when visitor clicks "Contact Owner"
+                </label>
+                <label className="flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={allowWhatsApp}
+                    onChange={(e) => setAllowWhatsApp(e.target.checked)}
+                    className="h-4 w-4 accent-[#5146E5]"
+                  />
+                  Allow WhatsApp message button
+                </label>
+                <label className="flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={allowEnquiry}
+                    onChange={(e) => setAllowEnquiry(e.target.checked)}
+                    className="h-4 w-4 accent-[#5146E5]"
+                  />
+                  Receive direct enquiries in Owner Dashboard Inbox
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    Contact Mobile Number
+                  </label>
+                  <input
+                    type="tel"
+                    value={contactPhone}
+                    onChange={(e) => setContactPhone(e.target.value)}
+                    className={inputLgCls}
+                  />
+                </div>
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#172033]">
+                    WhatsApp Number
+                  </label>
+                  <input
+                    type="tel"
+                    value={whatsappNumber}
+                    onChange={(e) => setWhatsappNumber(e.target.value)}
+                    className={inputLgCls}
+                  />
+                </div>
+              </div>
             </div>
+          )}
 
-            {/* 7-Step Staged Publishing Checklist */}
-            <div className="rounded-[16px] border border-[#17233D]/12 bg-[#F7F8FE] p-4 space-y-2.5 text-[12px]">
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#17233D]">1. Property details</span>
-                <span className={title.trim().length >= 5 && propertyType ? 'font-semibold text-[#0F9687]' : 'font-semibold text-[#C26216]'}>
-                  {title.trim().length >= 5 && propertyType ? '✓ Complete' : 'Incomplete'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#17233D]">2. Location</span>
-                <span className={selectedDistrict && locality.trim() ? 'font-semibold text-[#0F9687]' : 'font-semibold text-[#C26216]'}>
-                  {selectedDistrict && locality.trim() ? '✓ Complete' : 'Incomplete'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#17233D]">3. Photos</span>
-                <span className={photos.length > 0 ? 'font-semibold text-[#0F9687]' : 'text-[#718096]'}>
-                  {photos.length > 0
-                    ? `✓ ${photos.filter((p) => p.uploadStatus === 'uploaded').length}/${photos.length} uploaded`
-                    : 'Optional'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#17233D]">4. Video</span>
-                <span className={videoData || pendingVideoFile ? 'font-semibold text-[#0F9687]' : 'text-[#718096]'}>
-                  {videoData ? '✓ Uploaded' : pendingVideoFile ? 'Queued' : 'Optional'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#17233D]">5. Save Draft</span>
-                <span className={draftPropertyId ? 'font-semibold text-[#0F9687]' : 'text-[#718096]'}>
-                  {draftPropertyId ? `✓ Saved (${draftPropertyId})` : 'Pending'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#17233D]">6. Validate listing</span>
-                <span className={validationPassed ? 'font-semibold text-[#0F9687]' : 'text-[#718096]'}>
-                  {validationPassed ? '✓ Verified' : 'Pending'}
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#17233D]">7. Publish</span>
-                <span className={publishedSuccess ? 'font-semibold text-[#0F9687]' : 'text-[#718096]'}>
-                  {publishedSuccess ? '✓ Published' : 'Pending'}
-                </span>
-              </div>
-            </div>
-
-            {publishStageStatus && (
-              <div className="rounded-[12px] border border-[#4169F5]/25 bg-[#4169F5]/8 p-3.5 text-[12px] font-semibold text-[#4169F5]">
-                {publishStageStatus}
-              </div>
-            )}
-
-            {submitError && (
-              <div className="space-y-2 rounded-[12px] border border-red-200 bg-red-50 p-3.5 text-[12px] text-red-900">
-                {failureCategory && <p className="font-bold">{failureCategory}</p>}
-                <p className="whitespace-pre-line">{submitError}</p>
-                {videoUploadFailed && (
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    <button
-                      type="button"
-                      disabled={submitting}
-                      onClick={() => handleStagedSubmit('publish')}
-                      className="btn-gradient-primary rounded-[10px] px-3.5 py-2 text-[12px] font-semibold text-white"
-                    >
-                      Retry Video & Publish
-                    </button>
-                    <button
-                      type="button"
-                      disabled={submitting}
-                      onClick={() => handleStagedSubmit('publish', { skipVideo: true })}
-                      className="rounded-[10px] border border-[#17233D]/15 bg-white px-3.5 py-2 text-[12px] font-semibold text-[#17233D] hover:bg-[#F7F8FE]"
-                    >
-                      Continue Without Video & Publish
-                    </button>
-                  </div>
+          {/* Step 11: Preview */}
+          {step === 11 && (
+            <div className="space-y-4">
+              <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#172033]">
+                11. Preview Your Public Listing
+              </h2>
+              <div className="rounded-[16px] border border-[#E8EAF0] bg-[#F8FAFC] p-5 space-y-3">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="font-bold uppercase tracking-wider text-[#097B6E]">
+                    {propertyType} {selectedTypeMeta?.supportsBhk ? `· ${bhkLabel}` : ''}
+                  </span>
+                  <span
+                    className={`rounded-md px-2.5 py-0.5 font-semibold ${
+                      availabilityStatus === 'available'
+                        ? 'bg-[#0DAB9A] text-white'
+                        : 'bg-[#F58A35] text-white'
+                    }`}
+                  >
+                    {availabilityStatus === 'available' ? 'AVAILABLE' : 'AVAILABLE SOON'}
+                  </span>
+                </div>
+                <h3 className="font-display text-[18px] sm:text-[20px] font-bold text-[#172033]">
+                  {title || 'Untitled Listing'}
+                </h3>
+                <p className="text-[13px] text-[#64748B]">
+                  {[locality, ulbName, selectedDistrict?.name, 'Odisha'].filter(Boolean).join(', ')}
+                  {pincode ? ` — ${pincode}` : ''}
+                </p>
+                {address && (
+                  <p className="text-[12px] text-[#64748B]">Address: {address}</p>
                 )}
+                <div className="flex flex-wrap gap-6 border-t border-[#E8EAF0] pt-3.5 text-[13px]">
+                  <div>
+                    <span className="text-[11px] font-semibold text-[#64748B]">Monthly Rent</span>
+                    <p className="font-mono text-[15px] font-bold text-[#172033] tabular-nums">
+                      {formatINR(Number(monthlyRent || 0))}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-semibold text-[#64748B]">Deposit</span>
+                    <p className="font-mono text-[15px] font-semibold text-[#172033] tabular-nums">
+                      {formatINR(Number(securityDeposit || 0))}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="text-[11px] font-semibold text-[#64748B]">Est. Monthly Cost</span>
+                    <p className="font-mono text-[15px] font-bold text-[#097B6E] tabular-nums">
+                      {formatINR(estimatedMonthlyCost)}
+                    </p>
+                  </div>
+                </div>
+                <p className="text-[12px] text-[#64748B]">
+                  Photos attached: {photos.length} · Tenant Preferences:{' '}
+                  {tenantPreferences.join(', ') || 'Any'}
+                </p>
               </div>
-            )}
-
-            <div className="flex flex-wrap gap-3 pt-2">
-              <button
-                type="button"
-                disabled={submitting || loading || !firebaseUser || !auth.currentUser}
-                onClick={() => handleStagedSubmit('publish')}
-                className="btn-gradient-primary inline-flex items-center gap-2 rounded-[12px] px-6 py-3 text-[13px] font-semibold text-white disabled:opacity-60"
-              >
-                <Check className="h-4 w-4" />
-                {submitting
-                  ? publishStageStatus || 'Processing...'
-                  : settings?.requireAdminApproval
-                  ? 'Save, Upload & Submit for Review'
-                  : 'Save, Upload & Publish'}
-              </button>
-              <button
-                type="button"
-                disabled={submitting || loading || !firebaseUser || !auth.currentUser}
-                onClick={() => handleStagedSubmit('draft')}
-                className="rounded-[12px] border border-[#17233D]/15 bg-white px-5 py-3 text-[13px] font-semibold text-[#17233D] transition-colors hover:border-[#4169F5]/40 hover:bg-[#F7F8FE] disabled:opacity-60"
-              >
-                Save Draft Only
-              </button>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* Wizard Navigation Controls */}
-        <div className="mt-8 flex items-center justify-between border-t border-[#17233D]/10 pt-5">
-          <button
-            type="button"
-            disabled={step <= 1}
-            onClick={() => setStep((s) => Math.max(1, s - 1))}
-            className="inline-flex items-center gap-1.5 rounded-[12px] border border-[#17233D]/15 bg-white px-4 py-2.5 text-[13px] font-semibold text-[#17233D] transition-colors hover:bg-[#F7F8FE] disabled:opacity-40"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Previous
-          </button>
+          {/* Step 12: Staged Review & Publish */}
+          {step === 12 && (
+            <div className="space-y-5">
+              <div>
+                <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#172033]">
+                  12. Review &amp; Publish Listing
+                </h2>
+                <p className="mt-1 text-[13px] text-[#64748B]">
+                  {settings?.requireAdminApproval
+                    ? 'Your listing is saved as a draft first, media is uploaded and verified, and then submitted for moderator review.'
+                    : 'Your listing is saved as a draft first, media is uploaded and verified, and then published to Odisha rental search.'}
+                </p>
+              </div>
 
-          {step < STEPS.length && (
+              <div className="rounded-[16px] border border-[#E8EAF0] bg-[#F8FAFC] p-4 space-y-2.5 text-[12px]">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-[#172033]">1. Property details</span>
+                  <span className={title.trim().length >= 5 && propertyType ? 'font-semibold text-[#097B6E]' : 'font-semibold text-[#C05408]'}>
+                    {title.trim().length >= 5 && propertyType ? '✓ Complete' : 'Incomplete'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-[#172033]">2. Location</span>
+                  <span className={selectedDistrict && locality.trim() ? 'font-semibold text-[#097B6E]' : 'font-semibold text-[#C05408]'}>
+                    {selectedDistrict && locality.trim() ? '✓ Complete' : 'Incomplete'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-[#172033]">3. Photos</span>
+                  <span className={photos.length > 0 ? 'font-semibold text-[#097B6E]' : 'text-[#64748B]'}>
+                    {photos.length > 0
+                      ? `✓ ${photos.filter((p) => p.uploadStatus === 'uploaded').length}/${photos.length} uploaded`
+                      : 'Optional'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-[#172033]">4. Video</span>
+                  <span className={videoData || pendingVideoFile ? 'font-semibold text-[#097B6E]' : 'text-[#64748B]'}>
+                    {videoData ? '✓ Uploaded' : pendingVideoFile ? 'Queued' : 'Optional'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-[#172033]">5. Save Draft</span>
+                  <span className={draftPropertyId ? 'font-semibold text-[#097B6E]' : 'text-[#64748B]'}>
+                    {draftPropertyId ? `✓ Saved (${draftPropertyId})` : 'Pending'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-[#172033]">6. Validate listing</span>
+                  <span className={validationPassed ? 'font-semibold text-[#097B6E]' : 'text-[#64748B]'}>
+                    {validationPassed ? '✓ Verified' : 'Pending'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-[#172033]">7. Publish</span>
+                  <span className={publishedSuccess ? 'font-semibold text-[#097B6E]' : 'text-[#64748B]'}>
+                    {publishedSuccess ? '✓ Published' : 'Pending'}
+                  </span>
+                </div>
+              </div>
+
+              {publishStageStatus && (
+                <div className="rounded-[12px] border border-[#5146E5]/30 bg-[#F5F3FF] p-3.5 text-[12px] font-semibold text-[#5146E5]">
+                  {publishStageStatus}
+                </div>
+              )}
+
+              {submitError && (
+                <div className="space-y-2 rounded-[12px] border border-rose-200 bg-rose-50 p-3.5 text-[12px] text-rose-700">
+                  {failureCategory && <p className="font-bold">{failureCategory}</p>}
+                  <p className="whitespace-pre-line">{submitError}</p>
+                  {videoUploadFailed && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <button
+                        type="button"
+                        disabled={submitting}
+                        onClick={() => handleStagedSubmit('publish')}
+                        className="btn-gradient-primary rounded-[10px] px-3.5 py-2 text-[12px] font-semibold"
+                      >
+                        Retry Video &amp; Publish
+                      </button>
+                      <button
+                        type="button"
+                        disabled={submitting}
+                        onClick={() => handleStagedSubmit('publish', { skipVideo: true })}
+                        className="rounded-[10px] border border-[#E8EAF0] bg-[#FFFFFF] px-3.5 py-2 text-[12px] font-semibold text-[#172033] hover:bg-[#F5F3FF]"
+                      >
+                        Continue Without Video &amp; Publish
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <button
+                  type="button"
+                  disabled={submitting || loading || !firebaseUser || !auth.currentUser}
+                  onClick={() => handleStagedSubmit('publish')}
+                  className="btn-gradient-primary inline-flex items-center gap-2 rounded-[12px] px-6 py-3 text-[13px] font-semibold disabled:opacity-60"
+                >
+                  <Check className="h-4 w-4" />
+                  {submitting
+                    ? publishStageStatus || 'Processing...'
+                    : settings?.requireAdminApproval
+                    ? 'Save, Upload & Submit for Review'
+                    : 'Save, Upload & Publish'}
+                </button>
+                <button
+                  type="button"
+                  disabled={submitting || loading || !firebaseUser || !auth.currentUser}
+                  onClick={() => handleStagedSubmit('draft')}
+                  className="rounded-[12px] border border-[#E8EAF0] bg-[#FFFFFF] px-5 py-3 text-[13px] font-semibold text-[#172033] transition-colors hover:border-[#5146E5] hover:bg-[#F5F3FF] disabled:opacity-60"
+                >
+                  Save Draft Only
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Wizard Navigation Controls */}
+          <div className="mt-8 flex items-center justify-between border-t border-[#E8EAF0] pt-5">
             <button
               type="button"
-              onClick={() => setStep((s) => Math.min(STEPS.length, s + 1))}
-              className="btn-gradient-primary inline-flex items-center gap-1.5 rounded-[12px] px-5 py-2.5 text-[13px] font-semibold text-white"
+              disabled={step <= 1}
+              onClick={() => setStep((s) => Math.max(1, s - 1))}
+              className="inline-flex items-center gap-1.5 rounded-[12px] border border-[#E8EAF0] bg-[#FFFFFF] px-4 py-2.5 text-[13px] font-semibold text-[#172033] transition-colors hover:bg-[#F5F3FF] disabled:opacity-40"
             >
-              Next
-              <ArrowRight className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4" />
+              Previous
             </button>
-          )}
+
+            {step < STEPS.length && (
+              <button
+                type="button"
+                onClick={() => setStep((s) => Math.min(STEPS.length, s + 1))}
+                className="btn-gradient-primary inline-flex items-center gap-1.5 rounded-[12px] px-5 py-2.5 text-[13px] font-semibold"
+              >
+                Next
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            )}
+          </div>
         </div>
-      </div>
       </div>
     </div>
   );

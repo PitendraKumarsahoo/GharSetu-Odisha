@@ -65,37 +65,31 @@ const STATUS_META: Array<{
   key: EnquiryItem['status'];
   label: string;
   barClass: string;
-  badgeClass: string;
 }> = [
   {
     key: 'new',
     label: 'New',
-    barClass: 'bg-[#F28A35]',
-    badgeClass: 'bg-[#F28A35]/10 text-[#C26216] border-[#F28A35]/30',
+    barClass: 'bg-[#F58A35]',
   },
   {
     key: 'contacted',
     label: 'Contacted',
-    barClass: 'bg-[#4169F5]',
-    badgeClass: 'bg-[#4169F5]/10 text-[#4169F5] border-[#4169F5]/30',
+    barClass: 'bg-[#5146E5]',
   },
   {
     key: 'interested',
     label: 'Interested',
-    barClass: 'bg-[#16B8A6]',
-    badgeClass: 'bg-[#16B8A6]/10 text-[#0F9687] border-[#16B8A6]/30',
+    barClass: 'bg-[#0DAB9A]',
   },
   {
     key: 'closed',
     label: 'Closed',
-    barClass: 'bg-[#7955E8]',
-    badgeClass: 'bg-[#7955E8]/10 text-[#7955E8] border-[#7955E8]/30',
+    barClass: 'bg-[#8B5CF6]',
   },
   {
     key: 'spam',
     label: 'Spam',
     barClass: 'bg-rose-500',
-    badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
   },
 ];
 
@@ -143,7 +137,6 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
     [dailyStats, selectedPropertyId]
   );
 
-  // Build continuous IST calendar timeline for [today - (rangeDays - 1) ... today]
   const dailySeries = useMemo<DailyBucket[]>(() => {
     const statMap = new Map<string, { views: number; enquiries: number; shares: number }>();
     for (const s of scopedStats) {
@@ -193,7 +186,6 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
     return buckets;
   }, [rangeDays, scopedStats, scopedEnquiries]);
 
-  // Summary metrics
   const summary = useMemo(() => {
     const windowViews = dailySeries.reduce((acc, b) => acc + b.views, 0);
     const windowEnquiries = dailySeries.reduce((acc, b) => acc + b.enquiries, 0);
@@ -245,7 +237,6 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
     };
   }, [dailySeries, scopedProperties, scopedEnquiries, scopedStats]);
 
-  // Status distribution & tenant demand mix
   const statusCounts = useMemo(() => {
     const map: Record<EnquiryItem['status'], number> = {
       new: 0,
@@ -271,7 +262,6 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
       .sort((a, b) => b.count - a.count);
   }, [scopedEnquiries]);
 
-  // Per-property leaderboard
   const propertyRows = useMemo(() => {
     const rows = activePortfolio.map((prop) => {
       const views = prop.viewsCount || 0;
@@ -290,7 +280,6 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
     });
   }, [activePortfolio, enquiries, sortBy]);
 
-  // Recent leads matching filters
   const recentLeads = useMemo(() => {
     const list =
       statusFilter === 'all'
@@ -305,7 +294,6 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
       .slice(0, 8);
   }, [scopedEnquiries, statusFilter]);
 
-  // SVG chart dimensions & scales
   const chartWidth = 760;
   const chartHeight = 250;
   const padLeft = 42;
@@ -357,15 +345,15 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
       {/* Filter & Controls Toolbar */}
       <div className="surface-architectural flex flex-col gap-3 rounded-[16px] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#718096]">
-            <Filter className="h-3.5 w-3.5 text-[#4169F5]" />
+          <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#64748B]">
+            <Filter className="h-3.5 w-3.5 text-[#5146E5]" />
             <span>Listing:</span>
           </div>
           <select
             aria-label="Filter analytics by property"
             value={selectedPropertyId}
             onChange={(e) => setSelectedPropertyId(e.target.value)}
-            className="max-w-[260px] rounded-[10px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-1.5 text-[12px] font-medium text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+            className="max-w-[260px] rounded-[10px] border border-[#E8EAF0] bg-[#F8FAFC] px-3 py-1.5 text-[12px] font-medium text-[#172033] focus:border-[#5146E5] focus:bg-[#FFFFFF] focus:outline-none"
           >
             <option value="all">All Properties ({activePortfolio.length})</option>
             {activePortfolio.map((p) => (
@@ -380,7 +368,7 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
           <div
             role="group"
             aria-label="Analytics time range"
-            className="inline-flex rounded-[10px] border border-[#17233D]/10 bg-[#F1F2FC] p-0.5"
+            className="inline-flex rounded-[10px] border border-[#E8EAF0] bg-[#F8FAFC] p-0.5"
           >
             {([7, 14, 30, 90] as TimeRangeDays[]).map((days) => (
               <button
@@ -392,8 +380,8 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                 }}
                 className={`rounded-[8px] px-2.5 py-1 text-[12px] font-semibold transition-all ${
                   rangeDays === days
-                    ? 'btn-gradient-primary shadow-xs'
-                    : 'text-[#718096] hover:text-[#17233D]'
+                    ? 'bg-gradient-to-r from-[#5146E5] to-[#8B5CF6] text-white shadow-xs'
+                    : 'text-[#64748B] hover:text-[#172033]'
                 }`}
               >
                 {days}D
@@ -404,7 +392,7 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
           <div
             role="group"
             aria-label="Chart metric view"
-            className="inline-flex rounded-[10px] border border-[#17233D]/10 bg-[#F1F2FC] p-0.5"
+            className="inline-flex rounded-[10px] border border-[#E8EAF0] bg-[#F8FAFC] p-0.5"
           >
             {(
               [
@@ -419,8 +407,8 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                 onClick={() => setMetricMode(mode.id)}
                 className={`rounded-[8px] px-2.5 py-1 text-[12px] font-medium transition-colors ${
                   metricMode === mode.id
-                    ? 'bg-white text-[#4169F5] shadow-xs font-semibold'
-                    : 'text-[#718096] hover:text-[#17233D]'
+                    ? 'bg-[#FFFFFF] text-[#5146E5] font-semibold shadow-xs border border-[#E8EAF0]'
+                    : 'text-[#64748B] hover:text-[#172033]'
                 }`}
               >
                 {mode.label}
@@ -433,62 +421,62 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
       {/* KPI Summary Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="surface-architectural rounded-[16px] p-5">
-          <div className="flex items-center justify-between text-[12px] font-medium text-[#718096]">
+          <div className="flex items-center justify-between text-[12px] font-medium text-[#64748B]">
             <span>Property Views ({rangeDays}D)</span>
-            <span className="rounded-[10px] bg-[#4169F5]/10 p-1.5 text-[#4169F5]">
+            <span className="rounded-[10px] bg-[#F5F3FF] p-1.5 text-[#5146E5]">
               <Eye className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-2 font-mono text-[24px] font-bold text-[#17233D] tabular-nums">
+          <p className="mt-2 font-mono text-[24px] font-bold text-[#172033] tabular-nums">
             {summary.windowViews}
           </p>
-          <p className="mt-1 text-[11px] text-[#718096] tabular-nums">
+          <p className="mt-1 text-[11px] text-[#64748B] tabular-nums">
             {summary.lifetimeViews} lifetime total across{' '}
             {scopedProperties.length} listing{scopedProperties.length === 1 ? '' : 's'}
           </p>
         </div>
 
         <div className="surface-architectural rounded-[16px] p-5">
-          <div className="flex items-center justify-between text-[12px] font-medium text-[#718096]">
+          <div className="flex items-center justify-between text-[12px] font-medium text-[#64748B]">
             <span>Tenant Inquiries ({rangeDays}D)</span>
-            <span className="rounded-[10px] bg-[#F28A35]/15 p-1.5 text-[#C26216]">
+            <span className="rounded-[10px] bg-[#FFF2E8] p-1.5 text-[#C05408]">
               <MessageSquare className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-2 font-mono text-[24px] font-bold text-[#C26216] tabular-nums">
+          <p className="mt-2 font-mono text-[24px] font-bold text-[#C05408] tabular-nums">
             {summary.windowEnquiries}
           </p>
-          <p className="mt-1 text-[11px] text-[#718096] tabular-nums">
+          <p className="mt-1 text-[11px] text-[#64748B] tabular-nums">
             {statusCounts.new} awaiting reply · {scopedEnquiries.length} all-time
           </p>
         </div>
 
         <div className="surface-architectural rounded-[16px] p-5">
-          <div className="flex items-center justify-between text-[12px] font-medium text-[#718096]">
+          <div className="flex items-center justify-between text-[12px] font-medium text-[#64748B]">
             <span>View-to-Lead Rate</span>
-            <span className="rounded-[10px] bg-[#16B8A6]/15 p-1.5 text-[#0F9687]">
+            <span className="rounded-[10px] bg-[#E6FAF7] p-1.5 text-[#097B6E]">
               <TrendingUp className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-2 font-mono text-[24px] font-bold text-[#0F9687] tabular-nums">
+          <p className="mt-2 font-mono text-[24px] font-bold text-[#097B6E] tabular-nums">
             {summary.conversionRate}%
           </p>
-          <p className="mt-1 text-[11px] text-[#718096] tabular-nums">
+          <p className="mt-1 text-[11px] text-[#64748B] tabular-nums">
             {summary.highIntentCount} active / interested tenant leads
           </p>
         </div>
 
         <div className="surface-architectural rounded-[16px] p-5">
-          <div className="flex items-center justify-between text-[12px] font-medium text-[#718096]">
+          <div className="flex items-center justify-between text-[12px] font-medium text-[#64748B]">
             <span>Shares &amp; Budget Fit</span>
-            <span className="rounded-[10px] bg-[#7955E8]/12 p-1.5 text-[#7955E8]">
+            <span className="rounded-[10px] bg-[#F0F6FF] p-1.5 text-[#8B5CF6]">
               <Share2 className="h-4 w-4" />
             </span>
           </div>
-          <p className="mt-2 font-mono text-[24px] font-bold text-[#17233D] tabular-nums">
+          <p className="mt-2 font-mono text-[24px] font-bold text-[#5146E5] tabular-nums">
             {summary.lifetimeShares}
           </p>
-          <p className="mt-1 text-[11px] text-[#718096] tabular-nums">
+          <p className="mt-1 text-[11px] text-[#64748B] tabular-nums">
             {summary.avgTenantBudget > 0
               ? `Avg tenant budget ${formatINR(summary.avgTenantBudget)}`
               : `${summary.windowShares} shares in last ${rangeDays} days`}
@@ -500,28 +488,28 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
       <section className="surface-architectural rounded-[16px] p-5 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-display text-[17px] font-bold text-[#17233D] flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-[#4169F5]" />
+            <h2 className="font-display text-[17px] font-bold text-[#172033] flex items-center gap-2">
+              <BarChart3 className="h-5 w-5 text-[#5146E5]" />
               Views &amp; Tenant Inquiries Over Time
             </h2>
-            <p className="mt-0.5 text-[12px] text-[#718096]">
+            <p className="mt-0.5 text-[12px] text-[#64748B]">
               Hover or tap any day to inspect view volume, tenant enquiries, and listing shares (IST).
             </p>
           </div>
 
           {activeBucket && (
-            <div className="flex flex-wrap items-center gap-3 rounded-[12px] border border-[#17233D]/10 bg-[#F7F8FE] px-3.5 py-2 text-[12px]">
-              <span className="inline-flex items-center gap-1 font-semibold text-[#17233D]">
-                <Calendar className="h-3.5 w-3.5 text-[#718096]" />
+            <div className="flex flex-wrap items-center gap-3 rounded-[12px] border border-[#DCE7FA] bg-[#F0F6FF] px-3.5 py-2 text-[12px]">
+              <span className="inline-flex items-center gap-1 font-semibold text-[#172033]">
+                <Calendar className="h-3.5 w-3.5 text-[#64748B]" />
                 {activeBucket.fullLabel}
               </span>
-              <span className="font-mono font-semibold text-[#4169F5] tabular-nums">
+              <span className="font-mono font-semibold text-[#5146E5] tabular-nums">
                 {activeBucket.views} views
               </span>
-              <span className="font-mono font-semibold text-[#C26216] tabular-nums">
+              <span className="font-mono font-semibold text-[#C05408] tabular-nums">
                 {activeBucket.enquiries} enquiries
               </span>
-              <span className="font-mono font-medium text-[#0F9687] tabular-nums">
+              <span className="font-mono font-medium text-[#097B6E] tabular-nums">
                 {activeBucket.shares} shares
               </span>
             </div>
@@ -532,34 +520,34 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[12px]">
           <div className="flex flex-wrap items-center gap-4">
             {metricMode !== 'inquiries' && (
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#17233D]">
-                <span className="h-2.5 w-2.5 rounded-sm bg-[#4169F5]" />
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#172033]">
+                <span className="h-2.5 w-2.5 rounded-sm bg-[#5146E5]" />
                 Property Views (Left axis)
               </span>
             )}
             {metricMode !== 'views' && (
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#17233D]">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#F28A35]" />
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#172033]">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#F58A35]" />
                 Tenant Inquiries ({metricMode === 'both' ? 'Right axis' : 'Count'})
               </span>
             )}
             {metricMode === 'views' && (
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#17233D]">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#16B8A6]" />
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#172033]">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#0DAB9A]" />
                 Listing Shares (Right axis)
               </span>
             )}
           </div>
 
           {summary.legacyUntrackedViews > 0 && (
-            <span className="text-[11px] text-[#718096]">
+            <span className="text-[11px] text-[#64748B]">
               Note: {summary.legacyUntrackedViews} earlier views occurred prior to daily timeline tracking and are reflected in lifetime totals.
             </span>
           )}
         </div>
 
         {/* Responsive SVG Chart */}
-        <div className="mt-4 w-full overflow-x-auto">
+        <div className="mt-4 w-full overflow-x-auto rounded-[12px] border border-[#E8EAF0] bg-[#F8FAFC] p-2">
           <svg
             viewBox={`0 0 ${chartWidth} ${chartHeight}`}
             className="h-64 w-full min-w-[540px] select-none"
@@ -586,7 +574,7 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                     y1={y}
                     x2={chartWidth - padRight}
                     y2={y}
-                    stroke="#E5E8FA"
+                    stroke="rgba(23, 32, 51, 0.10)"
                     strokeDasharray={ratio === 0 ? undefined : '3 3'}
                   />
                   <text
@@ -594,7 +582,7 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                     y={y + 3}
                     textAnchor="end"
                     fontSize="10"
-                    fill="#718096"
+                    fill="#64748B"
                     className="font-mono"
                   >
                     {leftLabel}
@@ -605,7 +593,7 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                       y={y + 3}
                       textAnchor="start"
                       fontSize="10"
-                      fill={metricMode === 'views' ? '#0F9687' : '#C26216'}
+                      fill={metricMode === 'views' ? '#097B6E' : '#C05408'}
                       className="font-mono"
                     >
                       {rightLabel}
@@ -622,8 +610,8 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                 y={padTop}
                 width={slotWidth}
                 height={innerHeight}
-                fill="#4169F5"
-                opacity="0.08"
+                fill="#5146E5"
+                opacity="0.10"
                 rx="4"
               />
             )}
@@ -638,11 +626,11 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
               const barColor =
                 metricMode === 'inquiries'
                   ? isHovered
-                    ? '#C26216'
-                    : '#F28A35'
+                    ? '#E26713'
+                    : '#F58A35'
                   : isHovered
-                    ? '#7955E8'
-                    : '#4169F5';
+                    ? '#8B5CF6'
+                    : '#5146E5';
 
               return (
                 <g key={d.dateKey}>
@@ -654,7 +642,7 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                       height={h}
                       rx={Math.min(4, barWidth / 2)}
                       fill={barColor}
-                      opacity={metricMode === 'both' ? 0.88 : 0.94}
+                      opacity={metricMode === 'both' ? 0.9 : 0.96}
                     />
                   )}
                 </g>
@@ -666,12 +654,12 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
               <>
                 <polygon
                   points={overlayAreaPoints}
-                  fill={metricMode === 'views' ? '#16B8A6' : '#F28A35'}
-                  opacity="0.12"
+                  fill={metricMode === 'views' ? '#0DAB9A' : '#F58A35'}
+                  opacity="0.14"
                 />
                 <polyline
                   fill="none"
-                  stroke={metricMode === 'views' ? '#16B8A6' : '#F28A35'}
+                  stroke={metricMode === 'views' ? '#0DAB9A' : '#F58A35'}
                   strokeWidth="2.4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -694,7 +682,7 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                     cx={getXCenter(idx)}
                     cy={cy}
                     r={isHovered ? 5 : val > 0 ? 3.5 : 2}
-                    fill={val > 0 || isHovered ? (metricMode === 'views' ? '#16B8A6' : '#F28A35') : '#CBD5E1'}
+                    fill={val > 0 || isHovered ? (metricMode === 'views' ? '#0DAB9A' : '#F58A35') : '#94A3B8'}
                     stroke="#FFFFFF"
                     strokeWidth="1.5"
                   />
@@ -713,7 +701,7 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                   y={chartHeight - 10}
                   textAnchor="middle"
                   fontSize="10"
-                  fill={hoveredIdx === idx ? '#4169F5' : '#718096'}
+                  fill={hoveredIdx === idx ? '#5146E5' : '#64748B'}
                   fontWeight={hoveredIdx === idx ? 700 : 500}
                 >
                   {d.shortLabel}
@@ -745,17 +733,17 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
         <section className="surface-architectural rounded-[16px] p-5 sm:p-6 lg:col-span-5 space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-display text-[16px] font-bold text-[#17233D]">
+              <h3 className="font-display text-[16px] font-bold text-[#172033]">
                 Lead Status Pipeline
               </h3>
-              <p className="text-[12px] text-[#718096]">
+              <p className="text-[12px] text-[#64748B]">
                 Click any status bar to filter recent tenant enquiries below.
               </p>
             </div>
             <button
               type="button"
               onClick={onViewEnquiriesTab}
-              className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#4169F5] hover:underline"
+              className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#5146E5] hover:underline"
             >
               All Enquiries
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -780,17 +768,17 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                   }
                   className={`w-full rounded-[12px] border p-2.5 text-left transition-colors ${
                     isActive
-                      ? 'border-[#4169F5] bg-[#4169F5]/8'
-                      : 'border-[#17233D]/10 hover:border-[#4169F5]/30 hover:bg-[#F7F8FE]'
+                      ? 'border-[#5146E5] bg-[#F5F3FF]'
+                      : 'border-[#E8EAF0] bg-[#F8FAFC] hover:border-[#5146E5]/40 hover:bg-[#FFFFFF]'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[12px]">
-                    <span className="font-semibold text-[#17233D]">{item.label}</span>
-                    <span className="font-mono text-[#718096] tabular-nums">
+                    <span className="font-semibold text-[#172033]">{item.label}</span>
+                    <span className="font-mono text-[#64748B] tabular-nums">
                       {count} ({pct}%)
                     </span>
                   </div>
-                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#E5E8FA]">
+                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#E8EAF0]">
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${item.barClass}`}
                       style={{ width: `${pct}%` }}
@@ -802,13 +790,13 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
           </div>
 
           {/* Tenant Profile & Budget Insights */}
-          <div className="border-t border-[#17233D]/10 pt-5">
-            <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#718096] flex items-center gap-1.5">
-              <Users className="h-3.5 w-3.5 text-[#0F9687]" />
+          <div className="border-t border-[#E8EAF0] pt-5">
+            <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] flex items-center gap-1.5">
+              <Users className="h-3.5 w-3.5 text-[#0DAB9A]" />
               Tenant Profile Demand
             </h4>
             {tenantMix.length === 0 ? (
-              <p className="mt-2 text-[12px] text-[#718096]">
+              <p className="mt-2 text-[12px] text-[#64748B]">
                 Tenant categories appear once enquiries arrive on your listings.
               </p>
             ) : (
@@ -816,10 +804,10 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                 {tenantMix.map((t) => (
                   <span
                     key={t.label}
-                    className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#17233D]/10 bg-[#F7F8FE] px-2.5 py-1 text-[12px] font-medium text-[#17233D]"
+                    className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E8EAF0] bg-[#F8FAFC] px-2.5 py-1 text-[12px] font-medium text-[#172033]"
                   >
                     <span>{t.label}</span>
-                    <span className="font-mono font-bold text-[#4169F5] tabular-nums">
+                    <span className="font-mono font-bold text-[#5146E5] tabular-nums">
                       {t.count}
                     </span>
                   </span>
@@ -828,12 +816,12 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
             )}
 
             {summary.avgTenantBudget > 0 && summary.avgAskingRent > 0 && (
-              <div className="mt-4 flex items-center justify-between rounded-[12px] border border-[#16B8A6]/30 bg-[#16B8A6]/10 px-3.5 py-2.5 text-[12px]">
-                <span className="inline-flex items-center gap-1.5 font-medium text-[#17233D]">
-                  <IndianRupee className="h-3.5 w-3.5 text-[#0F9687]" />
+              <div className="mt-4 flex items-center justify-between rounded-[12px] border border-[#0DAB9A]/30 bg-[#E6FAF7] px-3.5 py-2.5 text-[12px]">
+                <span className="inline-flex items-center gap-1.5 font-medium text-[#172033]">
+                  <IndianRupee className="h-3.5 w-3.5 text-[#097B6E]" />
                   Avg. Tenant Budget vs. Asking
                 </span>
-                <span className="font-mono font-bold text-[#17233D] tabular-nums">
+                <span className="font-mono font-bold text-[#097B6E] tabular-nums">
                   {formatINR(summary.avgTenantBudget)} / {formatINR(summary.avgAskingRent)}
                 </span>
               </div>
@@ -845,10 +833,10 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
         <section className="surface-architectural rounded-[16px] p-5 sm:p-6 lg:col-span-7">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-display text-[16px] font-bold text-[#17233D]">
+              <h3 className="font-display text-[16px] font-bold text-[#172033]">
                 Listing Engagement &amp; Conversion
               </h3>
-              <p className="text-[12px] text-[#718096]">
+              <p className="text-[12px] text-[#64748B]">
                 Click any row to isolate that property in the timeline above.
               </p>
             </div>
@@ -867,8 +855,8 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                   onClick={() => setSortBy(s.id)}
                   className={`rounded-[10px] border px-2.5 py-1 text-[11px] font-semibold transition-all ${
                     sortBy === s.id
-                      ? 'btn-gradient-primary border-transparent'
-                      : 'border-[#17233D]/12 bg-white text-[#718096] hover:bg-[#F7F8FE] hover:text-[#17233D]'
+                      ? 'bg-gradient-to-r from-[#5146E5] to-[#8B5CF6] text-white border-transparent'
+                      : 'border-[#E8EAF0] bg-[#FFFFFF] text-[#64748B] hover:bg-[#F5F3FF] hover:text-[#172033]'
                   }`}
                 >
                   {s.label}
@@ -878,14 +866,14 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
           </div>
 
           {propertyRows.length === 0 ? (
-            <div className="mt-6 rounded-[14px] border border-dashed border-[#17233D]/15 bg-[#F7F8FE] p-8 text-center text-[12px] text-[#718096]">
+            <div className="mt-6 rounded-[14px] border border-dashed border-[#E8EAF0] bg-[#F8FAFC] p-8 text-center text-[12px] text-[#64748B]">
               Publish a rental listing to track property views and tenant leads.
             </div>
           ) : (
             <div className="mt-4 overflow-x-auto">
               <table className="w-full text-left text-[12px]">
                 <thead>
-                  <tr className="border-b border-[#17233D]/10 text-[11px] font-semibold uppercase tracking-wider text-[#718096]">
+                  <tr className="border-b border-[#E8EAF0] text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
                     <th className="pb-2.5 pr-3">Property</th>
                     <th className="pb-2.5 px-2 text-right">Views</th>
                     <th className="pb-2.5 px-2 text-right">Inquiries</th>
@@ -893,7 +881,7 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                     <th className="pb-2.5 pl-2 text-right">Conv. Rate</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#17233D]/8">
+                <tbody className="divide-y divide-[#E8EAF0]">
                   {propertyRows.map(({ prop, views, leadCount, shares, conversion }) => {
                     const isSelected = selectedPropertyId === prop.id;
                     return (
@@ -905,29 +893,29 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                           )
                         }
                         className={`cursor-pointer transition-colors ${
-                          isSelected ? 'bg-[#4169F5]/8' : 'hover:bg-[#F7F8FE]'
+                          isSelected ? 'bg-[#F5F3FF]' : 'hover:bg-[#F8FAFC]'
                         }`}
                       >
                         <td className="py-3 pr-3">
-                          <p className="font-semibold text-[#17233D] line-clamp-1">
+                          <p className="font-semibold text-[#172033] line-clamp-1">
                             {prop.title}
                           </p>
-                          <p className="text-[11px] text-[#718096]">
-                            <span className="font-mono">{prop.propertyCode}</span> · {prop.locality},{' '}
+                          <p className="text-[11px] text-[#64748B]">
+                            <span className="font-mono text-[#5146E5]">{prop.propertyCode}</span> · {prop.locality},{' '}
                             {prop.districtName} · {formatINR(prop.monthlyRent)}/mo
                           </p>
                         </td>
-                        <td className="py-3 px-2 text-right font-mono font-semibold text-[#4169F5] tabular-nums">
+                        <td className="py-3 px-2 text-right font-mono font-semibold text-[#5146E5] tabular-nums">
                           {views}
                         </td>
-                        <td className="py-3 px-2 text-right font-mono font-semibold text-[#C26216] tabular-nums">
+                        <td className="py-3 px-2 text-right font-mono font-semibold text-[#C05408] tabular-nums">
                           {leadCount}
                         </td>
-                        <td className="py-3 px-2 text-right font-mono text-[#718096] tabular-nums">
+                        <td className="py-3 px-2 text-right font-mono text-[#64748B] tabular-nums">
                           {shares}
                         </td>
                         <td className="py-3 pl-2 text-right">
-                          <span className="inline-flex rounded-[8px] bg-[#16B8A6]/12 px-2 py-0.5 font-mono font-semibold text-[#0F9687] tabular-nums">
+                          <span className="inline-flex rounded-[8px] bg-[#E6FAF7] px-2 py-0.5 font-mono font-semibold text-[#097B6E] tabular-nums">
                             {conversion.toFixed(1)}%
                           </span>
                         </td>
@@ -943,12 +931,12 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
 
       {/* Filtered Recent Lead Activity */}
       <section className="surface-architectural rounded-[16px] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#17233D]/10 pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8EAF0] pb-3">
           <div>
-            <h3 className="font-display text-[16px] font-bold text-[#17233D]">
+            <h3 className="font-display text-[16px] font-bold text-[#172033]">
               Recent Lead Activity
             </h3>
-            <p className="text-[12px] text-[#718096]">
+            <p className="text-[12px] text-[#64748B]">
               {statusFilter === 'all'
                 ? 'Latest tenant enquiries across your selected listings.'
                 : `Filtered by status: ${statusFilter}`}
@@ -958,7 +946,7 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
             <button
               type="button"
               onClick={() => setStatusFilter('all')}
-              className="rounded-[10px] border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-1 text-[12px] font-medium text-[#17233D] hover:bg-white"
+              className="rounded-[10px] border border-[#E8EAF0] bg-[#FFFFFF] px-3 py-1 text-[12px] font-medium text-[#172033] hover:bg-[#F5F3FF]"
             >
               Clear status filter
             </button>
@@ -966,14 +954,14 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
         </div>
 
         {recentLeads.length === 0 ? (
-          <div className="py-8 text-center text-[12px] text-[#718096]">
+          <div className="py-8 text-center text-[12px] text-[#64748B]">
             No matching tenant enquiries found for the current filter.
             {scopedProperties.length > 0 && (
               <span className="block mt-1">
                 Tip: Share your listing links or{' '}
                 <Link
                   to={`/property/${scopedProperties[0].slug || scopedProperties[0].id}`}
-                  className="font-semibold text-[#4169F5] underline"
+                  className="font-semibold text-[#5146E5] underline"
                 >
                   preview your top listing
                 </Link>
@@ -982,7 +970,7 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
             )}
           </div>
         ) : (
-          <div className="mt-4 divide-y divide-[#17233D]/10">
+          <div className="mt-4 divide-y divide-[#E8EAF0]">
             {recentLeads.map((enq) => (
               <div
                 key={enq.id}
@@ -990,22 +978,22 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
               >
                 <div>
                   <div className="flex flex-wrap items-center gap-2 text-[12px]">
-                    <span className="font-mono font-semibold text-[#4169F5]">
+                    <span className="font-mono font-semibold text-[#097B6E]">
                       {enq.propertyCode}
                     </span>
-                    <span className="font-medium text-[#17233D]">{enq.propertyTitle}</span>
-                    <span className="text-[#718096]/60">·</span>
-                    <span className="text-[#718096]">{formatTimestamp(enq.createdAt)}</span>
+                    <span className="font-medium text-[#172033]">{enq.propertyTitle}</span>
+                    <span className="text-[#64748B]/60">·</span>
+                    <span className="text-[#64748B]">{formatTimestamp(enq.createdAt)}</span>
                   </div>
-                  <p className="mt-1 text-[13px] font-semibold text-[#17233D]">
+                  <p className="mt-1 text-[13px] font-semibold text-[#172033]">
                     {enq.visitorName} ·{' '}
                     <a
                       href={`tel:${enq.visitorPhone}`}
-                      className="font-mono text-[#4169F5] hover:underline"
+                      className="font-mono text-[#5146E5] hover:underline"
                     >
                       {enq.visitorPhone}
                     </a>{' '}
-                    <span className="text-[12px] font-normal text-[#718096]">
+                    <span className="text-[12px] font-normal text-[#64748B]">
                       ({enq.tenantType}
                       {enq.budget ? ` · Budget ${formatINR(enq.budget)}` : ''})
                     </span>
@@ -1028,7 +1016,7 @@ export const OwnerLeadAnalytics: React.FC<OwnerLeadAnalyticsProps> = ({
                         setUpdatingEnquiryId(null);
                       }
                     }}
-                    className="rounded-[10px] border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-1.5 text-[12px] font-medium text-[#17233D] disabled:opacity-60 focus:border-[#4169F5] focus:outline-none"
+                    className="rounded-[10px] border border-[#E8EAF0] bg-[#F8FAFC] px-2.5 py-1.5 text-[12px] font-medium text-[#172033] disabled:opacity-60 focus:border-[#5146E5] focus:bg-[#FFFFFF] focus:outline-none"
                   >
                     <option value="new">New</option>
                     <option value="contacted">Contacted</option>

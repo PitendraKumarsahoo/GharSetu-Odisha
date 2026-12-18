@@ -17,7 +17,7 @@ export const PWAInstallButton: React.FC<{ variant?: 'header' | 'banner' }> = ({
         onClick={install}
         className={
           variant === 'header'
-            ? 'inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-[#172747] px-3.5 py-2 text-[12px] font-medium text-white hover:border-[#4169F5] transition-colors whitespace-nowrap shrink-0'
+            ? 'inline-flex items-center gap-1.5 rounded-xl border border-[#E8EAF0] bg-white px-3.5 py-2 text-[12px] font-semibold text-[#172033] hover:border-[#5146E5] hover:text-[#5146E5] transition-colors whitespace-nowrap shrink-0 shadow-xs'
             : 'btn-gradient-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-semibold whitespace-nowrap shrink-0'
         }
       >
@@ -33,35 +33,35 @@ export const PWAInstallButton: React.FC<{ variant?: 'header' | 'banner' }> = ({
         <button
           type="button"
           onClick={() => setShowIOSGuide(true)}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-[#172747] px-3.5 py-2 text-[12px] font-medium text-white hover:border-[#4169F5] transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E8EAF0] bg-white px-3.5 py-2 text-[12px] font-semibold text-[#172033] hover:border-[#5146E5] hover:text-[#5146E5] transition-colors whitespace-nowrap shrink-0 shadow-xs"
         >
-          <Share className="h-3.5 w-3.5" aria-hidden="true" />
+          <Share className="h-3.5 w-3.5 text-[#5146E5]" aria-hidden="true" />
           Install on iOS
         </button>
 
         {showIOSGuide && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#101B35]/65 p-4 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#172033]/50 p-4 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
             aria-labelledby="ios-install-title"
           >
-            <div className="w-full max-w-sm rounded-2xl border border-[#17233D]/10 bg-white p-6 text-[#17233D] shadow-2xl">
-              <h3 id="ios-install-title" className="font-display text-[17px] font-bold text-[#17233D]">
+            <div className="w-full max-w-sm rounded-[16px] border border-[#E8EAF0] bg-white p-6 text-[#172033] shadow-2xl">
+              <h3 id="ios-install-title" className="font-display text-[17px] font-bold text-[#172033]">
                 Install GharSetu Odisha on iOS
               </h3>
-              <ol className="mt-3 list-decimal space-y-2 pl-5 text-[13px] text-[#718096]">
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-[13px] text-[#64748B]">
                 <li>
-                  Tap the <strong className="text-[#17233D]">Share</strong> button in the Safari toolbar.
+                  Tap the <strong className="text-[#172033]">Share</strong> button in the Safari toolbar.
                 </li>
                 <li>
-                  Scroll down and tap <strong className="text-[#17233D]">Add to Home Screen</strong>.
+                  Scroll down and tap <strong className="text-[#172033]">Add to Home Screen</strong>.
                 </li>
               </ol>
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="mt-5 w-full rounded-xl bg-[#F1F2FC] py-2.5 text-[13px] font-semibold text-[#17233D] hover:bg-[#E4E7F9] transition-colors"
+                className="btn-gradient-primary mt-5 w-full rounded-xl py-2.5 text-[13px] font-semibold"
               >
                 Close
               </button>
@@ -82,9 +82,9 @@ export const OfflineIndicator: React.FC = () => {
   return (
     <div
       role="status"
-      className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-xl bg-[#F28A35] px-3.5 py-2 text-[12px] font-semibold text-white shadow-lg"
+      className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-xl border border-[#F58A35]/40 bg-[#FFF2E8] px-3.5 py-2 text-[12px] font-bold text-[#9A3412] shadow-lg"
     >
-      <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
+      <WifiOff className="h-3.5 w-3.5 text-[#F58A35]" aria-hidden="true" />
       <span>Connection lost. Live listing changes require internet access.</span>
     </div>
   );

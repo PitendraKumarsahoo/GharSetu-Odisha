@@ -87,7 +87,7 @@ export const RentalSafetyModal: React.FC<RentalSafetyModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#101B35]/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#172033]/45 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="rental-safety-modal-title"
@@ -98,24 +98,24 @@ export const RentalSafetyModal: React.FC<RentalSafetyModalProps> = ({
         }
       }}
     >
-      <div className="relative w-full max-w-[540px] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[18px] border border-[#17233D]/12 bg-white p-5 sm:p-6 shadow-[0_24px_60px_-15px_rgba(16,27,53,0.45)] text-[#17233D]">
+      <div className="relative w-full max-w-[540px] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[18px] border border-[#E8EAF0] bg-white p-5 sm:p-6 shadow-[0_28px_70px_-15px_rgba(23,32,51,0.22)] text-[#172033]">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1 rounded-t-[18px] bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#F28A35]"
+          className="absolute inset-x-0 top-0 h-[3px] rounded-t-[18px] bg-gradient-to-r from-[#5146E5] via-[#8B5CF6] to-[#F58A35]"
         />
-        {/* Header with Warning Icon and Close Button */}
+        {/* Header */}
         <div className="flex items-start justify-between gap-4 pt-1">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F28A35]/30 bg-[#F28A35]/10 text-[#C26216]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F58A35]/30 bg-[#FFF2E8] text-[#F58A35]">
               <ShieldAlert className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#4169F5]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#0DAB9A]">
                 GharSetu Odisha Safety Notice
               </p>
               <h2
                 id="rental-safety-modal-title"
-                className="font-display text-[17px] sm:text-[20px] font-bold tracking-tight text-[#17233D]"
+                className="font-display text-[17px] sm:text-[20px] font-bold tracking-tight text-[#172033]"
               >
                 Stay Safe While Renting
               </h2>
@@ -126,7 +126,7 @@ export const RentalSafetyModal: React.FC<RentalSafetyModalProps> = ({
             type="button"
             onClick={handleDismiss}
             aria-label="Close safety notice"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#17233D]/12 text-[#718096] transition-colors hover:bg-[#F1F2FC] hover:text-[#17233D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4169F5]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E8EAF0] bg-[#F8FAFC] text-[#64748B] transition-colors hover:bg-[#F5F3FF] hover:text-[#172033] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5146E5]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -135,37 +135,36 @@ export const RentalSafetyModal: React.FC<RentalSafetyModalProps> = ({
         {/* Explanatory Intro */}
         <p
           id="rental-safety-modal-desc"
-          className="mt-4 text-[13px] sm:text-[14px] font-medium leading-relaxed text-[#17233D]"
+          className="mt-4 text-[13px] sm:text-[14px] font-medium leading-relaxed text-[#172033]"
         >
           Never send money or share sensitive information before verifying the property and owner.
         </p>
 
-        {/* Warning Points separated cleanly by hairline divider */}
-        <div className="mt-4 rounded-[12px] border border-[#17233D]/8 bg-[#F7F8FE] p-4">
-          <h3 className="text-[12px] font-semibold text-[#17233D]">
+        {/* Warning Points */}
+        <div className="mt-4 rounded-[12px] border border-[#F58A35]/25 bg-[#FFF2E8]/75 p-4">
+          <h3 className="text-[12px] font-bold text-[#172033]">
             Be careful if someone asks for:
           </h3>
-          <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[12px] sm:text-[13px] text-[#17233D]/85 marker:text-[#F28A35]">
+          <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[12px] sm:text-[13px] text-[#64748B] marker:text-[#F58A35]">
             {WARNING_POINTS.map((point) => (
-              <li key={point} className="leading-snug">
+              <li key={point} className="leading-snug text-[#172033]/85">
                 {point}
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Safe Next-Step Guidance */}
-        <p className="mt-3.5 text-[12px] sm:text-[13px] leading-relaxed text-[#718096]">
+        <p className="mt-3.5 text-[12px] sm:text-[13px] leading-relaxed text-[#64748B]">
           Always visit the property, verify the owner or listing details, and discuss payment terms
           clearly before transferring money.
         </p>
 
-        {/* Primary & Secondary Actions */}
+        {/* Actions */}
         <div className="mt-5 flex flex-col-reverse gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <Link
             to="/safety"
             onClick={handleDismiss}
-            className="inline-flex min-h-[42px] items-center justify-center rounded-[10px] border border-[#17233D]/15 bg-[#F7F8FE] px-4 py-2 text-[13px] font-medium text-[#17233D] transition-colors hover:bg-white hover:border-[#4169F5] hover:text-[#4169F5] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4169F5]"
+            className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-[#E8EAF0] bg-white px-4 py-2 text-[13px] font-semibold text-[#172033] transition-colors hover:border-[#5146E5] hover:text-[#5146E5] whitespace-nowrap"
           >
             Learn Safety Tips
           </Link>
@@ -174,15 +173,15 @@ export const RentalSafetyModal: React.FC<RentalSafetyModalProps> = ({
             ref={primaryButtonRef}
             type="button"
             onClick={handleDismiss}
-            className="btn-gradient-primary inline-flex min-h-[42px] items-center justify-center rounded-[10px] px-6 py-2 text-[13px] font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4169F5]"
+            className="btn-gradient-primary inline-flex min-h-[42px] items-center justify-center rounded-xl px-6 py-2 text-[13px] font-semibold whitespace-nowrap"
           >
             I Understand
           </button>
         </div>
 
-        {/* Disclaimer Footer */}
-        <div className="mt-4 border-t border-[#17233D]/10 pt-3">
-          <p className="text-[11px] leading-relaxed text-[#718096]">
+        {/* Disclaimer */}
+        <div className="mt-4 border-t border-[#E8EAF0] pt-3">
+          <p className="text-[11px] leading-relaxed text-[#64748B]">
             Safety reminder: We do not guarantee the authenticity of every property or owner. Always
             verify details independently before making any payment.
           </p>

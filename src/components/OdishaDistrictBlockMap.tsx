@@ -162,7 +162,7 @@ const TRANSPARENT_TILE_FALLBACK =
 
 function getRentHeatmapStyle(avgRent?: number): { fill: string; hover: string } {
   if (!avgRent || avgRent <= 0) {
-    return { fill: '#E2E8F0', hover: '#CBD5E1' };
+    return { fill: '#CBD5E1', hover: '#94A3B8' };
   }
   const tier =
     RENT_HEATMAP_TIERS.find((t) => avgRent <= t.maxRent) ||
@@ -198,7 +198,6 @@ function isInsideGeoPolygon(lat: number, lng: number, geo: DistrictGeoPolygon): 
   if (!Array.isArray(rings) || rings.length === 0) return false;
   const first = rings[0];
   if (!Array.isArray(first) || first.length === 0) return false;
-  // Detect Polygon (LeafletLatLng[][]) vs MultiPolygon (LeafletLatLng[][][])
   if (typeof (first[0] as unknown[])[0] === 'number') {
     return pointInRing(lat, lng, first as LeafletLatLng[]);
   }
@@ -275,12 +274,10 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
   );
   const [realtimeLive, setRealtimeLive] = useState(false);
 
-  // Real-time property type & price range filters on map
   const [propertyTypeFilter, setPropertyTypeFilter] = useState<string>('all');
   const [minRentInput, setMinRentInput] = useState<string>('');
   const [maxRentInput, setMaxRentInput] = useState<string>('');
 
-  // Real-time Firestore onSnapshot listener for live District & Block counts
   useEffect(() => {
     const unsubscribe = subscribePublicProperties(
       (items) => {
@@ -294,7 +291,6 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
     return () => unsubscribe();
   }, []);
 
-  // Sync initialListings if parent updates before snapshot arrives
   useEffect(() => {
     if (!realtimeLive && initialListings && initialListings.length > 0) {
       setRealtimeListings(initialListings);
@@ -460,7 +456,6 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
     [focusDistrictBounds]
   );
 
-  // Initialize Leaflet Map & 30 District Polygons
   useEffect(() => {
     const el = containerRef.current;
     if (!el || mapRef.current) return;
@@ -499,15 +494,15 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
     geoPolygons.forEach((geo) => {
       const slug = geo.district.slug;
       const palette = DISTRICT_ATLAS_COLORS[slug] || {
-        fill: '#E2E8F0',
-        hover: '#CBD5E1',
+        fill: '#CBD5E1',
+        hover: '#94A3B8',
       };
 
       const poly = L.polygon(geo.latLngs, {
-        color: '#1E293B',
+        color: '#334155',
         weight: 1.25,
         fillColor: palette.fill,
-        fillOpacity: 0.44,
+        fillOpacity: 0.48,
         lineJoin: 'round',
       }).addTo(map);
 
@@ -575,7 +570,6 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
     };
   }, [geoPolygons, handleDistrictActivation]);
 
-  // Swap basemap layer
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -594,7 +588,6 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
     tileLayerRef.current = nextLayer;
   }, [basemapStyle]);
 
-  // Sync external reset
   useEffect(() => {
     const wasFiltered = prevFilteredRef.current;
     prevFilteredRef.current = filteredByMap;
@@ -614,7 +607,6 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
     }
   }, [filteredByMap, prefersReducedMotion]);
 
-  // Render District Polygons + Real-Time District Labels
   useEffect(() => {
     const isZoomedIn = currentZoom >= baseZoomRef.current + 0.65;
     const isSatellite = basemapStyle === 'satellite';
@@ -631,38 +623,38 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
       const isSelected = activeDistrictSlug === slug;
       const isHovered = hoveredSlug === slug;
 
-      let fillColor = '#E2E8F0';
-      let strokeColor = isSatellite ? '#FFFFFF' : '#1E293B';
-      let strokeWeight = 1.2;
-      let fillOpacity = isSatellite ? 0.34 : 0.44;
+      let fillColor = '#CBD5E1';
+      let strokeColor = isSatellite ? '#FFFFFF' : '#475569';
+      let strokeWeight = 1.15;
+      let fillOpacity = isSatellite ? 0.34 : 0.48;
 
       if (mapMode === 'rent') {
         const heat = getRentHeatmapStyle(avgRent);
         fillColor = isHovered ? heat.hover : heat.fill;
-        fillOpacity = avgRent > 0 ? (isSatellite ? 0.56 : 0.66) : isSatellite ? 0.22 : 0.32;
+        fillOpacity = avgRent > 0 ? (isSatellite ? 0.56 : 0.68) : isSatellite ? 0.24 : 0.38;
         if (isSelected || isHovered) {
-          strokeColor = '#4169F5';
+          strokeColor = '#5146E5';
           strokeWeight = isSelected ? 2.8 : 2.2;
         }
       } else {
         const palette = DISTRICT_ATLAS_COLORS[slug] || {
-          fill: '#E2E8F0',
-          hover: '#CBD5E1',
+          fill: '#CBD5E1',
+          hover: '#94A3B8',
         };
-        fillColor = isSelected ? '#4169F5' : isHovered ? palette.hover : palette.fill;
+        fillColor = isSelected ? '#5146E5' : isHovered ? palette.hover : palette.fill;
         fillOpacity = isSelected
           ? isZoomedIntoDistrict
-            ? 0.2
-            : 0.54
+            ? 0.18
+            : 0.48
           : isHovered
-            ? 0.54
+            ? 0.56
             : isSatellite
               ? 0.3
-              : 0.42;
+              : 0.48;
         strokeColor = isSelected
-          ? '#FFFFFF'
+          ? '#0DAB9A'
           : isHovered
-            ? '#4169F5'
+            ? '#5146E5'
             : isSatellite
               ? 'rgba(255,255,255,0.85)'
               : '#334155';
@@ -680,7 +672,6 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
         poly.bringToFront();
       }
 
-      // When zoomed in to a district and rendering block pins, fade the central district badge slightly or lift it out of the way
       if (isZoomedIntoDistrict && isSelected) {
         label.setZIndexOffset(50);
       } else if (isSelected) {
@@ -722,24 +713,20 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
         badge.style.cursor = 'pointer';
 
         if (isSelected) {
-          badge.style.backgroundColor = '#101B35';
+          badge.style.backgroundColor = '#5146E5';
           badge.style.color = '#FFFFFF';
-          badge.style.border = '1.5px solid #4169F5';
-          badge.style.boxShadow = '0 3px 10px rgba(65, 105, 245, 0.35)';
+          badge.style.border = '1.5px solid #FFFFFF';
+          badge.style.boxShadow = '0 4px 12px rgba(81, 70, 229, 0.42)';
         } else if (isHovered) {
           badge.style.backgroundColor = '#FFFFFF';
-          badge.style.color = '#4169F5';
-          badge.style.border = '1.5px solid #F28A35';
-          badge.style.boxShadow = '0 3px 10px rgba(16, 27, 53, 0.2)';
+          badge.style.color = '#5146E5';
+          badge.style.border = '1.5px solid #0DAB9A';
+          badge.style.boxShadow = '0 4px 12px rgba(23, 32, 51, 0.18)';
         } else {
-          badge.style.backgroundColor = isSatellite
-            ? 'rgba(16, 27, 53, 0.82)'
-            : 'rgba(255, 255, 255, 0.92)';
-          badge.style.color = isSatellite ? '#F8FAFC' : '#17233D';
-          badge.style.border = isSatellite
-            ? '1px solid rgba(255, 255, 255, 0.35)'
-            : '1px solid rgba(65, 105, 245, 0.25)';
-          badge.style.boxShadow = '0 1px 3px rgba(16, 27, 53, 0.14)';
+          badge.style.backgroundColor = 'rgba(255, 255, 255, 0.94)';
+          badge.style.color = '#172033';
+          badge.style.border = '1px solid #CBD5E1';
+          badge.style.boxShadow = '0 1px 4px rgba(23, 32, 51, 0.12)';
         }
 
         if (hasListings) {
@@ -749,7 +736,7 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
           dot.style.height = '6px';
           dot.style.borderRadius = '9999px';
           dot.style.flexShrink = '0';
-          dot.style.backgroundColor = isSelected ? '#16B8A6' : '#F28A35';
+          dot.style.backgroundColor = isSelected ? '#FFFFFF' : '#0DAB9A';
           badge.appendChild(dot);
         }
 
@@ -762,7 +749,7 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
           metricNode.textContent = formatCompactRent(avgRent);
           metricNode.style.fontFamily = 'var(--font-mono, monospace)';
           metricNode.style.fontSize = '8.5px';
-          metricNode.style.color = isSelected ? '#16B8A6' : '#C26216';
+          metricNode.style.color = isSelected ? '#FEF08A' : '#E26713';
           badge.appendChild(metricNode);
         } else if (hasListings) {
           const countNode = document.createElement('span');
@@ -772,9 +759,9 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
           countNode.style.padding = '0 3px';
           countNode.style.borderRadius = '4px';
           countNode.style.backgroundColor = isSelected
-            ? 'rgba(65, 105, 245, 0.35)'
-            : 'rgba(242, 138, 53, 0.14)';
-          countNode.style.color = isSelected ? '#FFFFFF' : '#C26216';
+            ? 'rgba(255, 255, 255, 0.22)'
+            : '#E6FAF7';
+          countNode.style.color = isSelected ? '#FFFFFF' : '#097B6E';
           badge.appendChild(countNode);
         }
       }
@@ -791,7 +778,6 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
     isZoomedIntoDistrict,
   ]);
 
-  // Render Interactive Block Pins inside the zoomed-in District
   const blockCoordinates = useMemo(
     () => (selectedGeo ? computeDistrictBlockCoordinates(selectedGeo) : []),
     [selectedGeo]
@@ -822,16 +808,16 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
       markerEl.style.fontSize = isSelectedBlock ? '10.5px' : '9.5px';
       markerEl.style.fontWeight = isSelectedBlock || blockCount > 0 ? '700' : '600';
       markerEl.style.cursor = 'pointer';
-      markerEl.style.backgroundColor = isSelectedBlock ? '#F28A35' : '#FFFFFF';
-      markerEl.style.color = isSelectedBlock ? '#FFFFFF' : '#17233D';
+      markerEl.style.backgroundColor = isSelectedBlock ? '#F58A35' : '#FFFFFF';
+      markerEl.style.color = isSelectedBlock ? '#FFFFFF' : '#172033';
       markerEl.style.border = isSelectedBlock
         ? '1.5px solid #FFFFFF'
         : blockCount > 0
-          ? '1.5px solid #16B8A6'
-          : '1px solid rgba(65, 105, 245, 0.35)';
+          ? '1.5px solid #0DAB9A'
+          : '1px solid #CBD5E1';
       markerEl.style.boxShadow = isSelectedBlock
-        ? '0 4px 12px rgba(242, 138, 53, 0.45)'
-        : '0 2px 6px rgba(16, 27, 53, 0.18)';
+        ? '0 4px 12px rgba(245, 138, 53, 0.45)'
+        : '0 2px 6px rgba(23, 32, 51, 0.16)';
 
       const dot = document.createElement('span');
       dot.style.width = '5px';
@@ -840,8 +826,8 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
       dot.style.backgroundColor = isSelectedBlock
         ? '#FFFFFF'
         : blockCount > 0
-          ? '#16B8A6'
-          : '#94A3B8';
+          ? '#0DAB9A'
+          : '#64748B';
       markerEl.appendChild(dot);
 
       const labelSpan = document.createElement('span');
@@ -856,9 +842,9 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
         cntSpan.style.padding = '0 3px';
         cntSpan.style.borderRadius = '4px';
         cntSpan.style.backgroundColor = isSelectedBlock
-          ? 'rgba(255,255,255,0.25)'
-          : 'rgba(22,184,166,0.16)';
-        cntSpan.style.color = isSelectedBlock ? '#FFFFFF' : '#0F9687';
+          ? 'rgba(255, 255, 255, 0.25)'
+          : '#E6FAF7';
+        cntSpan.style.color = isSelectedBlock ? '#FFFFFF' : '#097B6E';
         markerEl.appendChild(cntSpan);
       }
 
@@ -962,16 +948,16 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
     : 0;
 
   return (
-    <div className="surface-architectural flex flex-col justify-between rounded-[16px] p-4 sm:p-6">
+    <div className="surface-architectural flex flex-col justify-between rounded-[16px] bg-white p-4 sm:p-6">
       {/* Header + Mode Switch + Quick District Selector + Zoom */}
-      <div className="flex flex-col gap-3 border-b border-[#17233D]/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-[#E8EAF0] pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0F9687]">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0DAB9A]">
               {realtimeLive ? 'Live Real-Time District & Block Counts' : 'Odisha Geo Selection Map'}
             </span>
           </div>
-          <h3 className="mt-0.5 font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
+          <h3 className="mt-0.5 font-display text-[17px] sm:text-[19px] font-bold text-[#172033]">
             All 30 Districts &amp; 314 Blocks of Odisha
           </h3>
         </div>
@@ -981,7 +967,7 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
             aria-label="Jump to district"
             value={activeDistrictSlug}
             onChange={(e) => handleSelectDistrictFromDropdown(e.target.value)}
-            className="rounded-lg border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-1.5 text-[12px] font-semibold text-[#17233D] focus:border-[#4169F5] focus:outline-none"
+            className="rounded-lg border border-[#E8EAF0] bg-[#F8FAFC] px-2.5 py-1.5 text-[12px] font-semibold text-[#172033] focus:border-[#5146E5] focus:bg-white focus:outline-none"
           >
             {ODISHA_DISTRICTS.map((d) => (
               <option key={d.slug} value={d.slug}>
@@ -993,7 +979,7 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
           <div
             role="group"
             aria-label="Map coloring mode"
-            className="inline-flex items-center rounded-lg border border-[#17233D]/12 bg-[#F1F2FC] p-0.5"
+            className="inline-flex items-center rounded-lg border border-[#E8EAF0] bg-[#F8FAFC] p-0.5"
           >
             <button
               type="button"
@@ -1001,8 +987,8 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
               onClick={() => setMapMode('count')}
               className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[12px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 mapMode === 'count'
-                  ? 'bg-gradient-to-r from-[#4169F5] to-[#7955E8] text-white shadow-xs'
-                  : 'text-[#17233D] hover:text-[#4169F5]'
+                  ? 'bg-[#5146E5] text-white shadow-xs'
+                  : 'text-[#64748B] hover:text-[#172033]'
               }`}
             >
               <Layers className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1014,8 +1000,8 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
               onClick={() => setMapMode('rent')}
               className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[12px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 mapMode === 'rent'
-                  ? 'bg-[#F28A35] text-white shadow-xs'
-                  : 'text-[#17233D] hover:text-[#F28A35]'
+                  ? 'bg-[#F58A35] text-white font-bold shadow-xs'
+                  : 'text-[#64748B] hover:text-[#F58A35]'
               }`}
             >
               <IndianRupee className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1023,12 +1009,12 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
             </button>
           </div>
 
-          <div className="inline-flex items-center rounded-lg border border-[#17233D]/12 bg-[#F7F8FE] p-0.5">
+          <div className="inline-flex items-center rounded-lg border border-[#E8EAF0] bg-[#F8FAFC] p-0.5">
             <button
               type="button"
               onClick={handleZoomIn}
               aria-label="Zoom in map"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#17233D] hover:bg-white transition-colors"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#172033] hover:bg-white hover:text-[#5146E5] transition-colors"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -1037,7 +1023,7 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
               onClick={handleZoomOut}
               disabled={currentZoom <= baseZoomRef.current + 0.05}
               aria-label="Zoom out map"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#17233D] hover:bg-white disabled:opacity-40 transition-colors"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#172033] hover:bg-white hover:text-[#5146E5] disabled:opacity-40 transition-colors"
             >
               <Minus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -1045,7 +1031,7 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
               type="button"
               onClick={handleReset}
               aria-label="Reset map view"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#17233D] hover:bg-white transition-colors"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#172033] hover:bg-white hover:text-[#5146E5] transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -1054,14 +1040,14 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
       </div>
 
       {/* Real-Time Interactive Map Filters (Property Type & Price Range) */}
-      <div className="mt-3 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-3 space-y-2.5">
+      <div className="mt-3 rounded-[14px] border border-[#E8EAF0] bg-[#F5F3FF]/70 p-3 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#4169F5]">
-            <Filter className="h-3.5 w-3.5 text-[#16B8A6]" aria-hidden="true" />
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#5146E5]">
+            <Filter className="h-3.5 w-3.5 text-[#0DAB9A]" aria-hidden="true" />
             <span>Real-Time Map Filters</span>
           </div>
           <div className="flex items-center gap-2.5 text-[12px]">
-            <span className="font-mono font-semibold text-[#17233D] tabular-nums">
+            <span className="font-mono font-bold text-[#172033] tabular-nums">
               {filteredRentals.length} of {activeRentals.length} matching
             </span>
             {hasActiveAttributeFilters && (
@@ -1072,7 +1058,7 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
                   setMinRentInput('');
                   setMaxRentInput('');
                 }}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#F28A35] hover:underline"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#F58A35] hover:underline"
               >
                 <X className="h-3 w-3" aria-hidden="true" />
                 <span>Reset filters</span>
@@ -1087,7 +1073,7 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
               aria-label="Filter map by property type"
               value={propertyTypeFilter}
               onChange={(e) => setPropertyTypeFilter(e.target.value)}
-              className="w-full rounded-lg border border-[#17233D]/12 bg-white px-2.5 py-1.5 text-[12px] font-medium text-[#17233D] focus:border-[#4169F5] focus:outline-none"
+              className="w-full rounded-lg border border-[#E8EAF0] bg-white px-2.5 py-1.5 text-[12px] font-medium text-[#172033] focus:border-[#5146E5] focus:outline-none"
             >
               {MAP_PROPERTY_TYPE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -1106,9 +1092,9 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
               onChange={(e) => setMinRentInput(e.target.value)}
               placeholder="Min ₹/mo"
               aria-label="Minimum monthly rent"
-              className="w-full rounded-lg border border-[#17233D]/12 bg-white px-2.5 py-1.5 text-[12px] font-mono text-[#17233D] placeholder:font-sans placeholder:text-[#718096] focus:border-[#4169F5] focus:outline-none"
+              className="w-full rounded-lg border border-[#E8EAF0] bg-white px-2.5 py-1.5 text-[12px] font-mono text-[#172033] placeholder:font-sans placeholder:text-[#64748B]/70 focus:border-[#5146E5] focus:outline-none"
             />
-            <span className="text-[12px] text-[#718096]">–</span>
+            <span className="text-[12px] text-[#64748B]">–</span>
             <input
               type="number"
               min={0}
@@ -1117,7 +1103,7 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
               onChange={(e) => setMaxRentInput(e.target.value)}
               placeholder="Max ₹/mo"
               aria-label="Maximum monthly rent"
-              className="w-full rounded-lg border border-[#17233D]/12 bg-white px-2.5 py-1.5 text-[12px] font-mono text-[#17233D] placeholder:font-sans placeholder:text-[#718096] focus:border-[#4169F5] focus:outline-none"
+              className="w-full rounded-lg border border-[#E8EAF0] bg-white px-2.5 py-1.5 text-[12px] font-mono text-[#172033] placeholder:font-sans placeholder:text-[#64748B]/70 focus:border-[#5146E5] focus:outline-none"
             />
           </div>
         </div>
@@ -1138,8 +1124,8 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
                 }}
                 className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap ${
                   isSelected
-                    ? 'border-transparent bg-gradient-to-r from-[#4169F5] to-[#7955E8] text-white'
-                    : 'border-[#17233D]/10 bg-white text-[#17233D] hover:border-[#4169F5]'
+                    ? 'border-transparent bg-[#5146E5] text-white shadow-xs'
+                    : 'border-[#E8EAF0] bg-white text-[#64748B] hover:border-[#5146E5] hover:text-[#5146E5]'
                 }`}
               >
                 {preset.label}
@@ -1151,23 +1137,23 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
 
       {/* Live Hovered / Selected District & Block Strip */}
       {displayGeo && (
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[#17233D]/10 bg-[#F7F8FE] px-3.5 py-2 text-[12px]">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[#DCE7FA] bg-[#F0F6FF] px-3.5 py-2 text-[12px]">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-display font-bold text-[#4169F5]">
+            <span className="font-display font-bold text-[#5146E5]">
               {displayGeo.district.name}
             </span>
             {activeBlockObj && displayGeo.district.slug === activeDistrictSlug && (
               <>
-                <span className="text-[#718096]">/</span>
-                <span className="font-semibold text-[#F28A35]">
+                <span className="text-[#94A3B8]">/</span>
+                <span className="font-bold text-[#F58A35]">
                   {activeBlockObj.name} Block
                 </span>
               </>
             )}
-            <span className="text-[#718096]">·</span>
-            <span className="text-[#718096]">{displayGeo.district.region} Odisha</span>
+            <span className="text-[#94A3B8]">·</span>
+            <span className="text-[#64748B]">{displayGeo.district.region} Odisha</span>
           </div>
-          <div className="font-mono font-semibold text-[#17233D] tabular-nums">
+          <div className="font-mono font-semibold text-[#172033] tabular-nums">
             {activeBlockObj && displayGeo.district.slug === activeDistrictSlug ? (
               <span>
                 {activeBlockCount} in block · {displayCount} in district
@@ -1188,11 +1174,11 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
       )}
 
       {/* Interactive Leaflet Map Viewport */}
-      <div className="relative isolate my-3.5 h-[430px] sm:h-[460px] w-full overflow-hidden rounded-[14px] border border-[#17233D]/12 bg-[#E6F2FA]">
+      <div className="relative isolate my-3.5 h-[430px] sm:h-[460px] w-full overflow-hidden rounded-[14px] border border-[#E8EAF0] bg-[#EBF3FE]">
         <div
           role="group"
           aria-label="Map background layer"
-          className="pointer-events-auto absolute left-3 top-3 z-[800] inline-flex items-center rounded-lg border border-[#17233D]/12 bg-white/95 p-0.5 shadow-sm backdrop-blur-xs"
+          className="pointer-events-auto absolute left-3 top-3 z-[800] inline-flex items-center rounded-lg border border-[#E8EAF0] bg-white/95 p-0.5 shadow-sm backdrop-blur-xs"
         >
           {(['topo', 'satellite', 'terrain'] as BasemapStyle[]).map((styleKey) => (
             <button
@@ -1202,8 +1188,8 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
               onClick={() => setBasemapStyle(styleKey)}
               className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                 basemapStyle === styleKey
-                  ? 'bg-gradient-to-r from-[#4169F5] to-[#7955E8] text-white'
-                  : 'text-[#17233D] hover:bg-[#F1F2FC]'
+                  ? 'bg-[#5146E5] text-white'
+                  : 'text-[#64748B] hover:bg-[#F5F3FF] hover:text-[#5146E5]'
               }`}
             >
               {BASEMAP_LAYERS[styleKey].label}
@@ -1212,15 +1198,15 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
         </div>
 
         {isZoomedIntoDistrict && activeDistrictObj && (
-          <div className="pointer-events-auto absolute right-3 top-3 z-[800] flex items-center gap-2 rounded-lg border border-[#17233D]/12 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#17233D] shadow-sm backdrop-blur-xs">
-            <span className="text-[#4169F5]">
+          <div className="pointer-events-auto absolute right-3 top-3 z-[800] flex items-center gap-2 rounded-lg border border-[#E8EAF0] bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#172033] shadow-sm backdrop-blur-xs">
+            <span className="text-[#0DAB9A]">
               {activeDistrictObj.name} ({activeDistrictObj.blocks.length} blocks)
             </span>
-            <span className="text-[#17233D]/25">|</span>
+            <span className="text-[#CBD5E1]">|</span>
             <button
               type="button"
               onClick={handleReset}
-              className="text-[#F28A35] hover:underline"
+              className="font-bold text-[#F58A35] hover:underline"
             >
               All Odisha
             </button>
@@ -1230,19 +1216,19 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
         <div
           ref={containerRef}
           aria-label="Interactive 30-district and 314-block Leaflet map of Odisha"
-          className="h-full w-full [&_.leaflet-container]:bg-[#DCECF7]"
+          className="h-full w-full [&_.leaflet-container]:bg-[#EBF3FE]"
         />
       </div>
 
       {/* Interactive Block & ULB Selection Drawer for Selected District */}
       {showInlineBlockDrawer && activeDistrictObj && (
-        <div className="mb-3 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-3.5">
+        <div className="mb-3 rounded-[14px] border border-[#E8EAF0] bg-[#F8FAFC] p-3.5">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F9687]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#0DAB9A]">
                 Interactive Block Selector · {activeDistrictObj.name} District
               </p>
-              <p className="text-[12px] text-[#718096]">
+              <p className="text-[12px] text-[#64748B]">
                 Click any block on the map or below to filter real-time rentals in{' '}
                 {activeDistrictObj.name}.
               </p>
@@ -1251,7 +1237,7 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
             <div className="flex items-center gap-2">
               <div className="relative w-44 sm:w-48">
                 <Search
-                  className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#718096]"
+                  className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]"
                   aria-hidden="true"
                 />
                 <input
@@ -1260,7 +1246,7 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
                   onChange={(e) => setBlockSearch(e.target.value)}
                   placeholder="Filter blocks..."
                   aria-label="Filter blocks in selected district"
-                  className="w-full rounded-lg border border-[#17233D]/12 bg-white py-1.5 pl-8 pr-2.5 text-[12px] text-[#17233D] placeholder:text-[#718096] focus:border-[#4169F5] focus:outline-none"
+                  className="w-full rounded-lg border border-[#E8EAF0] bg-white py-1.5 pl-8 pr-2.5 text-[12px] text-[#172033] placeholder:text-[#64748B]/70 focus:border-[#5146E5] focus:outline-none"
                 />
               </div>
 
@@ -1296,15 +1282,15 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
                   onClick={() => handleBlockClick(b)}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[12px] font-medium transition-colors whitespace-nowrap ${
                     isSelected
-                      ? 'border-[#F28A35] bg-[#F28A35] text-white shadow-xs'
+                      ? 'border-[#F58A35] bg-[#F58A35] text-white font-bold shadow-xs'
                       : cnt > 0
-                        ? 'border-[#16B8A6]/40 bg-white text-[#17233D] hover:border-[#4169F5]'
-                        : 'border-[#17233D]/10 bg-white/85 text-[#17233D] hover:border-[#4169F5]'
+                        ? 'border-[#0DAB9A]/45 bg-white text-[#172033] hover:border-[#5146E5]'
+                        : 'border-[#E8EAF0] bg-white text-[#64748B] hover:border-[#5146E5] hover:text-[#172033]'
                   }`}
                 >
                   <MapPin
                     className={`h-3 w-3 shrink-0 ${
-                      isSelected ? 'text-white' : cnt > 0 ? 'text-[#16B8A6]' : 'text-[#718096]'
+                      isSelected ? 'text-white' : cnt > 0 ? 'text-[#0DAB9A]' : 'text-[#64748B]'
                     }`}
                     aria-hidden="true"
                   />
@@ -1312,10 +1298,10 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
                   <span
                     className={`rounded px-1 font-mono text-[10px] font-bold tabular-nums ${
                       isSelected
-                        ? 'bg-white/20 text-white'
+                        ? 'bg-white/25 text-white'
                         : cnt > 0
-                          ? 'bg-[#16B8A6]/15 text-[#0F9687]'
-                          : 'bg-[#F1F2FC] text-[#718096]'
+                          ? 'bg-[#E6FAF7] text-[#097B6E]'
+                          : 'bg-[#F1F5F9] text-[#64748B]'
                     }`}
                   >
                     {cnt}
@@ -1324,19 +1310,19 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
               );
             })}
             {filteredBlocks.length === 0 && (
-              <span className="text-[12px] text-[#718096]">No matching block found.</span>
+              <span className="text-[12px] text-[#64748B]">No matching block found.</span>
             )}
           </div>
 
           {activeDistrictObj.ulbs.length > 0 && (
-            <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#17233D]/10 pt-2 text-[11px] text-[#718096]">
-              <Building2 className="h-3.5 w-3.5 text-[#4169F5]" aria-hidden="true" />
-              <span className="font-semibold text-[#17233D]">Urban Bodies:</span>
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-[#E8EAF0] pt-2 text-[11px] text-[#64748B]">
+              <Building2 className="h-3.5 w-3.5 text-[#5146E5]" aria-hidden="true" />
+              <span className="font-semibold text-[#172033]">Urban Bodies:</span>
               {activeDistrictObj.ulbs.map((u) => (
                 <Link
                   key={u.name}
                   to={`/odisha/${activeDistrictObj.slug}?ulb=${encodeURIComponent(u.name)}`}
-                  className="rounded border border-[#17233D]/10 bg-white px-2 py-0.5 text-[11px] font-medium text-[#17233D] hover:border-[#4169F5] hover:text-[#4169F5]"
+                  className="rounded border border-[#E8EAF0] bg-white px-2 py-0.5 text-[11px] font-medium text-[#172033] hover:border-[#5146E5] hover:text-[#5146E5]"
                 >
                   {u.name}
                 </Link>
@@ -1347,13 +1333,13 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
       )}
 
       {/* Dynamic Legend */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#17233D]/10 pt-3 text-[12px] text-[#718096]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E8EAF0] pt-3 text-[12px] text-[#64748B]">
         {mapMode === 'rent' ? (
           <div className="flex flex-wrap items-center gap-3">
             {RENT_HEATMAP_TIERS.map((tier) => (
               <span key={tier.label} className="inline-flex items-center gap-1.5 tabular-nums">
                 <span
-                  className="h-3 w-3 rounded-sm border border-[#17233D]/20"
+                  className="h-3 w-3 rounded-sm border border-[#CBD5E1]"
                   style={{ backgroundColor: tier.fill }}
                   aria-hidden="true"
                 />
@@ -1364,17 +1350,17 @@ export const OdishaDistrictBlockMap: React.FC<OdishaDistrictBlockMapProps> = ({
         ) : (
           <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-sm bg-[#4169F5]" aria-hidden="true" />
+              <span className="h-3 w-3 rounded-sm bg-[#5146E5]" aria-hidden="true" />
               Selected district
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#F28A35]" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#F58A35]" aria-hidden="true" />
               Selected block / Active rentals
             </span>
           </div>
         )}
 
-        <span className="text-[11px] text-[#718096]">
+        <span className="text-[11px] text-[#64748B]">
           {isZoomedIntoDistrict
             ? 'Click any block marker inside the district to filter'
             : 'Click any district to zoom in & select its blocks'}

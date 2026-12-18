@@ -15,12 +15,12 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   primaryAction,
   secondaryAction,
 }) => (
-  <div className="surface-architectural rounded-[16px] px-6 py-11 text-center sm:px-10">
-    <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-xl bg-gradient-to-br from-[#F1F2FC] to-[#E5E8FA] border border-[#4169F5]/20 text-[#4169F5] shadow-xs">
+  <div className="surface-architectural rounded-[16px] bg-white px-6 py-11 text-center sm:px-10">
+    <div className="mx-auto flex h-13 w-13 items-center justify-center rounded-xl border border-[#5146E5]/20 bg-[#F5F3FF] text-[#5146E5] shadow-xs">
       <Home className="h-6 w-6" aria-hidden="true" />
     </div>
-    <h3 className="mt-4 font-display text-[17px] font-bold text-[#17233D]">{title}</h3>
-    <p className="mx-auto mt-1.5 max-w-md text-[13px] sm:text-[14px] text-[#718096] leading-relaxed">
+    <h3 className="mt-4 font-display text-[17px] font-bold text-[#172033]">{title}</h3>
+    <p className="mx-auto mt-1.5 max-w-md text-[13px] sm:text-[14px] text-[#64748B] leading-relaxed">
       {description}
     </p>
     {(primaryAction || secondaryAction) && (
@@ -29,7 +29,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           (secondaryAction.to ? (
             <Link
               to={secondaryAction.to}
-              className="inline-flex items-center justify-center rounded-[10px] border border-[#17233D]/15 bg-[#F7F8FE] px-4.5 py-2 text-[13px] font-semibold text-[#17233D] hover:bg-white hover:border-[#4169F5] hover:text-[#4169F5] transition-colors"
+              className="inline-flex items-center justify-center rounded-[10px] border border-[#E8EAF0] bg-white px-4.5 py-2 text-[13px] font-semibold text-[#172033] hover:bg-[#F5F3FF] hover:border-[#5146E5] hover:text-[#5146E5] transition-colors"
             >
               {secondaryAction.label}
             </Link>
@@ -37,7 +37,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
             <button
               type="button"
               onClick={secondaryAction.onClick}
-              className="inline-flex items-center justify-center rounded-[10px] border border-[#17233D]/15 bg-[#F7F8FE] px-4.5 py-2 text-[13px] font-semibold text-[#17233D] hover:bg-white hover:border-[#4169F5] hover:text-[#4169F5] transition-colors"
+              className="inline-flex items-center justify-center rounded-[10px] border border-[#E8EAF0] bg-white px-4.5 py-2 text-[13px] font-semibold text-[#172033] hover:bg-[#F5F3FF] hover:border-[#5146E5] hover:text-[#5146E5] transition-colors"
             >
               {secondaryAction.label}
             </button>
@@ -46,7 +46,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           (primaryAction.to ? (
             <Link
               to={primaryAction.to}
-              className="btn-cta-orange inline-flex items-center justify-center rounded-[10px] px-5 py-2 text-[13px] font-semibold"
+              className="btn-cta-orange inline-flex items-center justify-center rounded-[10px] px-5 py-2 text-[13px]"
             >
               {primaryAction.label}
             </Link>
@@ -54,7 +54,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
             <button
               type="button"
               onClick={primaryAction.onClick}
-              className="btn-cta-orange inline-flex items-center justify-center rounded-[10px] px-5 py-2 text-[13px] font-semibold"
+              className="btn-cta-orange inline-flex items-center justify-center rounded-[10px] px-5 py-2 text-[13px]"
             >
               {primaryAction.label}
             </button>

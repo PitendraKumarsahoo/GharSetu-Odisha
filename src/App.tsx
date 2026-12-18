@@ -30,11 +30,11 @@ import { SearchBrowsePage } from './pages/SearchBrowsePage';
 
 const NotFoundPage: React.FC = () => (
   <div className="mx-auto max-w-lg px-4 py-20 text-center">
-    <p className="font-mono text-[12px] font-semibold uppercase tracking-wider text-[#4169F5]">404</p>
-    <h1 className="mt-2 font-display text-[26px] sm:text-[30px] font-bold text-[#17233D]">
+    <p className="font-mono text-[12px] font-bold uppercase tracking-wider text-[#5146E5]">404</p>
+    <h1 className="mt-2 font-display text-[26px] sm:text-[28px] font-bold text-[#172033]">
       Page not found
     </h1>
-    <p className="mt-2 text-[14px] text-[#718096]">
+    <p className="mt-2 text-[14px] text-[#64748B]">
       The requested Odisha rental page or listing route could not be found.
     </p>
     <div className="mt-6 flex justify-center gap-3">
@@ -46,7 +46,7 @@ const NotFoundPage: React.FC = () => (
       </Link>
       <Link
         to="/odisha-rentals"
-        className="rounded-xl border border-[#17233D]/12 bg-white px-5 py-2.5 text-[13px] font-semibold text-[#17233D] hover:border-[#4169F5] transition-colors"
+        className="rounded-xl border border-[#E8EAF0] bg-white px-5 py-2.5 text-[13px] font-semibold text-[#172033] hover:border-[#5146E5] hover:text-[#5146E5] transition-colors shadow-xs"
       >
         Browse Rentals
       </Link>

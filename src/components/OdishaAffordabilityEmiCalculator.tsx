@@ -199,12 +199,10 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
     [property, initialDistrict]
   );
 
-  // Shared & District Localization State
   const [activeTab, setActiveTab] = useState<CalculatorTab>('rent');
   const [districtSlug, setDistrictSlug] = useState<string>(initialDistrict);
   const [usageProfile, setUsageProfile] = useState<UtilityUsageProfile>(initialProfile);
 
-  // Rent & Utility Inputs
   const [monthlyRentInput, setMonthlyRentInput] = useState<number>(initialRent);
   const [maintenanceInput, setMaintenanceInput] = useState<number>(initialMaint);
   const [depositInput, setDepositInput] = useState<number>(initialDeposit);
@@ -217,20 +215,17 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
   const [splitCount, setSplitCount] = useState<number>(1);
   const [leaseMonths, setLeaseMonths] = useState<number>(initialLeaseMonths);
 
-  // EMI Inputs
   const [purchasePrice, setPurchasePrice] = useState<number>(initialPropertyValue);
   const [downPaymentPct, setDownPaymentPct] = useState<number>(20);
   const [interestRatePct, setInterestRatePct] = useState<number>(8.65);
   const [tenureYears, setTenureYears] = useState<number>(20);
   const [womenCoApplicant, setWomenCoApplicant] = useState<boolean>(false);
 
-  // Landlord Yield Inputs
   const [occupancyMonths, setOccupancyMonths] = useState<number>(11);
   const [annualTaxRepairs, setAnnualTaxRepairs] = useState<number>(() =>
     Math.max(3000, Math.round((initialRent * 0.6) / 500) * 500)
   );
 
-  // Sync if property prop switches
   useEffect(() => {
     const nextDist = property?.districtSlug || defaultDistrictSlug;
     const nextProf = inferUsageProfile(property);
@@ -322,7 +317,6 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
     setAnnualTaxRepairs(Math.max(3000, Math.round((initialRent * 0.6) / 500) * 500));
   };
 
-  // Core Rent + Odisha Utility Metrics
   const rentMetrics = useMemo(() => {
     const safeSplit = Math.max(1, Math.min(8, splitCount));
     const safeIncome = Math.max(1, monthlyIncome);
@@ -386,13 +380,11 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
     property?.areaSqFt,
   ]);
 
-  // Home Loan EMI & Odisha Closing Cost Metrics
   const emiMetrics = useMemo(() => {
     const safePrice = Math.max(200000, purchasePrice);
     const downPaymentAmount = Math.round((safePrice * downPaymentPct) / 100);
     const loanAmount = Math.max(0, safePrice - downPaymentAmount);
 
-    // Odisha stamp duty: 5% standard (4% women co-applicant concession) + 2% registration fee
     const stampDutyRate = womenCoApplicant ? 0.04 : 0.05;
     const registrationRate = 0.02;
     const odishaStampAndReg = Math.round(safePrice * (stampDutyRate + registrationRate));
@@ -431,7 +423,6 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
     monthlyIncome,
   ]);
 
-  // Landlord Yield + EMI Debt Coverage
   const landlordMetrics = useMemo(() => {
     const safeValue = Math.max(200000, purchasePrice);
     const safeRent = Math.max(0, monthlyRentInput);
@@ -465,27 +456,29 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
       ? {
           label: 'Comfortable Budget Fit',
           detail: 'Housing + Odisha utilities stay under the 30% net income benchmark.',
-          barClass: 'bg-[#16B8A6]',
-          boxClass: 'border-[#16B8A6]/30 bg-[#16B8A6]/10 text-[#0F9687]',
+          barClass: 'bg-[#0DAB9A]',
+          boxClass: 'border-[#0DAB9A]/30 bg-[#E6FAF7] text-[#097B6E]',
           Icon: CheckCircle2,
         }
       : rentMetrics.status === 'manageable'
         ? {
             label: 'Manageable (30–40% of Income)',
             detail: 'Workable if summer AC usage stays moderate or rent is shared.',
-            barClass: 'bg-[#F28A35]',
-            boxClass: 'border-[#F28A35]/30 bg-[#F28A35]/10 text-[#C26216]',
+            barClass: 'bg-[#F58A35]',
+            boxClass: 'border-[#F58A35]/35 bg-[#FFF2E8] text-[#C05408]',
             Icon: Info,
           }
         : {
             label: 'Budget Stretched (>40% of Income)',
             detail: 'Rent and regional utilities exceed 40% of income; consider splitting or negotiating.',
-            barClass: 'bg-[#F28A35]',
-            boxClass: 'border-rose-200 bg-rose-50 text-rose-800',
+            barClass: 'bg-rose-500',
+            boxClass: 'border-rose-200 bg-rose-50 text-rose-700',
             Icon: AlertTriangle,
           };
 
   const StatusIcon = statusVisual.Icon;
+  const lightInputClass =
+    'mt-1.5 w-full rounded-[10px] border border-[#E8EAF0] bg-[#FFFFFF] px-3 py-2 text-[13px] font-mono text-[#172033] tabular-nums focus:border-[#5146E5] focus:outline-none focus:ring-2 focus:ring-[#5146E5]/15';
 
   return (
     <section
@@ -493,16 +486,16 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
       className="surface-architectural overflow-hidden rounded-[16px]"
     >
       {/* Header Strip */}
-      <div className="flex flex-col gap-3 border-b border-[#17233D]/10 bg-[#F7F8FE] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="flex flex-col gap-3 border-b border-[#E8EAF0] bg-[#F5F3FF] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#4169F5] to-[#7955E8] text-white shadow-xs">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#5146E5] to-[#8B5CF6] text-white shadow-xs">
             <Calculator className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 id="odisha-calc-heading" className="font-display text-[17px] font-bold text-[#17233D]">
+            <h2 id="odisha-calc-heading" className="font-display text-[17px] font-bold text-[#172033]">
               Odisha Rent Affordability &amp; EMI Breakdown
             </h2>
-            <p className="text-[12px] text-[#718096]">
+            <p className="text-[12px] text-[#64748B]">
               {districtProfile.districtName} ({districtProfile.discom.code} tariff zone) &middot;{' '}
               {districtProfile.waterSupplier} &middot; {districtProfile.gasSupplier}
             </p>
@@ -513,7 +506,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
           <div
             role="tablist"
             aria-label="Calculator mode"
-            className="inline-flex rounded-xl bg-[#F1F2FC] border border-[#17233D]/10 p-1"
+            className="inline-flex rounded-xl border border-[#E8EAF0] bg-[#FFFFFF] p-1 shadow-xs"
           >
             <button
               type="button"
@@ -522,8 +515,8 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
               onClick={() => setActiveTab('rent')}
               className={`rounded-lg px-3 py-1.5 text-[12px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === 'rent'
-                  ? 'bg-gradient-to-r from-[#4169F5] to-[#7955E8] text-white shadow-xs'
-                  : 'text-[#17233D] hover:text-[#4169F5]'
+                  ? 'bg-gradient-to-r from-[#5146E5] to-[#8B5CF6] text-white shadow-xs'
+                  : 'text-[#64748B] hover:text-[#172033]'
               }`}
             >
               Rent &amp; Utilities
@@ -535,8 +528,8 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
               onClick={() => setActiveTab('emi')}
               className={`rounded-lg px-3 py-1.5 text-[12px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === 'emi'
-                  ? 'bg-gradient-to-r from-[#4169F5] to-[#7955E8] text-white shadow-xs'
-                  : 'text-[#17233D] hover:text-[#4169F5]'
+                  ? 'bg-gradient-to-r from-[#5146E5] to-[#8B5CF6] text-white shadow-xs'
+                  : 'text-[#64748B] hover:text-[#172033]'
               }`}
             >
               Loan EMI
@@ -548,8 +541,8 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
               onClick={() => setActiveTab('yield')}
               className={`rounded-lg px-3 py-1.5 text-[12px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 activeTab === 'yield'
-                  ? 'bg-gradient-to-r from-[#4169F5] to-[#7955E8] text-white shadow-xs'
-                  : 'text-[#17233D] hover:text-[#4169F5]'
+                  ? 'bg-gradient-to-r from-[#5146E5] to-[#8B5CF6] text-white shadow-xs'
+                  : 'text-[#64748B] hover:text-[#172033]'
               }`}
             >
               Landlord Yield
@@ -561,7 +554,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
             onClick={handleReset}
             title="Reset all inputs to regional defaults"
             aria-label="Reset calculator to defaults"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#17233D]/12 bg-white text-[#718096] hover:bg-[#F1F2FC] hover:text-[#17233D] transition-colors"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E8EAF0] bg-[#FFFFFF] text-[#64748B] hover:border-[#5146E5]/40 hover:bg-[#F5F3FF] hover:text-[#5146E5] transition-colors"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -569,18 +562,18 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
       </div>
 
       {/* Regional Localization Selector Strip */}
-      <div className="border-b border-[#17233D]/10 bg-white px-5 py-3.5 sm:px-6">
+      <div className="border-b border-[#E8EAF0] bg-[#F0F6FF] px-5 py-3.5 sm:px-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
-              <label htmlFor="odisha-calc-district" className="text-[12px] font-semibold text-[#718096]">
+              <label htmlFor="odisha-calc-district" className="text-[12px] font-semibold text-[#64748B]">
                 Odisha District
               </label>
               <select
                 id="odisha-calc-district"
                 value={districtSlug}
                 onChange={(e) => handleDistrictChange(e.target.value)}
-                className="rounded-lg border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-1.5 text-[12px] font-semibold text-[#17233D] focus:border-[#4169F5] focus:outline-none"
+                className="rounded-lg border border-[#E8EAF0] bg-[#FFFFFF] px-2.5 py-1.5 text-[12px] font-semibold text-[#172033] focus:border-[#5146E5] focus:outline-none"
               >
                 {ODISHA_DISTRICTS.map((d) => (
                   <option key={d.slug} value={d.slug}>
@@ -589,9 +582,9 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                 ))}
               </select>
             </div>
-            <span className="hidden text-[#17233D]/25 sm:inline">|</span>
-            <p className="text-[12px] text-[#718096]">
-              Power Grid: <strong className="text-[#17233D]">{districtProfile.discom.code}</strong>{' '}
+            <span className="hidden text-[#CBD5E1] sm:inline">|</span>
+            <p className="text-[12px] text-[#64748B]">
+              Power Grid: <strong className="text-[#172033]">{districtProfile.discom.code}</strong>{' '}
               ({districtProfile.discom.zoneLabel})
             </p>
           </div>
@@ -607,8 +600,8 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                   onClick={() => handleUsageProfileChange(key)}
                   className={`rounded-lg px-2.5 py-1.5 text-[12px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-[#16B8A6] text-white'
-                      : 'border border-[#17233D]/10 bg-[#F7F8FE] text-[#17233D] hover:bg-white hover:border-[#4169F5]'
+                      ? 'bg-[#0DAB9A] text-white font-bold shadow-xs'
+                      : 'border border-[#E8EAF0] bg-[#FFFFFF] text-[#172033] hover:bg-[#F5F3FF] hover:border-[#5146E5]/50'
                   }`}
                 >
                   {meta.shortLabel}
@@ -620,17 +613,17 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
       </div>
 
       {/* Main Calculator Body */}
-      <div className="p-5 sm:p-6">
+      <div className="bg-[#FFFFFF] p-5 sm:p-6">
         {activeTab === 'rent' && (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Left: Inputs & Itemized Regional Utilities */}
             <div className="space-y-4 lg:col-span-6">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <label htmlFor="calc-net-income" className="text-[12px] font-semibold text-[#17233D]">
+                  <label htmlFor="calc-net-income" className="text-[12px] font-semibold text-[#172033]">
                     Monthly Net Household Income (₹)
                   </label>
-                  <span className="font-mono text-[12px] font-bold text-[#4169F5] tabular-nums">
+                  <span className="font-mono text-[12px] font-bold text-[#097B6E] tabular-nums">
                     {formatINR(monthlyIncome)}
                   </span>
                 </div>
@@ -641,7 +634,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                   step={1000}
                   value={monthlyIncome}
                   onChange={(e) => setMonthlyIncome(Math.max(1000, Number(e.target.value) || 0))}
-                  className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                  className={lightInputClass}
                 />
                 <input
                   type="range"
@@ -651,13 +644,13 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                   step={2000}
                   value={Math.min(250000, Math.max(12000, monthlyIncome))}
                   onChange={(e) => setMonthlyIncome(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#4169F5]"
+                  className="mt-2 w-full accent-[#5146E5]"
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
-                  <label htmlFor="calc-base-rent" className="block text-[12px] font-semibold text-[#17233D]">
+                  <label htmlFor="calc-base-rent" className="block text-[12px] font-semibold text-[#172033]">
                     Monthly Rent (₹)
                   </label>
                   <input
@@ -667,11 +660,11 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                     step={500}
                     value={monthlyRentInput}
                     onChange={(e) => setMonthlyRentInput(Math.max(0, Number(e.target.value) || 0))}
-                    className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    className={lightInputClass}
                   />
                 </div>
                 <div>
-                  <label htmlFor="calc-maint" className="block text-[12px] font-semibold text-[#17233D]">
+                  <label htmlFor="calc-maint" className="block text-[12px] font-semibold text-[#172033]">
                     Society / Maint. (₹)
                   </label>
                   <input
@@ -681,11 +674,11 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                     step={100}
                     value={maintenanceInput}
                     onChange={(e) => setMaintenanceInput(Math.max(0, Number(e.target.value) || 0))}
-                    className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    className={lightInputClass}
                   />
                 </div>
                 <div>
-                  <label htmlFor="calc-deposit" className="block text-[12px] font-semibold text-[#17233D]">
+                  <label htmlFor="calc-deposit" className="block text-[12px] font-semibold text-[#172033]">
                     Security Deposit (₹)
                   </label>
                   <input
@@ -695,26 +688,26 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                     step={1000}
                     value={depositInput}
                     onChange={(e) => setDepositInput(Math.max(0, Number(e.target.value) || 0))}
-                    className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    className={lightInputClass}
                   />
                 </div>
               </div>
 
               {/* Odisha Regional Utility Estimates */}
-              <div className="rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4">
+              <div className="rounded-[14px] border border-[#E8EAF0] bg-[#F8FAFC] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[12px] font-bold text-[#17233D]">
+                    <p className="text-[12px] font-bold text-[#172033]">
                       Odisha Regional Utility Estimates ({districtProfile.districtName})
                     </p>
-                    <p className="text-[11px] text-[#718096]">
+                    <p className="text-[11px] text-[#64748B]">
                       {UTILITY_PROFILE_META[usageProfile].notes}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => applyRegionalUtilityPreset(districtSlug, usageProfile)}
-                    className="text-[11px] font-semibold text-[#4169F5] hover:text-[#F28A35] hover:underline"
+                    className="text-[11px] font-semibold text-[#5146E5] hover:text-[#C05408] hover:underline"
                   >
                     Apply {districtProfile.discom.code} Preset
                   </button>
@@ -722,12 +715,12 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
 
                 <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div>
-                    <div className="flex items-center justify-between text-[12px] text-[#17233D]">
+                    <div className="flex items-center justify-between text-[12px] text-[#172033]">
                       <label htmlFor="calc-elec-units" className="inline-flex items-center gap-1 font-medium">
-                        <Zap className="h-3.5 w-3.5 text-[#F28A35]" aria-hidden="true" />
+                        <Zap className="h-3.5 w-3.5 text-[#F58A35]" aria-hidden="true" />
                         {districtProfile.discom.code} Units (kWh)
                       </label>
-                      <span className="font-mono font-semibold text-[#17233D] tabular-nums">
+                      <span className="font-mono font-semibold text-[#097B6E] tabular-nums">
                         {formatINR(electricityBill)}/mo
                       </span>
                     </div>
@@ -739,16 +732,16 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                       step={25}
                       value={electricityUnits}
                       onChange={(e) => handleUnitsChange(Number(e.target.value) || 0)}
-                      className="mt-1 w-full rounded-lg border border-[#17233D]/12 bg-white px-2.5 py-1.5 text-[12px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-[#E8EAF0] bg-[#FFFFFF] px-2.5 py-1.5 text-[12px] font-mono text-[#172033] tabular-nums focus:border-[#5146E5] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="calc-water-bill"
-                      className="flex items-center gap-1 text-[12px] font-medium text-[#17233D]"
+                      className="flex items-center gap-1 text-[12px] font-medium text-[#172033]"
                     >
-                      <Droplets className="h-3.5 w-3.5 text-[#4169F5]" aria-hidden="true" />
+                      <Droplets className="h-3.5 w-3.5 text-[#5146E5]" aria-hidden="true" />
                       {districtProfile.waterSupplier.split('/')[0].trim()} Water (₹)
                     </label>
                     <input
@@ -758,16 +751,16 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                       step={50}
                       value={waterBill}
                       onChange={(e) => setWaterBill(Math.max(0, Number(e.target.value) || 0))}
-                      className="mt-1 w-full rounded-lg border border-[#17233D]/12 bg-white px-2.5 py-1.5 text-[12px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-[#E8EAF0] bg-[#FFFFFF] px-2.5 py-1.5 text-[12px] font-mono text-[#172033] tabular-nums focus:border-[#5146E5] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="calc-gas-bill"
-                      className="flex items-center gap-1 text-[12px] font-medium text-[#17233D]"
+                      className="flex items-center gap-1 text-[12px] font-medium text-[#172033]"
                     >
-                      <Flame className="h-3.5 w-3.5 text-[#F28A35]" aria-hidden="true" />
+                      <Flame className="h-3.5 w-3.5 text-[#F58A35]" aria-hidden="true" />
                       {districtProfile.gasSupplier} (₹)
                     </label>
                     <input
@@ -777,16 +770,16 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                       step={50}
                       value={gasBill}
                       onChange={(e) => setGasBill(Math.max(0, Number(e.target.value) || 0))}
-                      className="mt-1 w-full rounded-lg border border-[#17233D]/12 bg-white px-2.5 py-1.5 text-[12px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-[#E8EAF0] bg-[#FFFFFF] px-2.5 py-1.5 text-[12px] font-mono text-[#172033] tabular-nums focus:border-[#5146E5] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="calc-wifi-bill"
-                      className="flex items-center gap-1 text-[12px] font-medium text-[#17233D]"
+                      className="flex items-center gap-1 text-[12px] font-medium text-[#172033]"
                     >
-                      <Wifi className="h-3.5 w-3.5 text-[#16B8A6]" aria-hidden="true" />
+                      <Wifi className="h-3.5 w-3.5 text-[#0DAB9A]" aria-hidden="true" />
                       Fiber Broadband &amp; Backup (₹)
                     </label>
                     <input
@@ -796,7 +789,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                       step={50}
                       value={broadbandBill}
                       onChange={(e) => setBroadbandBill(Math.max(0, Number(e.target.value) || 0))}
-                      className="mt-1 w-full rounded-lg border border-[#17233D]/12 bg-white px-2.5 py-1.5 text-[12px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:outline-none"
+                      className="mt-1 w-full rounded-lg border border-[#E8EAF0] bg-[#FFFFFF] px-2.5 py-1.5 text-[12px] font-mono text-[#172033] tabular-nums focus:border-[#5146E5] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -804,7 +797,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="calc-split-earners" className="block text-[12px] font-semibold text-[#17233D]">
+                  <label htmlFor="calc-split-earners" className="block text-[12px] font-semibold text-[#172033]">
                     Split With (Earners / Roommates)
                   </label>
                   <div className="mt-1.5 flex items-center gap-2">
@@ -812,22 +805,22 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                       type="button"
                       aria-label="Decrease split count"
                       onClick={() => setSplitCount((s) => Math.max(1, s - 1))}
-                      className="h-9 w-9 rounded-lg border border-[#17233D]/12 bg-[#F7F8FE] text-[14px] font-bold text-[#17233D] hover:bg-white"
+                      className="h-9 w-9 rounded-lg border border-[#E8EAF0] bg-[#F8FAFC] text-[14px] font-bold text-[#172033] hover:bg-[#F5F3FF] hover:text-[#5146E5]"
                     >
                       −
                     </button>
                     <div
                       id="calc-split-earners"
-                      className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#17233D]/10 bg-white px-3 text-[13px] font-semibold text-[#17233D] tabular-nums"
+                      className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#E8EAF0] bg-[#FFFFFF] px-3 text-[13px] font-semibold text-[#172033] tabular-nums"
                     >
-                      <Users className="h-3.5 w-3.5 text-[#718096]" aria-hidden="true" />
+                      <Users className="h-3.5 w-3.5 text-[#64748B]" aria-hidden="true" />
                       <span>{splitCount}</span>
                     </div>
                     <button
                       type="button"
                       aria-label="Increase split count"
                       onClick={() => setSplitCount((s) => Math.min(8, s + 1))}
-                      className="h-9 w-9 rounded-lg border border-[#17233D]/12 bg-[#F7F8FE] text-[14px] font-bold text-[#17233D] hover:bg-white"
+                      className="h-9 w-9 rounded-lg border border-[#E8EAF0] bg-[#F8FAFC] text-[14px] font-bold text-[#172033] hover:bg-[#F5F3FF] hover:text-[#5146E5]"
                     >
                       +
                     </button>
@@ -835,7 +828,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                 </div>
 
                 <div>
-                  <span className="block text-[12px] font-semibold text-[#17233D]">
+                  <span className="block text-[12px] font-semibold text-[#172033]">
                     Planned Lease Term
                   </span>
                   <div className="mt-1.5 grid grid-cols-4 gap-1.5">
@@ -846,8 +839,8 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                         onClick={() => setLeaseMonths(m)}
                         className={`rounded-lg border py-2 text-[12px] font-semibold transition-colors tabular-nums ${
                           leaseMonths === m
-                            ? 'border-transparent bg-gradient-to-r from-[#4169F5] to-[#7955E8] text-white'
-                            : 'border-[#17233D]/12 bg-[#F7F8FE] text-[#17233D] hover:bg-white'
+                            ? 'border-transparent bg-gradient-to-r from-[#5146E5] to-[#8B5CF6] text-white'
+                            : 'border-[#E8EAF0] bg-[#F8FAFC] text-[#172033] hover:bg-[#F5F3FF]'
                         }`}
                       >
                         {m}m
@@ -859,7 +852,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
             </div>
 
             {/* Right: Affordability Output + Cost Composition */}
-            <div className="flex flex-col justify-between rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4 sm:p-5 lg:col-span-6">
+            <div className="flex flex-col justify-between rounded-[14px] border border-[#E8EAF0] bg-[#F5F3FF]/70 p-4 sm:p-5 lg:col-span-6">
               <div>
                 <div className={`flex items-start gap-2.5 rounded-[12px] border p-3.5 ${statusVisual.boxClass}`}>
                   <StatusIcon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -878,13 +871,13 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
 
                 {/* Income Share Bar */}
                 <div className="mt-3.5">
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#17233D]/10">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
                     <div
                       className={`h-full transition-all duration-200 ${statusVisual.barClass}`}
                       style={{ width: `${Math.min(100, Math.max(4, rentMetrics.ratioPct))}%` }}
                     />
                   </div>
-                  <div className="mt-1 flex justify-between text-[11px] text-[#718096] tabular-nums">
+                  <div className="mt-1 flex justify-between text-[11px] text-[#64748B] tabular-nums">
                     <span>0%</span>
                     <span>30% ideal cap</span>
                     <span>50%+</span>
@@ -892,97 +885,97 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                 </div>
 
                 {/* Monthly Outflow Composition Stack */}
-                <div className="mt-4 border-t border-[#17233D]/10 pt-4">
+                <div className="mt-4 border-t border-[#E8EAF0] pt-4">
                   <div className="flex items-center justify-between text-[12px]">
-                    <span className="font-semibold text-[#17233D]">Monthly Outflow Composition</span>
-                    <span className="font-mono font-bold text-[#17233D] tabular-nums">
+                    <span className="font-semibold text-[#172033]">Monthly Outflow Composition</span>
+                    <span className="font-mono font-bold text-[#172033] tabular-nums">
                       {formatINR(rentMetrics.totalMonthlyOutflow)}/mo
                     </span>
                   </div>
-                  <div className="mt-2 flex h-3 w-full overflow-hidden rounded-lg bg-[#17233D]/10">
+                  <div className="mt-2 flex h-3 w-full overflow-hidden rounded-lg bg-[#E2E8F0]">
                     <div
-                      className="bg-[#4169F5]"
+                      className="bg-[#5146E5]"
                       style={{ width: `${rentMetrics.rentPct}%` }}
                       title={`Base Rent: ${formatINR(monthlyRentInput)}`}
                     />
                     <div
-                      className="bg-[#7955E8]"
+                      className="bg-[#8B5CF6]"
                       style={{ width: `${rentMetrics.maintPct}%` }}
                       title={`Maintenance: ${formatINR(maintenanceInput)}`}
                     />
                     <div
-                      className="bg-[#16B8A6]"
+                      className="bg-[#0DAB9A]"
                       style={{ width: `${rentMetrics.utilPct}%` }}
                       title={`Odisha Utilities: ${formatINR(rentMetrics.totalRegionalUtilities)}`}
                     />
                   </div>
-                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#718096] tabular-nums">
+                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#64748B] tabular-nums">
                     <span>
-                      <strong className="text-[#4169F5]">■</strong> Rent {formatINR(monthlyRentInput)}
+                      <strong className="text-[#5146E5]">■</strong> Rent {formatINR(monthlyRentInput)}
                     </span>
                     <span>
-                      <strong className="text-[#7955E8]">■</strong> Maint. {formatINR(maintenanceInput)}
+                      <strong className="text-[#8B5CF6]">■</strong> Maint. {formatINR(maintenanceInput)}
                     </span>
                     <span>
-                      <strong className="text-[#16B8A6]">■</strong> Utilities{' '}
+                      <strong className="text-[#0DAB9A]">■</strong> Utilities{' '}
                       {formatINR(rentMetrics.totalRegionalUtilities)}
                     </span>
                   </div>
                 </div>
 
                 {/* Key Output Numbers */}
-                <dl className="mt-4 grid grid-cols-2 gap-3.5 border-t border-[#17233D]/10 pt-4">
-                  <div>
-                    <dt className="text-[11px] text-[#718096]">
+                <dl className="mt-4 grid grid-cols-2 gap-3.5 border-t border-[#E8EAF0] pt-4">
+                  <div className="rounded-xl border border-[#E8EAF0] bg-[#FFFFFF] p-3">
+                    <dt className="text-[11px] text-[#64748B]">
                       {rentMetrics.safeSplit > 1 ? 'Your Monthly Share' : 'All-In Monthly Cost'}
                     </dt>
-                    <dd className="mt-0.5 font-mono text-[20px] font-extrabold text-[#4169F5] tabular-nums">
+                    <dd className="mt-0.5 font-mono text-[20px] font-extrabold text-[#097B6E] tabular-nums">
                       {formatINR(Math.round(rentMetrics.perPersonMonthly))}
                     </dd>
                     {rentMetrics.safeSplit > 1 && (
-                      <p className="text-[11px] text-[#718096] tabular-nums">
+                      <p className="text-[11px] text-[#64748B] tabular-nums">
                         Unit total: {formatINR(rentMetrics.totalMonthlyOutflow)}/mo
                       </p>
                     )}
                   </div>
 
-                  <div>
-                    <dt className="text-[11px] text-[#718096]">
+                  <div className="rounded-xl border border-[#E8EAF0] bg-[#FFFFFF] p-3">
+                    <dt className="text-[11px] text-[#64748B]">
                       {rentMetrics.safeSplit > 1 ? 'Your Move-In Cash' : 'Move-In Cash Needed'}
                     </dt>
-                    <dd className="mt-0.5 font-mono text-[20px] font-extrabold text-[#17233D] tabular-nums">
+                    <dd className="mt-0.5 font-mono text-[20px] font-extrabold text-[#172033] tabular-nums">
                       {formatINR(Math.round(rentMetrics.moveInPerPerson))}
                     </dd>
-                    <p className="text-[11px] text-[#718096] tabular-nums">
+                    <p className="text-[11px] text-[#64748B] tabular-nums">
                       Includes {formatINR(depositInput)} deposit
                     </p>
                   </div>
 
-                  <div>
-                    <dt className="text-[11px] text-[#718096]">{leaseMonths}-Month Total Outflow</dt>
-                    <dd className="mt-0.5 font-mono text-[14px] font-bold text-[#17233D] tabular-nums">
+                  <div className="px-1">
+                    <dt className="text-[11px] text-[#64748B]">{leaseMonths}-Month Total Outflow</dt>
+                    <dd className="mt-0.5 font-mono text-[14px] font-bold text-[#172033] tabular-nums">
                       {formatINR(rentMetrics.leaseNonRefundableTotal)}
                     </dd>
                   </div>
 
-                  <div>
-                    <dt className="text-[11px] text-[#718096]">Recommended Income (30%)</dt>
-                    <dd className="mt-0.5 font-mono text-[14px] font-bold text-[#17233D] tabular-nums">
+                  <div className="px-1">
+                    <dt className="text-[11px] text-[#64748B]">Recommended Income (30%)</dt>
+                    <dd className="mt-0.5 font-mono text-[14px] font-bold text-[#172033] tabular-nums">
                       {formatINR(rentMetrics.recommendedIncome)}/mo
                     </dd>
                   </div>
                 </dl>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#17233D]/10 pt-3 text-[12px] text-[#718096] tabular-nums">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E8EAF0] pt-3 text-[12px] text-[#64748B] tabular-nums">
                 <span>
                   {districtProfile.districtName} 2 BHK avg benchmark:{' '}
-                  <strong className="font-mono text-[#17233D]">
+                  <strong className="font-mono text-[#172033]">
                     {formatINR(districtProfile.typical2BhkRent)}/mo
                   </strong>
                 </span>
                 {rentMetrics.rentPerSqFt !== null && (
-                  <span className="font-mono font-semibold text-[#4169F5]">
+                  <span className="font-mono font-semibold text-[#097B6E]">
                     ₹{rentMetrics.rentPerSqFt.toFixed(1)} / {property?.areaUnit || 'sq ft'}
                   </span>
                 )}
@@ -997,10 +990,10 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
             <div className="space-y-4 lg:col-span-6">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <label htmlFor="emi-prop-price" className="text-[12px] font-semibold text-[#17233D]">
+                  <label htmlFor="emi-prop-price" className="text-[12px] font-semibold text-[#172033]">
                     Property Value / Purchase Price (₹)
                   </label>
-                  <span className="font-mono text-[12px] font-bold text-[#4169F5] tabular-nums">
+                  <span className="font-mono text-[12px] font-bold text-[#5146E5] tabular-nums">
                     {formatCompactINR(purchasePrice)}
                   </span>
                 </div>
@@ -1011,7 +1004,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                   step={100000}
                   value={purchasePrice}
                   onChange={(e) => setPurchasePrice(Math.max(200000, Number(e.target.value) || 0))}
-                  className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                  className={lightInputClass}
                 />
                 <input
                   type="range"
@@ -1021,16 +1014,16 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                   step={100000}
                   value={Math.min(30000000, Math.max(1000000, purchasePrice))}
                   onChange={(e) => setPurchasePrice(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#4169F5]"
+                  className="mt-2 w-full accent-[#5146E5]"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[12px] font-semibold text-[#17233D]">
+                  <span className="text-[12px] font-semibold text-[#172033]">
                     Down Payment ({downPaymentPct}% · {formatCompactINR(emiMetrics.downPaymentAmount)})
                   </span>
-                  <span className="font-mono text-[12px] font-semibold text-[#718096] tabular-nums">
+                  <span className="font-mono text-[12px] font-semibold text-[#64748B] tabular-nums">
                     Loan: {formatCompactINR(emiMetrics.loanAmount)}
                   </span>
                 </div>
@@ -1042,8 +1035,8 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                       onClick={() => setDownPaymentPct(pct)}
                       className={`rounded-lg border py-2 text-[12px] font-semibold transition-colors tabular-nums ${
                         downPaymentPct === pct
-                          ? 'border-transparent bg-gradient-to-r from-[#4169F5] to-[#7955E8] text-white'
-                          : 'border-[#17233D]/12 bg-[#F7F8FE] text-[#17233D] hover:bg-white'
+                          ? 'border-transparent bg-gradient-to-r from-[#5146E5] to-[#8B5CF6] text-white'
+                          : 'border-[#E8EAF0] bg-[#F8FAFC] text-[#172033] hover:bg-[#F5F3FF]'
                       }`}
                     >
                       {pct}%
@@ -1055,10 +1048,10 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <div className="flex items-center justify-between">
-                    <label htmlFor="emi-rate" className="text-[12px] font-semibold text-[#17233D]">
+                    <label htmlFor="emi-rate" className="text-[12px] font-semibold text-[#172033]">
                       Interest Rate (% p.a.)
                     </label>
-                    <span className="font-mono text-[12px] font-bold text-[#4169F5] tabular-nums">
+                    <span className="font-mono text-[12px] font-bold text-[#097B6E] tabular-nums">
                       {interestRatePct.toFixed(2)}%
                     </span>
                   </div>
@@ -1072,7 +1065,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                     onChange={(e) =>
                       setInterestRatePct(Math.min(18, Math.max(1, Number(e.target.value) || 8.5)))
                     }
-                    className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    className={lightInputClass}
                   />
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {[
@@ -1084,7 +1077,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                         key={preset.label}
                         type="button"
                         onClick={() => setInterestRatePct(preset.val)}
-                        className="rounded border border-[#17233D]/12 bg-white px-2 py-0.5 text-[11px] font-mono text-[#718096] hover:border-[#4169F5] hover:text-[#4169F5]"
+                        className="rounded border border-[#E8EAF0] bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-mono text-[#64748B] hover:border-[#5146E5] hover:text-[#5146E5]"
                       >
                         {preset.label}
                       </button>
@@ -1093,7 +1086,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                 </div>
 
                 <div>
-                  <span className="block text-[12px] font-semibold text-[#17233D]">
+                  <span className="block text-[12px] font-semibold text-[#172033]">
                     Loan Tenure (Years)
                   </span>
                   <div className="mt-1.5 grid grid-cols-5 gap-1">
@@ -1104,8 +1097,8 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                         onClick={() => setTenureYears(yr)}
                         className={`rounded-lg border py-2 text-[12px] font-semibold transition-colors tabular-nums ${
                           tenureYears === yr
-                            ? 'border-transparent bg-gradient-to-r from-[#4169F5] to-[#7955E8] text-white'
-                            : 'border-[#17233D]/12 bg-[#F7F8FE] text-[#17233D] hover:bg-white'
+                            ? 'border-transparent bg-gradient-to-r from-[#5146E5] to-[#8B5CF6] text-white'
+                            : 'border-[#E8EAF0] bg-[#F8FAFC] text-[#172033] hover:bg-[#F5F3FF]'
                         }`}
                       >
                         {yr}y
@@ -1116,20 +1109,20 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
               </div>
 
               {/* Odisha Stamp Duty & Ownership Upfront Cash */}
-              <div className="rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4">
+              <div className="rounded-[14px] border border-[#E8EAF0] bg-[#F8FAFC] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
-                    <Landmark className="h-4 w-4 text-[#4169F5]" aria-hidden="true" />
-                    <span className="text-[12px] font-bold text-[#17233D]">
+                    <Landmark className="h-4 w-4 text-[#5146E5]" aria-hidden="true" />
+                    <span className="text-[12px] font-bold text-[#172033]">
                       Odisha Stamp Duty &amp; Registration Reference
                     </span>
                   </div>
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-medium text-[#17233D]">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-medium text-[#64748B] hover:text-[#172033]">
                     <input
                       type="checkbox"
                       checked={womenCoApplicant}
                       onChange={(e) => setWomenCoApplicant(e.target.checked)}
-                      className="h-3.5 w-3.5 rounded border-[#17233D]/25 accent-[#4169F5]"
+                      className="h-3.5 w-3.5 rounded border-[#CBD5E1] bg-[#FFFFFF] accent-[#0DAB9A]"
                     />
                     Woman buyer (4% stamp duty)
                   </label>
@@ -1137,22 +1130,22 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
 
                 <dl className="mt-3 grid grid-cols-3 gap-2 text-[12px] tabular-nums">
                   <div>
-                    <dt className="text-[#718096]">
+                    <dt className="text-[#64748B]">
                       Stamp + Reg ({Math.round((emiMetrics.stampDutyRate + 0.02) * 100)}%)
                     </dt>
-                    <dd className="mt-0.5 font-mono font-bold text-[#17233D]">
+                    <dd className="mt-0.5 font-mono font-bold text-[#172033]">
                       {formatCompactINR(emiMetrics.odishaStampAndReg)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#718096]">Down Payment</dt>
-                    <dd className="mt-0.5 font-mono font-bold text-[#17233D]">
+                    <dt className="text-[#64748B]">Down Payment</dt>
+                    <dd className="mt-0.5 font-mono font-bold text-[#172033]">
                       {formatCompactINR(emiMetrics.downPaymentAmount)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#718096]">Total Buy Cash</dt>
-                    <dd className="mt-0.5 font-mono font-bold text-[#4169F5]">
+                    <dt className="text-[#64748B]">Total Buy Cash</dt>
+                    <dd className="mt-0.5 font-mono font-bold text-[#097B6E]">
                       {formatCompactINR(emiMetrics.totalUpfrontPurchaseCash)}
                     </dd>
                   </div>
@@ -1161,25 +1154,25 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
             </div>
 
             {/* Right: EMI Breakdown, Rent Comparison & Amortization Table */}
-            <div className="flex flex-col justify-between rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4 sm:p-5 lg:col-span-6">
+            <div className="flex flex-col justify-between rounded-[14px] border border-[#DCE7FA] bg-[#F0F6FF]/80 p-4 sm:p-5 lg:col-span-6">
               <div>
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-[12px] border border-[#17233D]/10 bg-white p-3.5">
-                    <p className="text-[11px] text-[#718096]">Monthly Loan EMI</p>
-                    <p className="mt-1 font-mono text-[20px] font-extrabold text-[#17233D] tabular-nums">
+                  <div className="rounded-[12px] border border-[#E8EAF0] bg-[#FFFFFF] p-3.5">
+                    <p className="text-[11px] text-[#64748B]">Monthly Loan EMI</p>
+                    <p className="mt-1 font-mono text-[20px] font-extrabold text-[#172033] tabular-nums">
                       {formatINR(Math.round(emiMetrics.emi))}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#718096] tabular-nums">
+                    <p className="mt-0.5 text-[11px] text-[#64748B] tabular-nums">
                       For {tenureYears} yrs at {interestRatePct}%
                     </p>
                   </div>
 
-                  <div className="rounded-[12px] border border-[#16B8A6]/30 bg-white p-3.5">
-                    <p className="text-[11px] text-[#718096]">EMI + Odisha Utilities</p>
-                    <p className="mt-1 font-mono text-[20px] font-extrabold text-[#0F9687] tabular-nums">
+                  <div className="rounded-[12px] border border-[#0DAB9A]/30 bg-[#FFFFFF] p-3.5">
+                    <p className="text-[11px] text-[#64748B]">EMI + Odisha Utilities</p>
+                    <p className="mt-1 font-mono text-[20px] font-extrabold text-[#097B6E] tabular-nums">
                       {formatINR(Math.round(emiMetrics.totalOwnerMonthly))}
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#718096] tabular-nums">
+                    <p className="mt-0.5 text-[11px] text-[#64748B] tabular-nums">
                       FOIR share: {emiMetrics.foirRatioPct.toFixed(1)}% of income
                     </p>
                   </div>
@@ -1188,42 +1181,42 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                 {/* Principal vs Interest Share Bar */}
                 <div className="mt-4">
                   <div className="flex items-center justify-between text-[12px] tabular-nums">
-                    <span className="font-semibold text-[#17233D]">
+                    <span className="font-semibold text-[#172033]">
                       Principal vs. Total Interest ({tenureYears} yrs)
                     </span>
-                    <span className="font-mono font-semibold text-[#17233D]">
+                    <span className="font-mono font-semibold text-[#172033]">
                       Total: {formatCompactINR(emiMetrics.totalPayment)}
                     </span>
                   </div>
-                  <div className="mt-1.5 flex h-3 w-full overflow-hidden rounded-lg bg-[#17233D]/10">
+                  <div className="mt-1.5 flex h-3 w-full overflow-hidden rounded-lg bg-[#E2E8F0]">
                     <div
-                      className="bg-[#4169F5]"
+                      className="bg-[#5146E5]"
                       style={{ width: `${Math.max(5, 100 - emiMetrics.interestSharePct)}%` }}
                     />
                     <div
-                      className="bg-[#F28A35]"
+                      className="bg-[#F58A35]"
                       style={{ width: `${Math.max(5, emiMetrics.interestSharePct)}%` }}
                     />
                   </div>
-                  <div className="mt-1.5 flex justify-between text-[11px] text-[#718096] tabular-nums">
+                  <div className="mt-1.5 flex justify-between text-[11px] text-[#64748B] tabular-nums">
                     <span>
-                      <strong className="text-[#4169F5]">■</strong> Principal{' '}
+                      <strong className="text-[#5146E5]">■</strong> Principal{' '}
                       {formatCompactINR(emiMetrics.loanAmount)}
                     </span>
                     <span>
-                      <strong className="text-[#F28A35]">■</strong> Total Interest{' '}
+                      <strong className="text-[#F58A35]">■</strong> Total Interest{' '}
                       {formatCompactINR(emiMetrics.totalInterest)} ({emiMetrics.interestSharePct.toFixed(0)}%)
                     </span>
                   </div>
                 </div>
 
                 {/* Rent vs EMI Monthly Cashflow Comparison */}
-                <div className="mt-4 rounded-[12px] border border-[#17233D]/10 bg-white p-3.5 text-[12px]">
-                  <div className="flex items-center justify-between font-semibold text-[#17233D]">
+                <div className="mt-4 rounded-[12px] border border-[#E8EAF0] bg-[#FFFFFF] p-3.5 text-[12px]">
+                  <div className="flex items-center justify-between font-semibold text-[#172033]">
                     <span>Rent vs. Buy Monthly Comparison ({districtProfile.districtName})</span>
                     <span
                       className={`font-mono font-bold tabular-nums ${
-                        emiMetrics.monthlyEmiDeltaVsRent > 0 ? 'text-[#F28A35]' : 'text-[#0F9687]'
+                        emiMetrics.monthlyEmiDeltaVsRent > 0 ? 'text-[#C05408]' : 'text-[#097B6E]'
                       }`}
                     >
                       {emiMetrics.monthlyEmiDeltaVsRent >= 0
@@ -1231,13 +1224,13 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                         : `EMI saves ${formatINR(Math.abs(Math.round(emiMetrics.monthlyEmiDeltaVsRent)))}/mo`}
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] text-[#718096] tabular-nums">
+                  <p className="mt-1 text-[11px] text-[#64748B] tabular-nums">
                     Renting all-in costs{' '}
-                    <strong className="text-[#17233D]">
+                    <strong className="text-[#172033]">
                       {formatINR(Math.round(rentMetrics.totalMonthlyOutflow))}/mo
                     </strong>{' '}
                     vs. owning on EMI + same Odisha utilities at{' '}
-                    <strong className="text-[#17233D]">
+                    <strong className="text-[#172033]">
                       {formatINR(Math.round(emiMetrics.totalOwnerMonthly))}/mo
                     </strong>
                     .
@@ -1246,29 +1239,29 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
 
                 {/* Amortization Milestone Table */}
                 {emiMetrics.milestones.length > 0 && (
-                  <div className="mt-4 overflow-x-auto">
+                  <div className="mt-4 overflow-x-auto rounded-xl border border-[#E8EAF0] bg-[#FFFFFF] p-3">
                     <table className="w-full text-left text-[12px] tabular-nums">
                       <thead>
-                        <tr className="border-b border-[#17233D]/10 text-[11px] text-[#718096]">
+                        <tr className="border-b border-[#E8EAF0] text-[11px] text-[#64748B]">
                           <th className="py-1.5 pr-3">Milestone</th>
                           <th className="py-1.5 pr-3">Principal Paid</th>
                           <th className="py-1.5 pr-3">Interest Paid</th>
                           <th className="py-1.5 text-right">Loan Balance</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#17233D]/8 font-mono text-[11px]">
+                      <tbody className="divide-y divide-[#E8EAF0] font-mono text-[11px]">
                         {emiMetrics.milestones.map((m) => (
                           <tr key={m.year}>
-                            <td className="py-1.5 pr-3 font-sans font-semibold text-[#17233D]">
+                            <td className="py-1.5 pr-3 font-sans font-semibold text-[#172033]">
                               Year {m.year}
                             </td>
-                            <td className="py-1.5 pr-3 text-[#4169F5]">
+                            <td className="py-1.5 pr-3 text-[#097B6E] font-semibold">
                               {formatCompactINR(m.principalPaid)}
                             </td>
-                            <td className="py-1.5 pr-3 text-[#C26216]">
+                            <td className="py-1.5 pr-3 text-[#C05408] font-semibold">
                               {formatCompactINR(m.interestPaid)}
                             </td>
-                            <td className="py-1.5 text-right font-semibold text-[#17233D]">
+                            <td className="py-1.5 text-right font-semibold text-[#172033]">
                               {formatCompactINR(m.closingBalance)}
                             </td>
                           </tr>
@@ -1288,10 +1281,10 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
             <div className="space-y-4 lg:col-span-6">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <label htmlFor="yield-prop-val" className="text-[12px] font-semibold text-[#17233D]">
+                  <label htmlFor="yield-prop-val" className="text-[12px] font-semibold text-[#172033]">
                     Property Market Value (₹)
                   </label>
-                  <span className="font-mono text-[12px] font-bold text-[#4169F5] tabular-nums">
+                  <span className="font-mono text-[12px] font-bold text-[#5146E5] tabular-nums">
                     {formatCompactINR(purchasePrice)}
                   </span>
                 </div>
@@ -1302,7 +1295,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                   step={100000}
                   value={purchasePrice}
                   onChange={(e) => setPurchasePrice(Math.max(200000, Number(e.target.value) || 0))}
-                  className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                  className={lightInputClass}
                 />
                 <input
                   type="range"
@@ -1312,13 +1305,13 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                   step={100000}
                   value={Math.min(30000000, Math.max(1000000, purchasePrice))}
                   onChange={(e) => setPurchasePrice(Number(e.target.value))}
-                  className="mt-2 w-full accent-[#4169F5]"
+                  className="mt-2 w-full accent-[#5146E5]"
                 />
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="yield-rent" className="block text-[12px] font-semibold text-[#17233D]">
+                  <label htmlFor="yield-rent" className="block text-[12px] font-semibold text-[#172033]">
                     Expected Monthly Rent (₹)
                   </label>
                   <input
@@ -1328,18 +1321,18 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                     step={500}
                     value={monthlyRentInput}
                     onChange={(e) => setMonthlyRentInput(Math.max(0, Number(e.target.value) || 0))}
-                    className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    className={lightInputClass}
                   />
                 </div>
                 <div>
-                  <label htmlFor="yield-occ" className="block text-[12px] font-semibold text-[#17233D]">
+                  <label htmlFor="yield-occ" className="block text-[12px] font-semibold text-[#172033]">
                     Occupancy (Months / Year)
                   </label>
                   <select
                     id="yield-occ"
                     value={occupancyMonths}
                     onChange={(e) => setOccupancyMonths(Number(e.target.value))}
-                    className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    className={lightInputClass}
                   >
                     {[9, 10, 11, 12].map((m) => (
                       <option key={m} value={m}>
@@ -1352,7 +1345,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="yield-maint" className="block text-[12px] font-semibold text-[#17233D]">
+                  <label htmlFor="yield-maint" className="block text-[12px] font-semibold text-[#172033]">
                     Owner Society / Maint. (₹/mo)
                   </label>
                   <input
@@ -1362,11 +1355,11 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                     step={200}
                     value={maintenanceInput}
                     onChange={(e) => setMaintenanceInput(Math.max(0, Number(e.target.value) || 0))}
-                    className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    className={lightInputClass}
                   />
                 </div>
                 <div>
-                  <label htmlFor="yield-tax" className="block text-[12px] font-semibold text-[#17233D]">
+                  <label htmlFor="yield-tax" className="block text-[12px] font-semibold text-[#172033]">
                     Annual ULB Tax &amp; Repairs (₹/yr)
                   </label>
                   <input
@@ -1376,23 +1369,23 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                     step={1000}
                     value={annualTaxRepairs}
                     onChange={(e) => setAnnualTaxRepairs(Math.max(0, Number(e.target.value) || 0))}
-                    className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                    className={lightInputClass}
                   />
                 </div>
               </div>
 
-              <div className="rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4 text-[12px] text-[#718096]">
-                <div className="flex items-center gap-1.5 font-bold text-[#17233D]">
-                  <Building2 className="h-4 w-4 text-[#4169F5]" aria-hidden="true" />
+              <div className="rounded-[14px] border border-[#E8EAF0] bg-[#F8FAFC] p-4 text-[12px] text-[#64748B]">
+                <div className="flex items-center gap-1.5 font-bold text-[#172033]">
+                  <Building2 className="h-4 w-4 text-[#5146E5]" aria-hidden="true" />
                   <span>{districtProfile.districtName} Market Reference</span>
                 </div>
                 <p className="mt-1.5 leading-relaxed">
                   Indicative residential value benchmark in {districtProfile.districtName} is around{' '}
-                  <strong className="font-mono text-[#17233D]">
+                  <strong className="font-mono text-[#172033]">
                     {formatINR(districtProfile.typicalSqFtPrice)}/sq ft
                   </strong>
                   , with typical 2 BHK monthly rent around{' '}
-                  <strong className="font-mono text-[#17233D]">
+                  <strong className="font-mono text-[#172033]">
                     {formatINR(districtProfile.typical2BhkRent)}/mo
                   </strong>
                   .
@@ -1401,48 +1394,48 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
             </div>
 
             {/* Right: Landlord Yield & EMI Coverage Summary */}
-            <div className="flex flex-col justify-between rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4 sm:p-5 lg:col-span-6">
+            <div className="flex flex-col justify-between rounded-[14px] border border-[#E8EAF0] bg-[#F5F3FF]/70 p-4 sm:p-5 lg:col-span-6">
               <div>
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-[12px] border border-[#17233D]/10 bg-white p-3.5">
-                    <p className="text-[11px] text-[#718096]">Gross Rental Yield</p>
-                    <p className="mt-1 font-mono text-[20px] font-extrabold text-[#4169F5] tabular-nums">
+                  <div className="rounded-[12px] border border-[#E8EAF0] bg-[#FFFFFF] p-3.5">
+                    <p className="text-[11px] text-[#64748B]">Gross Rental Yield</p>
+                    <p className="mt-1 font-mono text-[20px] font-extrabold text-[#5146E5] tabular-nums">
                       {landlordMetrics.grossYieldPct.toFixed(2)}%
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#718096]">Before vacancy &amp; expenses</p>
+                    <p className="mt-0.5 text-[11px] text-[#64748B]">Before vacancy &amp; expenses</p>
                   </div>
 
-                  <div className="rounded-[12px] border border-[#16B8A6]/30 bg-white p-3.5">
-                    <p className="text-[11px] text-[#718096]">Net Annual Yield</p>
-                    <p className="mt-1 font-mono text-[20px] font-extrabold text-[#0F9687] tabular-nums">
+                  <div className="rounded-[12px] border border-[#0DAB9A]/30 bg-[#FFFFFF] p-3.5">
+                    <p className="text-[11px] text-[#64748B]">Net Annual Yield</p>
+                    <p className="mt-1 font-mono text-[20px] font-extrabold text-[#097B6E] tabular-nums">
                       {landlordMetrics.netYieldPct.toFixed(2)}%
                     </p>
-                    <p className="mt-0.5 text-[11px] text-[#718096]">
+                    <p className="mt-0.5 text-[11px] text-[#64748B]">
                       After {occupancyMonths}mo occupancy
                     </p>
                   </div>
                 </div>
 
-                <dl className="mt-4 grid grid-cols-2 gap-3.5 border-t border-[#17233D]/10 pt-4">
+                <dl className="mt-4 grid grid-cols-2 gap-3.5 border-t border-[#E8EAF0] pt-4">
                   <div>
-                    <dt className="text-[11px] text-[#718096]">Effective Annual Rent</dt>
-                    <dd className="mt-0.5 font-mono text-[14px] font-bold text-[#17233D] tabular-nums">
+                    <dt className="text-[11px] text-[#64748B]">Effective Annual Rent</dt>
+                    <dd className="mt-0.5 font-mono text-[14px] font-bold text-[#172033] tabular-nums">
                       {formatINR(landlordMetrics.effectiveAnnualRent)}/yr
                     </dd>
                   </div>
 
                   <div>
-                    <dt className="text-[11px] text-[#718096]">Annual Operating Expenses</dt>
-                    <dd className="mt-0.5 font-mono text-[14px] font-bold text-[#17233D] tabular-nums">
+                    <dt className="text-[11px] text-[#64748B]">Annual Operating Expenses</dt>
+                    <dd className="mt-0.5 font-mono text-[14px] font-bold text-[#172033] tabular-nums">
                       {formatINR(landlordMetrics.annualExpenses)}/yr
                     </dd>
                   </div>
 
                   <div>
-                    <dt className="text-[11px] text-[#718096]">Net Annual Cash Flow</dt>
+                    <dt className="text-[11px] text-[#64748B]">Net Annual Cash Flow</dt>
                     <dd
                       className={`mt-0.5 font-mono text-[15px] font-extrabold tabular-nums ${
-                        landlordMetrics.netAnnualIncome >= 0 ? 'text-[#4169F5]' : 'text-rose-700'
+                        landlordMetrics.netAnnualIncome >= 0 ? 'text-[#097B6E]' : 'text-rose-600'
                       }`}
                     >
                       {formatINR(landlordMetrics.netAnnualIncome)}/yr
@@ -1450,19 +1443,19 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
                   </div>
 
                   <div>
-                    <dt className="text-[11px] text-[#718096]">Rent-to-EMI Coverage</dt>
-                    <dd className="mt-0.5 font-mono text-[15px] font-extrabold text-[#17233D] tabular-nums">
+                    <dt className="text-[11px] text-[#64748B]">Rent-to-EMI Coverage</dt>
+                    <dd className="mt-0.5 font-mono text-[15px] font-extrabold text-[#172033] tabular-nums">
                       {landlordMetrics.emiCoveragePct.toFixed(0)}% of EMI
                     </dd>
-                    <p className="text-[11px] text-[#718096] tabular-nums">
+                    <p className="text-[11px] text-[#64748B] tabular-nums">
                       vs {formatINR(Math.round(emiMetrics.emi))}/mo EMI
                     </p>
                   </div>
                 </dl>
               </div>
 
-              <div className="mt-4 flex items-start gap-2 border-t border-[#17233D]/10 pt-3 text-[12px] text-[#718096]">
-                <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-[#16B8A6]" aria-hidden="true" />
+              <div className="mt-4 flex items-start gap-2 border-t border-[#E8EAF0] pt-3 text-[12px] text-[#64748B]">
+                <TrendingUp className="mt-0.5 h-4 w-4 shrink-0 text-[#0DAB9A]" aria-hidden="true" />
                 <span>
                   {property?.category === 'commercial' || usageProfile === 'commercial'
                     ? `Commercial units across ${districtProfile.districtName} and Odisha hubs typically deliver 5%–8% gross annual yields.`
@@ -1477,7 +1470,7 @@ export const OdishaAffordabilityEmiCalculator: React.FC<OdishaAffordabilityEmiCa
           </div>
         )}
 
-        <p className="mt-5 border-t border-[#17233D]/10 pt-3 text-[11px] text-[#718096] leading-relaxed">
+        <p className="mt-5 border-t border-[#E8EAF0] pt-3 text-[11px] text-[#64748B] leading-relaxed">
           Regional electricity estimates reflect OERC slab guidance for {districtProfile.discom.code} (
           {districtProfile.discom.name}); water &amp; gas figures reflect typical{' '}
           {districtProfile.districtName} municipal/ULB &amp; LPG/PNG averages. Always confirm final

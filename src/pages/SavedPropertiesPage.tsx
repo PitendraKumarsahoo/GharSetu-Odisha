@@ -46,21 +46,21 @@ export const SavedPropertiesPage: React.FC = () => {
   );
 
   return (
-    <div className="bg-[#F1F2FC]">
-      <div className="banner-coastal-navy relative overflow-hidden border-b border-white/10 text-white">
+    <div className="bg-[#FFFFFF] text-[#172033]">
+      <div className="banner-coastal-navy relative overflow-hidden border-b border-[#E8EAF0]">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6]"
+          className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#5146E5] via-[#8B5CF6] to-[#0DAB9A]"
         />
         <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-[12px] font-semibold tracking-wide text-[#16B8A6]">
+          <div className="flex items-center gap-2 text-[12px] font-bold tracking-wide text-[#097B6E]">
             <Heart className="h-3.5 w-3.5" aria-hidden="true" />
             <span>No Renter Account Required</span>
           </div>
-          <h1 className="mt-1.5 font-display text-[26px] sm:text-[30px] font-bold text-white">
+          <h1 className="mt-1.5 font-display text-[26px] sm:text-[30px] font-extrabold text-[#172033]">
             Saved Properties &amp; Recent Searches
           </h1>
-          <p className="mt-1.5 text-[13px] sm:text-[14px] text-slate-200">
+          <p className="mt-1.5 text-[13px] sm:text-[14px] text-[#64748B]">
             Saved locally in this browser. Availability updates reflect live owner status from the
             database.
           </p>
@@ -71,7 +71,9 @@ export const SavedPropertiesPage: React.FC = () => {
         {/* Recent Searches */}
         <section>
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-[20px] font-bold text-[#17233D]">Recent Searches</h2>
+            <h2 className="font-display text-[20px] sm:text-[23px] font-bold text-[#172033]">
+              Recent Searches
+            </h2>
             {recentSearches.length > 0 && (
               <button
                 type="button"
@@ -79,7 +81,7 @@ export const SavedPropertiesPage: React.FC = () => {
                   clearRecentSearches();
                   setRecentSearches([]);
                 }}
-                className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#718096] hover:text-red-700"
+                className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#64748B] hover:text-rose-600"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Clear history
@@ -93,21 +95,21 @@ export const SavedPropertiesPage: React.FC = () => {
                 <Link
                   key={entry.id}
                   to={entry.url}
-                  className="surface-architectural inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[12px] font-semibold text-[#17233D] hover:border-[#4169F5] hover:text-[#4169F5] transition-colors"
+                  className="surface-architectural inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-[12px] font-semibold text-[#172033] hover:border-[#5146E5] hover:bg-[#F5F3FF] hover:text-[#5146E5] transition-colors"
                 >
-                  <Clock className="h-3.5 w-3.5 text-[#16B8A6]" />
+                  <Clock className="h-3.5 w-3.5 text-[#0DAB9A]" />
                   {entry.label}
                 </Link>
               ))}
             </div>
           ) : (
-            <p className="mt-2 text-[13px] text-[#718096]">No recent searches recorded yet.</p>
+            <p className="mt-2 text-[13px] text-[#64748B]">No recent searches recorded yet.</p>
           )}
         </section>
 
         {/* Saved Properties */}
         <section>
-          <h2 className="font-display text-[20px] font-bold text-[#17233D]">
+          <h2 className="font-display text-[20px] sm:text-[23px] font-bold text-[#172033]">
             Saved Rentals ({savedProperties.length})
           </h2>
 
