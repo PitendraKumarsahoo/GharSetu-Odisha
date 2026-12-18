@@ -11,7 +11,6 @@ import {
   MapPin,
   ShieldAlert,
   ShieldCheck,
-  Store,
   Users,
 } from 'lucide-react';
 import {
@@ -39,10 +38,10 @@ import {
 import { PropertyCard } from '../components/PropertyCard';
 import ownerCtaImg from '../assets/images/owner_cta_home_1796042323425.jpg';
 import coastalCityImg from '../assets/images/odisha_coastal_city_1796042323087.jpg';
-import interiorRoomImg from '../assets/images/odisha_interior_room_1796042323969.jpg';
+import pgBedroomImg from '../assets/images/odisha_pg_bedroom_1797575034441.jpg';
+import duplexExteriorImg from '../assets/images/odisha_duplex_exterior_1797575033564.jpg';
 import furnishedAptImg from '../assets/images/odisha_furnished_apartment_1797010039160.jpg';
-import commercialHubImg from '../assets/images/odisha_commercial_hub_1797010038399.jpg';
-import duskResidencesImg from '../assets/images/odisha_dusk_residences_1797010038079.jpg';
+import officePlazaImg from '../assets/images/odisha_office_plaza_1797575033889.jpg';
 
 interface DestinationHub {
   title: string;
@@ -257,8 +256,8 @@ export const HomePage: React.FC = () => {
         count: countMatches((p) =>
           ['Independent House', 'Villa', 'Duplex', 'Portion of House'].includes(p.propertyType)
         ),
-        image: duskResidencesImg,
-        alt: 'Contemporary independent homes and residential villas in Odisha at dusk',
+        image: duplexExteriorImg,
+        alt: 'Contemporary Indian independent duplex house with courtyard garden in Odisha',
       },
       {
         label: 'Flats & Furnished Apartments',
@@ -275,8 +274,8 @@ export const HomePage: React.FC = () => {
         subtitle: 'High-visibility storefronts, offices & godowns',
         to: '/odisha-rentals?category=commercial',
         count: countMatches((p) => p.category === 'commercial'),
-        image: commercialHubImg,
-        alt: 'Modern commercial retail storefront and glass-facade office building in Odisha',
+        image: officePlazaImg,
+        alt: 'Modern glass-facade commercial retail storefront and office plaza in Odisha',
       },
     ];
   }, [availableListings]);
@@ -329,8 +328,8 @@ export const HomePage: React.FC = () => {
   }, [availableListings]);
 
   return (
-    <div>
-      {/* 1. Hero + Tabbed Search + Architectural Visual */}
+    <div className="bg-[#F1F2FC]">
+      {/* 1. Dark Navy Hero + Tabbed Search Dock */}
       <HeroSearch
         totalActiveListings={availableListings.length}
         activeDistrictsCount={activeDistrictsCount}
@@ -340,23 +339,23 @@ export const HomePage: React.FC = () => {
       />
 
       {/* 2. Interactive 30-District Map + Selected District Panel */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">
+            <p className="text-[12px] font-semibold tracking-wide text-[#4169F5]">
               Statewide Administrative Geography
             </p>
-            <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#071E36] sm:text-3xl">
+            <h2 className="mt-1 font-display text-[20px] sm:text-[23px] font-bold tracking-tight text-[#17233D]">
               Explore Odisha by Location
             </h2>
-            <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
+            <p className="mt-1.5 max-w-2xl text-[13px] sm:text-[14px] text-[#718096]">
               Select any district on the map to zoom in, switch between property counts and average
               rent heatmaps, and inspect its official blocks and live listings.
             </p>
           </div>
           <Link
             to="/districts"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F3D6E] hover:text-[#EA580C] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#4169F5] hover:text-[#7955E8] transition-colors whitespace-nowrap"
           >
             <span>View full 30-district directory</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -403,23 +402,23 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 3. What Are You Looking For? — Photorealistic Property Categories Showcase */}
-      <section className="border-y border-[#E5DFD3] bg-[#FDFCF9]">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section className="border-y border-[#17233D]/8 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">
+              <p className="text-[12px] font-semibold tracking-wide text-[#16B8A6]">
                 Curated Rental Formats
               </p>
-              <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#071E36] sm:text-3xl">
+              <h2 className="mt-1 font-display text-[20px] sm:text-[23px] font-bold tracking-tight text-[#17233D]">
                 What are you looking for?
               </h2>
-              <p className="mt-1.5 text-sm text-slate-600">
+              <p className="mt-1.5 text-[13px] sm:text-[14px] text-[#718096]">
                 Browse residential homes, apartments, student rooms, PGs, and commercial rentals across Odisha.
               </p>
             </div>
             <Link
               to="/odisha-rentals"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F3D6E] hover:text-[#EA580C] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#4169F5] hover:text-[#7955E8] transition-colors whitespace-nowrap"
             >
               <span>Browse all filters</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -432,7 +431,7 @@ export const HomePage: React.FC = () => {
               <Link
                 key={card.label}
                 to={card.to}
-                className="surface-architectural surface-architectural-hover group relative flex min-h-[240px] flex-col justify-end overflow-hidden rounded-2xl bg-[#071E36]"
+                className="surface-architectural surface-architectural-hover group relative flex min-h-[245px] flex-col justify-end overflow-hidden rounded-[16px] bg-[#101B35]"
               >
                 <img
                   src={card.image}
@@ -441,47 +440,47 @@ export const HomePage: React.FC = () => {
                   referrerPolicy="no-referrer"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06182B]/92 via-[#06182B]/45 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101B35]/94 via-[#101B35]/45 to-transparent" />
                 <div className="relative p-5 sm:p-6 text-white">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-[#5EEAD4] tabular-nums">
+                    <span className="font-mono text-[12px] font-semibold text-[#16B8A6] tabular-nums">
                       {card.count > 0 ? `${card.count} Live Listings` : 'Explore Category'}
                     </span>
                     <ArrowRight
-                      className="h-4 w-4 text-white/80 transition-transform group-hover:translate-x-1 group-hover:text-[#D4A85F]"
+                      className="h-4 w-4 text-white/80 transition-transform group-hover:translate-x-1 group-hover:text-[#F28A35]"
                       aria-hidden="true"
                     />
                   </div>
-                  <h3 className="mt-1.5 font-display text-xl font-bold text-white">
+                  <h3 className="mt-1.5 font-display text-[17px] font-semibold text-white">
                     {card.label}
                   </h3>
-                  <p className="mt-1 text-xs text-slate-200">{card.subtitle}</p>
+                  <p className="mt-1 text-[12px] text-slate-200">{card.subtitle}</p>
                 </div>
               </Link>
             ))}
           </div>
 
-          {/* Secondary Architectural Category Tiles */}
+          {/* Secondary Category Tiles */}
           <div className="mt-5 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
             {secondaryCategoryTiles.map(({ label, subtitle, to, count, Icon }) => (
               <Link
                 key={label}
                 to={to}
-                className="group flex flex-col justify-between rounded-xl border border-[#E5DFD3] bg-[#F6F3EC]/70 p-4 transition-all hover:-translate-y-0.5 hover:border-[#0F3D6E] hover:bg-white hover:shadow-sm"
+                className="group flex flex-col justify-between rounded-[14px] border border-[#17233D]/8 bg-[#F7F8FE] p-4 transition-all hover:-translate-y-0.5 hover:border-[#4169F5]/45 hover:bg-white hover:shadow-md"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E5DFD3] bg-white text-[#0F3D6E] group-hover:border-[#0F3D6E] group-hover:bg-[#0F3D6E] group-hover:text-white transition-colors">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#4169F5]/15 bg-white text-[#4169F5] group-hover:bg-gradient-to-br group-hover:from-[#4169F5] group-hover:to-[#7955E8] group-hover:text-white transition-all">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <span className="font-mono text-xs font-bold text-[#0F766E] tabular-nums">
+                  <span className="font-mono text-[11px] font-bold text-[#16B8A6] tabular-nums">
                     {count > 0 ? `${count} live` : 'Explore'}
                   </span>
                 </div>
                 <div className="mt-4">
-                  <p className="font-display text-sm font-bold text-slate-900 group-hover:text-[#0F3D6E]">
+                  <p className="font-display text-[15px] font-semibold text-[#17233D] group-hover:text-[#4169F5]">
                     {label}
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>
+                  <p className="mt-0.5 text-[12px] text-[#718096]">{subtitle}</p>
                 </div>
               </Link>
             ))}
@@ -490,24 +489,24 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 4. Homes You Can Move Into — Live Properties */}
-      <section id="live-listings-feed" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section id="live-listings-feed" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">
+            <p className="text-[12px] font-semibold tracking-wide text-[#4169F5]">
               {mapFilteredDistrict
                 ? `Filtered by Map Selection · ${
                     selectedBlock ? `${selectedBlock.name} Block, ` : ''
                   }${mapFilteredDistrict.name} District`
                 : 'Live Database Listings'}
             </p>
-            <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#071E36] sm:text-3xl">
+            <h2 className="mt-1 font-display text-[20px] sm:text-[23px] font-bold tracking-tight text-[#17233D]">
               {mapFilteredDistrict
                 ? `Rentals in ${
                     selectedBlock ? `${selectedBlock.name}, ` : ''
                   }${mapFilteredDistrict.name}`
                 : 'Homes you can move into'}
             </h2>
-            <p className="mt-1.5 text-sm text-slate-600">
+            <p className="mt-1.5 text-[13px] sm:text-[14px] text-[#718096]">
               {loading
                 ? 'Loading active listings from database...'
                 : displayedListings.length > 0
@@ -534,7 +533,7 @@ export const HomePage: React.FC = () => {
                   setMapFilteredDistrictSlug(null);
                   setMapFilteredBlockSlug(null);
                 }}
-                className="rounded-lg border border-[#D8D0C1] bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-[#0F3D6E] hover:text-[#0F3D6E] transition-colors whitespace-nowrap"
+                className="rounded-xl border border-[#17233D]/12 bg-white px-3.5 py-2 text-[12px] font-semibold text-[#17233D] hover:border-[#4169F5] hover:text-[#4169F5] transition-colors whitespace-nowrap"
               >
                 Show all Odisha ({availableListings.length})
               </button>
@@ -548,7 +547,7 @@ export const HomePage: React.FC = () => {
                       : `/odisha/${mapFilteredDistrict.slug}`
                     : '/odisha-rentals'
                 }
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F3D6E] hover:text-[#EA580C] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#4169F5] hover:text-[#7955E8] transition-colors whitespace-nowrap"
               >
                 <span>
                   {mapFilteredDistrict
@@ -562,7 +561,7 @@ export const HomePage: React.FC = () => {
         </div>
 
         {error && (
-          <div className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-[13px] text-red-800">
             {error}
           </div>
         )}
@@ -572,31 +571,28 @@ export const HomePage: React.FC = () => {
             <ListingGridSkeleton count={3} />
           </div>
         ) : displayedListings.length > 0 ? (
-          <>
-            {/* Mobile horizontal swipe carousel + Desktop 3-col grid */}
-            <div className="mt-7 flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory no-scrollbar md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-3">
-              {displayedListings.slice(0, 6).map((property) => (
-                <div
-                  key={property.id}
-                  className="w-[84vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none"
-                >
-                  <PropertyCard
-                    property={property}
-                    onShareClick={(p) =>
-                      incrementPropertyCounter(p.id, 'sharesCount', p.sharesCount || 0, p.ownerId)
-                    }
-                  />
-                </div>
-              ))}
-            </div>
-          </>
+          <div className="mt-7 flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory no-scrollbar md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-3">
+            {displayedListings.slice(0, 6).map((property) => (
+              <div
+                key={property.id}
+                className="w-[84vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none"
+              >
+                <PropertyCard
+                  property={property}
+                  onShareClick={(p) =>
+                    incrementPropertyCounter(p.id, 'sharesCount', p.sharesCount || 0, p.ownerId)
+                  }
+                />
+              </div>
+            ))}
+          </div>
         ) : mapFilteredDistrict ? (
-          <div className="surface-architectural mt-7 rounded-2xl p-8 text-center">
-            <p className="font-display text-lg font-bold text-slate-900">
+          <div className="surface-architectural mt-7 rounded-[16px] p-8 text-center">
+            <p className="font-display text-[17px] font-bold text-[#17233D]">
               No rentals published in {selectedBlock ? `${selectedBlock.name}, ` : ''}
               {mapFilteredDistrict.name} yet
             </p>
-            <p className="mt-1.5 text-sm text-slate-600">
+            <p className="mt-1.5 text-[13px] sm:text-[14px] text-[#718096]">
               You can view all {availableListings.length} active rentals across Odisha or list your
               property in {mapFilteredDistrict.name}.
             </p>
@@ -608,13 +604,13 @@ export const HomePage: React.FC = () => {
                   setMapFilteredDistrictSlug(null);
                   setMapFilteredBlockSlug(null);
                 }}
-                className="rounded-lg bg-[#0F3D6E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#071E36] transition-colors"
+                className="btn-gradient-primary rounded-xl px-4 py-2 text-[13px] font-semibold"
               >
                 Show All Odisha Rentals
               </button>
               <Link
                 to="/owner/list-property"
-                className="rounded-lg border border-[#D8D0C1] bg-[#F6F3EC] px-4 py-2 text-xs font-semibold text-[#EA580C] hover:bg-white transition-colors"
+                className="rounded-xl border border-[#17233D]/12 bg-[#F1F2FC] px-4 py-2 text-[13px] font-semibold text-[#F28A35] hover:bg-white transition-colors"
               >
                 List Property in {mapFilteredDistrict.name}
               </Link>
@@ -631,24 +627,24 @@ export const HomePage: React.FC = () => {
           </div>
         )}
 
-        {/* Verified Owner Listings Subsection (shown only when real verified listings exist) */}
+        {/* Verified Owner Listings Subsection */}
         {verifiedListings.length > 0 && (
-          <div className="mt-14 border-t border-[#E5DFD3] pt-12">
+          <div className="mt-14 border-t border-[#17233D]/10 pt-12">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">
+                <p className="text-[12px] font-semibold tracking-wide text-[#16B8A6]">
                   Reviewed Records
                 </p>
-                <h3 className="mt-1 font-display text-xl font-extrabold text-[#071E36] sm:text-2xl">
+                <h3 className="mt-1 font-display text-[20px] sm:text-[23px] font-bold text-[#17233D]">
                   Verified owner &amp; property rentals
                 </h3>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-[13px] sm:text-[14px] text-[#718096]">
                   Listings whose owner identity or property records passed verification review.
                 </p>
               </div>
               <Link
                 to="/odisha-rentals?verified=1"
-                className="text-sm font-semibold text-[#0F3D6E] hover:text-[#EA580C] whitespace-nowrap"
+                className="text-[13px] font-semibold text-[#4169F5] hover:text-[#7955E8] whitespace-nowrap"
               >
                 View verified &rarr;
               </Link>
@@ -664,23 +660,23 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. Popular Odisha Destinations */}
-      <section className="border-y border-[#E5DFD3] bg-[#EFEAE0]/70">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section className="border-y border-[#17233D]/8 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">
+            <div className="space-y-4 lg:col-span-5">
+              <p className="text-[12px] font-semibold tracking-wide text-[#4169F5]">
                 Cities &amp; Growth Corridors
               </p>
-              <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#071E36] sm:text-3xl">
+              <h2 className="font-display text-[20px] sm:text-[23px] font-bold tracking-tight text-[#17233D]">
                 Popular rental destinations across Odisha
               </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-[13px] sm:text-[14px] text-[#718096] leading-relaxed">
                 Jump directly into Odisha&rsquo;s major urban hubs, education centers, and
                 industrial towns, or explore any of our 30 districts below.
               </p>
 
               <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="surface-architectural overflow-hidden rounded-xl">
+                <div className="surface-architectural overflow-hidden rounded-[14px]">
                   <img
                     src={coastalCityImg}
                     alt="Tree-lined residential neighborhood in coastal Odisha"
@@ -689,10 +685,10 @@ export const HomePage: React.FC = () => {
                     className="aspect-[4/3] w-full object-cover"
                   />
                 </div>
-                <div className="surface-architectural overflow-hidden rounded-xl">
+                <div className="surface-architectural overflow-hidden rounded-[14px]">
                   <img
-                    src={interiorRoomImg}
-                    alt="Bright sunlit bedroom and study space in a modern rental flat"
+                    src={pgBedroomImg}
+                    alt="Bright modern Indian bedroom and study room in a student and working professional accommodation"
                     loading="lazy"
                     referrerPolicy="no-referrer"
                     className="aspect-[4/3] w-full object-cover"
@@ -708,16 +704,18 @@ export const HomePage: React.FC = () => {
                   <Link
                     key={dest.title}
                     to={dest.to}
-                    className="surface-architectural surface-architectural-hover group flex flex-col justify-between rounded-xl p-4"
+                    className="surface-architectural surface-architectural-hover group flex flex-col justify-between rounded-[14px] p-4"
                   >
                     <div>
-                      <MapPin className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
-                      <h3 className="mt-3 font-display text-base font-bold text-slate-900 group-hover:text-[#0F3D6E]">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#F1F2FC] text-[#4169F5] group-hover:bg-[#4169F5] group-hover:text-white transition-colors">
+                        <MapPin className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <h3 className="mt-3 font-display text-[15px] font-semibold text-[#17233D] group-hover:text-[#4169F5]">
                         {dest.title}
                       </h3>
-                      <p className="mt-0.5 text-xs text-slate-500">{dest.subtitle}</p>
+                      <p className="mt-0.5 text-[11px] text-[#718096]">{dest.subtitle}</p>
                     </div>
-                    <p className="mt-4 border-t border-[#EFEAE0] pt-2.5 font-mono text-xs font-bold text-[#0F3D6E] tabular-nums">
+                    <p className="mt-4 border-t border-[#F1F2FC] pt-2.5 font-mono text-[12px] font-semibold text-[#16B8A6] tabular-nums">
                       {count > 0
                         ? `${count} active ${count === 1 ? 'listing' : 'listings'}`
                         : 'Browse area →'}
@@ -731,24 +729,24 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 6. Explore All 30 Odisha Districts Grid */}
-      <section className="border-b border-[#E5DFD3] bg-[#FDFCF9]">
+      <section className="border-b border-[#17233D]/8 bg-[#F1F2FC]">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">
+              <p className="text-[12px] font-semibold tracking-wide text-[#7955E8]">
                 Complete 30-District Index
               </p>
-              <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#071E36] sm:text-3xl">
+              <h2 className="mt-1 font-display text-[20px] sm:text-[23px] font-bold tracking-tight text-[#17233D]">
                 Explore all 30 Odisha districts
               </h2>
-              <p className="mt-1.5 text-sm text-slate-600">
+              <p className="mt-1.5 text-[13px] sm:text-[14px] text-[#718096]">
                 Drill down from any district to its official blocks, municipalities, NACs, and
                 localities.
               </p>
             </div>
             <Link
               to="/districts"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F3D6E] hover:text-[#EA580C] whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#4169F5] hover:text-[#7955E8] whitespace-nowrap"
             >
               <span>Open full directory</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -762,15 +760,19 @@ export const HomePage: React.FC = () => {
                 <Link
                   key={dist.slug}
                   to={`/odisha/${dist.slug}`}
-                  className="group rounded-xl border border-[#E5DFD3] bg-[#F6F3EC]/60 p-3.5 transition-all hover:border-[#0F3D6E] hover:bg-white hover:shadow-xs"
+                  className="group rounded-[14px] border border-[#17233D]/9 bg-white p-3.5 transition-all hover:-translate-y-0.5 hover:border-[#4169F5] hover:shadow-md"
                 >
-                  <p className="font-display text-sm font-bold text-slate-900 group-hover:text-[#0F3D6E]">
+                  <p className="font-display text-[14px] font-semibold text-[#17233D] group-hover:text-[#4169F5]">
                     {dist.name}
                   </p>
-                  <p className="mt-1 font-mono text-[11px] text-slate-600 tabular-nums">
-                    {count > 0
-                      ? `${count} ${count === 1 ? 'listing' : 'listings'}`
-                      : `${dist.blocks.length} blocks · Ready`}
+                  <p className="mt-1 font-mono text-[11px] text-[#718096] tabular-nums">
+                    {count > 0 ? (
+                      <span className="font-semibold text-[#16B8A6]">
+                        {count} {count === 1 ? 'listing' : 'listings'}
+                      </span>
+                    ) : (
+                      `${dist.blocks.length} blocks · Ready`
+                    )}
                   </p>
                 </Link>
               );
@@ -780,78 +782,78 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 7. Real Platform Coverage + Owner Acquisition Split + How It Works */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16 space-y-14">
-        {/* Real Platform Coverage Bar */}
-        <dl className="banner-coastal-navy grid grid-cols-2 gap-6 rounded-2xl border border-[#143B64] p-6 text-white shadow-[0_18px_42px_-16px_rgba(7,30,54,0.45)] sm:grid-cols-4 sm:p-8">
+      <section className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
+        {/* Deep Navy Real Platform Coverage Bar */}
+        <dl className="banner-coastal-navy grid grid-cols-2 gap-6 rounded-[18px] border border-white/10 p-6 text-white shadow-[0_20px_48px_-16px_rgba(16,27,53,0.5)] sm:grid-cols-4 sm:p-8">
           <div>
-            <dt className="text-xs font-medium text-slate-300">Official Odisha Districts</dt>
-            <dd className="mt-1 font-mono text-2xl font-extrabold text-white tabular-nums sm:text-3xl">
+            <dt className="text-[12px] font-medium text-slate-300">Official Odisha Districts</dt>
+            <dd className="mt-1 font-mono text-[26px] sm:text-[30px] font-bold text-white tabular-nums">
               {ODISHA_GEOGRAPHY_METADATA.totalDistricts}
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-slate-300">Blocks &amp; Tahasils Mapped</dt>
-            <dd className="mt-1 font-mono text-2xl font-extrabold text-white tabular-nums sm:text-3xl">
+            <dt className="text-[12px] font-medium text-slate-300">Blocks &amp; Tahasils Mapped</dt>
+            <dd className="mt-1 font-mono text-[26px] sm:text-[30px] font-bold text-white tabular-nums">
               {ODISHA_GEOGRAPHY_METADATA.totalBlocks}
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-slate-300">Active Live Rentals</dt>
-            <dd className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#5EEAD4] sm:text-3xl">
+            <dt className="text-[12px] font-medium text-slate-300">Active Live Rentals</dt>
+            <dd className="mt-1 font-mono text-[26px] sm:text-[30px] font-bold tabular-nums text-[#16B8A6]">
               {loading ? '—' : availableListings.length}
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-slate-300">Active Owners Publishing</dt>
-            <dd className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#D4A85F] sm:text-3xl">
+            <dt className="text-[12px] font-medium text-slate-300">Active Owners Publishing</dt>
+            <dd className="mt-1 font-mono text-[26px] sm:text-[30px] font-bold tabular-nums text-[#F28A35]">
               {loading ? '—' : distinctOwnersCount}
             </dd>
           </div>
         </dl>
 
         {/* Owner Acquisition Split Banner */}
-        <div className="surface-architectural grid grid-cols-1 items-stretch overflow-hidden rounded-2xl lg:grid-cols-12">
+        <div className="surface-architectural grid grid-cols-1 items-stretch overflow-hidden rounded-[18px] lg:grid-cols-12">
           <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-7">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">
+              <p className="text-[12px] font-semibold tracking-wide text-[#4169F5]">
                 For Homeowners &amp; Property Managers
               </p>
-              <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#071E36] sm:text-3xl">
+              <h2 className="mt-1.5 font-display text-[20px] sm:text-[23px] font-bold tracking-tight text-[#17233D]">
                 Have a property to rent in Odisha?
               </h2>
-              <p className="mt-3 max-w-xl text-sm text-slate-600 leading-relaxed">
+              <p className="mt-3 max-w-xl text-[13px] sm:text-[14px] text-[#718096] leading-relaxed">
                 Publish homes, rooms, flats, PGs, or commercial shops across any district, block,
                 or municipality. Stay in full control of tenant enquiries, phone privacy, and
                 real-time rented status.
               </p>
 
-              <ul className="mt-6 space-y-3 text-sm text-slate-700">
+              <ul className="mt-6 space-y-3 text-[13px] sm:text-[14px] text-[#17233D]">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16B8A6]" aria-hidden="true" />
                   <span>Guided listing builder with autosaved drafts and instant live publishing</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16B8A6]" aria-hidden="true" />
                   <span>Choose whether to display your phone number, WhatsApp, or enquiry form only</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16B8A6]" aria-hidden="true" />
                   <span>Mark listings as Rented anytime and reactivate later with history preserved</span>
                 </li>
               </ul>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-[#EFEAE0] pt-5">
+            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-[#F1F2FC] pt-5">
               <Link
                 to="/owner/list-property"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#F06418] to-[#EA580C] px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_rgba(234,88,12,0.65)] hover:from-[#EA580C] hover:to-[#C2410C] transition-all"
+                className="btn-cta-orange inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-[13px] sm:text-[14px] font-semibold"
               >
                 <span>List Your Property</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 to="/owner-policy"
-                className="text-sm font-semibold text-[#0F3D6E] hover:text-[#EA580C] hover:underline"
+                className="text-[13px] font-semibold text-[#4169F5] hover:text-[#7955E8] hover:underline"
               >
                 Read owner listing guidelines
               </Link>
@@ -872,27 +874,27 @@ export const HomePage: React.FC = () => {
         {/* How GharSetu Odisha Works */}
         <div>
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">
+            <p className="text-[12px] font-semibold tracking-wide text-[#16B8A6]">
               Simple &amp; Transparent
             </p>
-            <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-[#071E36] sm:text-3xl">
+            <h2 className="mt-1 font-display text-[20px] sm:text-[23px] font-bold tracking-tight text-[#17233D]">
               How GharSetu Odisha works
             </h2>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {HOW_IT_WORKS_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="surface-architectural rounded-2xl p-6"
+                className="surface-architectural rounded-[16px] p-6"
               >
-                <span className="font-mono text-sm font-extrabold text-[#EA580C] tabular-nums">
-                  {item.step}.
+                <span className="inline-flex rounded-lg bg-[#F1F2FC] px-2.5 py-1 font-mono text-[12px] font-bold text-[#4169F5] tabular-nums">
+                  {item.step}
                 </span>
-                <h3 className="mt-2.5 font-display text-base font-bold text-[#071E36]">
+                <h3 className="mt-3 font-display text-[16px] font-semibold text-[#17233D]">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{item.description}</p>
+                <p className="mt-1.5 text-[13px] text-[#718096] leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
@@ -900,32 +902,32 @@ export const HomePage: React.FC = () => {
 
         {/* Renter Safety + FAQ Grid */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="flex flex-col justify-between rounded-2xl border border-[#E5C99B] bg-[#FCF7EC] p-6 sm:p-8 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-[16px] border border-[#F28A35]/25 bg-white p-6 sm:p-8 shadow-sm lg:col-span-5">
             <div>
-              <div className="flex items-center gap-2.5 text-[#B45309]">
+              <div className="flex items-center gap-2 text-[#F28A35]">
                 <ShieldAlert className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <p className="text-xs font-bold uppercase tracking-wider">Rent With Confidence</p>
+                <p className="text-[12px] font-semibold tracking-wide">Rent With Confidence</p>
               </div>
-              <h2 className="mt-2 font-display text-2xl font-extrabold text-[#071E36]">
+              <h2 className="mt-2 font-display text-[20px] font-bold text-[#17233D]">
                 Stay safe before you pay
               </h2>
-              <ul className="mt-4 space-y-3 text-sm text-slate-700">
+              <ul className="mt-4 space-y-3 text-[13px] text-[#17233D]">
                 {SAFETY_GUIDELINES.slice(0, 4).map((tip, idx) => (
                   <li key={idx} className="flex items-start gap-2.5">
                     <ShieldCheck
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#0F766E]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#16B8A6]"
                       aria-hidden="true"
                     />
-                    <span className="leading-relaxed">{tip}</span>
+                    <span className="leading-relaxed text-[#718096]">{tip}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-6 border-t border-[#E5C99B]/80 pt-4">
+            <div className="mt-6 border-t border-[#F1F2FC] pt-4">
               <Link
                 to="/safety"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F3D6E] hover:text-[#EA580C] hover:underline"
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#4169F5] hover:text-[#7955E8] hover:underline"
               >
                 <span>Read complete rental safety guide</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -933,11 +935,11 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="surface-architectural rounded-2xl p-6 sm:p-8 lg:col-span-7">
-            <h2 className="font-display text-xl font-extrabold text-[#071E36] sm:text-2xl">
+          <div className="surface-architectural rounded-[16px] p-6 sm:p-8 lg:col-span-7">
+            <h2 className="font-display text-[20px] font-bold text-[#17233D]">
               Frequently Asked Questions
             </h2>
-            <div className="mt-4 divide-y divide-[#EFEAE0]">
+            <div className="mt-4 divide-y divide-[#F1F2FC]">
               {MARKETPLACE_FAQS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
@@ -946,18 +948,18 @@ export const HomePage: React.FC = () => {
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="flex w-full items-center justify-between gap-4 text-left text-sm font-semibold text-slate-900 hover:text-[#0F3D6E]"
+                      className="flex w-full items-center justify-between gap-4 text-left text-[14px] font-semibold text-[#17233D] hover:text-[#4169F5]"
                     >
                       <span>{item.question}</span>
                       <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${
-                          isOpen ? 'rotate-180' : ''
+                        className={`h-4 w-4 shrink-0 text-[#718096] transition-transform ${
+                          isOpen ? 'rotate-180 text-[#4169F5]' : ''
                         }`}
                         aria-hidden="true"
                       />
                     </button>
                     {isOpen && (
-                      <p className="mt-2 text-sm text-slate-600 leading-relaxed">{item.answer}</p>
+                      <p className="mt-2 text-[13px] text-[#718096] leading-relaxed">{item.answer}</p>
                     )}
                   </div>
                 );

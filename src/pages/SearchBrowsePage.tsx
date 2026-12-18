@@ -296,9 +296,9 @@ export const SearchBrowsePage: React.FC = () => {
     filters.category === 'commercial' ? COMMERCIAL_AMENITIES : RESIDENTIAL_AMENITIES;
 
   const filterFormContent = (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div>
-        <label htmlFor="f-query" className="block text-xs font-semibold text-slate-700">
+        <label htmlFor="f-query" className="block text-[12px] font-semibold text-[#17233D]">
           Keyword / Locality / PIN
         </label>
         <input
@@ -307,19 +307,19 @@ export const SearchBrowsePage: React.FC = () => {
           value={filters.query}
           onChange={(e) => updateQueryParam({ q: e.target.value || null })}
           placeholder="Search locality, landmark, PIN..."
-          className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0F3D6E] focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] placeholder:text-[#718096] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/15"
         />
       </div>
 
       <div>
-        <label htmlFor="f-district" className="block text-xs font-semibold text-slate-700">
+        <label htmlFor="f-district" className="block text-[12px] font-semibold text-[#17233D]">
           District
         </label>
         <select
           id="f-district"
           value={filters.districtSlug}
           onChange={(e) => handleDistrictChange(e.target.value)}
-          className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0F3D6E] focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/15"
         >
           <option value="">All 30 Odisha Districts</option>
           {ODISHA_DISTRICTS.map((d) => (
@@ -332,14 +332,14 @@ export const SearchBrowsePage: React.FC = () => {
 
       {activeDistrict && (
         <div>
-          <label htmlFor="f-block" className="block text-xs font-semibold text-slate-700">
+          <label htmlFor="f-block" className="block text-[12px] font-semibold text-[#17233D]">
             Block / Urban Local Body
           </label>
           <select
             id="f-block"
             value={filters.ulbName ? `ulb:${filters.ulbName}` : filters.blockSlug || ''}
             onChange={(e) => handleBlockChange(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0F3D6E] focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/15"
           >
             <option value="">All Blocks &amp; Towns in {activeDistrict.name}</option>
             <optgroup label="Urban Local Bodies">
@@ -361,14 +361,14 @@ export const SearchBrowsePage: React.FC = () => {
       )}
 
       <div>
-        <label htmlFor="f-category" className="block text-xs font-semibold text-slate-700">
+        <label htmlFor="f-category" className="block text-[12px] font-semibold text-[#17233D]">
           Category
         </label>
         <select
           id="f-category"
           value={filters.category}
           onChange={(e) => updateQueryParam({ category: e.target.value || null, type: null })}
-          className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0F3D6E] focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/15"
         >
           <option value="">All Categories</option>
           <option value="residential">Residential</option>
@@ -378,14 +378,14 @@ export const SearchBrowsePage: React.FC = () => {
       </div>
 
       <div>
-        <label htmlFor="f-type" className="block text-xs font-semibold text-slate-700">
+        <label htmlFor="f-type" className="block text-[12px] font-semibold text-[#17233D]">
           Property Type
         </label>
         <select
           id="f-type"
           value={filters.propertyType}
           onChange={(e) => updateQueryParam({ type: e.target.value || null })}
-          className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0F3D6E] focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/15"
         >
           <option value="">Any Property Type</option>
           {PROPERTY_TYPES.filter(
@@ -399,7 +399,7 @@ export const SearchBrowsePage: React.FC = () => {
       </div>
 
       <div>
-        <span className="block text-xs font-semibold text-slate-700">Monthly Rent (₹)</span>
+        <span className="block text-[12px] font-semibold text-[#17233D]">Monthly Rent (₹)</span>
         <div className="mt-1.5 grid grid-cols-2 gap-2">
           <input
             type="number"
@@ -408,7 +408,7 @@ export const SearchBrowsePage: React.FC = () => {
             placeholder="Min ₹"
             value={filters.minRent}
             onChange={(e) => updateQueryParam({ minRent: e.target.value || null })}
-            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm tabular-nums focus:border-[#0F3D6E] focus:outline-none"
+            className="w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-2.5 py-2 text-[13px] text-[#17233D] tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
           />
           <input
             type="number"
@@ -417,20 +417,20 @@ export const SearchBrowsePage: React.FC = () => {
             placeholder="Max ₹"
             value={filters.maxRent}
             onChange={(e) => updateQueryParam({ maxRent: e.target.value || null })}
-            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm tabular-nums focus:border-[#0F3D6E] focus:outline-none"
+            className="w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-2.5 py-2 text-[13px] text-[#17233D] tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="f-bhk" className="block text-xs font-semibold text-slate-700">
+        <label htmlFor="f-bhk" className="block text-[12px] font-semibold text-[#17233D]">
           BHK Configuration
         </label>
         <select
           id="f-bhk"
           value={filters.bhk}
           onChange={(e) => updateQueryParam({ bhk: e.target.value || null })}
-          className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0F3D6E] focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/15"
         >
           <option value="">Any BHK</option>
           {BHK_OPTIONS.map((opt) => (
@@ -442,14 +442,14 @@ export const SearchBrowsePage: React.FC = () => {
       </div>
 
       <div>
-        <label htmlFor="f-furnishing" className="block text-xs font-semibold text-slate-700">
+        <label htmlFor="f-furnishing" className="block text-[12px] font-semibold text-[#17233D]">
           Furnishing
         </label>
         <select
           id="f-furnishing"
           value={filters.furnishing}
           onChange={(e) => updateQueryParam({ furnishing: e.target.value || null })}
-          className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0F3D6E] focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/15"
         >
           <option value="">Any Furnishing</option>
           <option value="Unfurnished">Unfurnished</option>
@@ -459,14 +459,14 @@ export const SearchBrowsePage: React.FC = () => {
       </div>
 
       <div>
-        <label htmlFor="f-floor" className="block text-xs font-semibold text-slate-700">
+        <label htmlFor="f-floor" className="block text-[12px] font-semibold text-[#17233D]">
           Floor
         </label>
         <select
           id="f-floor"
           value={filters.floorGroup}
           onChange={(e) => updateQueryParam({ floor: e.target.value || null })}
-          className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0F3D6E] focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/15"
         >
           <option value="">Any Floor</option>
           <option value="ground">Ground Floor</option>
@@ -477,14 +477,14 @@ export const SearchBrowsePage: React.FC = () => {
       </div>
 
       <div>
-        <label htmlFor="f-tenant" className="block text-xs font-semibold text-slate-700">
+        <label htmlFor="f-tenant" className="block text-[12px] font-semibold text-[#17233D]">
           Tenant Preference
         </label>
         <select
           id="f-tenant"
           value={filters.tenantPreference}
           onChange={(e) => updateQueryParam({ tenant: e.target.value || null })}
-          className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0F3D6E] focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/15"
         >
           <option value="">Any Tenant</option>
           {TENANT_PREFERENCES.map((t) => (
@@ -496,14 +496,14 @@ export const SearchBrowsePage: React.FC = () => {
       </div>
 
       <div>
-        <label htmlFor="f-avail" className="block text-xs font-semibold text-slate-700">
+        <label htmlFor="f-avail" className="block text-[12px] font-semibold text-[#17233D]">
           Availability
         </label>
         <select
           id="f-avail"
           value={filters.availability}
           onChange={(e) => updateQueryParam({ avail: e.target.value })}
-          className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0F3D6E] focus:outline-none"
+          className="mt-1.5 w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/15"
         >
           <option value="available_only">Available Properties Only</option>
           <option value="available_soon">Available Soon</option>
@@ -512,15 +512,15 @@ export const SearchBrowsePage: React.FC = () => {
       </div>
 
       <div>
-        <span className="block text-xs font-semibold text-slate-700">Amenities</span>
+        <span className="block text-[12px] font-semibold text-[#17233D]">Amenities</span>
         <div className="mt-2 max-h-40 space-y-1.5 overflow-y-auto pr-1">
           {availableAmenitiesList.slice(0, 12).map((amenity) => (
-            <label key={amenity} className="flex items-center gap-2 text-xs text-slate-700">
+            <label key={amenity} className="flex items-center gap-2 text-[12px] text-[#17233D]">
               <input
                 type="checkbox"
                 checked={filters.amenities.includes(amenity)}
                 onChange={() => toggleAmenity(amenity)}
-                className="h-4 w-4 rounded border-slate-300 text-[#0F3D6E] focus:ring-[#0F3D6E]"
+                className="h-4 w-4 rounded border-[#17233D]/20 text-[#4169F5] focus:ring-[#4169F5]"
               />
               <span>{amenity}</span>
             </label>
@@ -528,12 +528,12 @@ export const SearchBrowsePage: React.FC = () => {
         </div>
       </div>
 
-      <label className="flex items-center gap-2 text-xs font-medium text-slate-800">
+      <label className="flex items-center gap-2 text-[12px] font-semibold text-[#17233D]">
         <input
           type="checkbox"
           checked={filters.verifiedOnly}
           onChange={(e) => updateQueryParam({ verified: e.target.checked ? '1' : null })}
-          className="h-4 w-4 rounded border-slate-300 text-[#0F3D6E] focus:ring-[#0F3D6E]"
+          className="h-4 w-4 rounded border-[#17233D]/20 text-[#4169F5] focus:ring-[#4169F5]"
         />
         <span>Verified owner or property only</span>
       </label>
@@ -541,7 +541,7 @@ export const SearchBrowsePage: React.FC = () => {
       <button
         type="button"
         onClick={clearAllFilters}
-        className="w-full rounded-lg border border-slate-300 bg-white py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+        className="w-full rounded-xl border border-[#17233D]/12 bg-[#F1F2FC] py-2.5 text-[12px] font-semibold text-[#17233D] hover:border-[#4169F5] hover:bg-white transition-colors"
       >
         Clear All Filters
       </button>
@@ -574,15 +574,15 @@ export const SearchBrowsePage: React.FC = () => {
   );
 
   return (
-    <div>
-      {/* Coastal Navy Location Banner Header */}
-      <div className="banner-coastal-navy relative overflow-hidden border-b border-[#143B64] text-white">
+    <div className="bg-[#F1F2FC]">
+      {/* Deep Navy Location Banner Header */}
+      <div className="banner-coastal-navy relative overflow-hidden border-b border-white/10 text-white">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#0D9488] via-[#C89B54] to-[#EA580C]"
+          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6]"
         />
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[12px] text-slate-300">
             <Link to="/" className="hover:text-white transition-colors">
               Odisha
             </Link>
@@ -604,26 +604,26 @@ export const SearchBrowsePage: React.FC = () => {
             {activeBlock && (
               <>
                 <span>/</span>
-                <span className="font-semibold text-[#5EEAD4]">{activeBlock.name} Block</span>
+                <span className="font-semibold text-[#16B8A6]">{activeBlock.name} Block</span>
               </>
             )}
           </nav>
 
           <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              <h1 className="font-display text-[26px] sm:text-[30px] font-bold tracking-tight text-white">
                 {headingTitle}
               </h1>
-              <p className="mt-1.5 max-w-3xl text-sm text-slate-200">{headingSubtitle}</p>
+              <p className="mt-1.5 max-w-3xl text-[13px] sm:text-[14px] text-slate-200">{headingSubtitle}</p>
             </div>
 
             <div className="flex items-center gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(true)}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20 lg:hidden"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-[#172747] px-4 py-2 text-[13px] font-semibold text-white hover:border-[#4169F5] lg:hidden"
               >
-                <SlidersHorizontal className="h-4 w-4 text-[#5EEAD4]" aria-hidden="true" />
+                <SlidersHorizontal className="h-4 w-4 text-[#16B8A6]" aria-hidden="true" />
                 Filters
               </button>
 
@@ -631,7 +631,7 @@ export const SearchBrowsePage: React.FC = () => {
                 aria-label="Sort listings"
                 value={filters.sort}
                 onChange={(e) => updateQueryParam({ sort: e.target.value })}
-                className="rounded-xl border border-white/20 bg-white px-3.5 py-2 text-sm font-semibold text-slate-900 focus:border-[#5EEAD4] focus:outline-none"
+                className="rounded-xl border border-white/20 bg-white px-3.5 py-2 text-[13px] font-semibold text-[#17233D] focus:border-[#4169F5] focus:outline-none"
               >
                 <option value="relevant">Sort: Recommended</option>
                 <option value="newest">Sort: Newest</option>
@@ -649,10 +649,10 @@ export const SearchBrowsePage: React.FC = () => {
                 key={chip.label}
                 type="button"
                 onClick={chip.onClick}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                className={`rounded-xl border px-3 py-1.5 text-[12px] font-semibold transition-all whitespace-nowrap shrink-0 ${
                   chip.active
-                    ? 'border-[#EA580C] bg-[#EA580C] text-white shadow-xs'
-                    : 'border-white/20 bg-white/10 text-slate-100 hover:bg-white/20'
+                    ? 'border-[#F28A35] bg-[#F28A35] text-white shadow-xs'
+                    : 'border-white/15 bg-[#172747]/80 text-slate-100 hover:border-[#4169F5] hover:bg-[#1E325B]'
                 }`}
               >
                 {chip.label}
@@ -665,15 +665,15 @@ export const SearchBrowsePage: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* District Block / ULB Explorer Strip */}
         {activeDistrict && !activeBlock && (
-          <div className="surface-architectural mb-8 rounded-2xl p-5 sm:p-6">
+          <div className="surface-architectural mb-8 rounded-[16px] p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 text-[#0D9488]" aria-hidden="true" />
-                <h2 className="font-display text-base font-extrabold text-[#071E36]">
+                <MapPin className="h-4 w-4 text-[#16B8A6]" aria-hidden="true" />
+                <h2 className="font-display text-[17px] font-bold text-[#17233D]">
                   Explore {activeDistrict.name} by Block &amp; Urban Local Body
                 </h2>
               </div>
-              <span className="text-xs font-medium text-slate-500">
+              <span className="text-[12px] font-medium text-[#718096]">
                 Subdivisions: {activeDistrict.subdivisions.join(', ')}
               </span>
             </div>
@@ -687,10 +687,10 @@ export const SearchBrowsePage: React.FC = () => {
                     onClick={() =>
                       updateQueryParam({ ulb: filters.ulbName === u.name ? null : u.name })
                     }
-                    className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`rounded-xl border px-3 py-1.5 text-[12px] font-semibold transition-all ${
                       filters.ulbName === u.name
-                        ? 'border-[#0D9488] bg-[#0D9488] text-white'
-                        : 'border-[#E5DFD3] bg-[#F6F3EC] text-slate-700 hover:border-[#0F3D6E] hover:bg-white'
+                        ? 'border-[#16B8A6] bg-[#16B8A6] text-white'
+                        : 'border-[#17233D]/10 bg-[#F7F8FE] text-[#17233D] hover:border-[#4169F5] hover:bg-white'
                     }`}
                   >
                     {u.name}
@@ -706,10 +706,10 @@ export const SearchBrowsePage: React.FC = () => {
                   <Link
                     key={block.slug}
                     to={`/odisha/${activeDistrict.slug}/${block.slug}`}
-                    className="rounded-lg border border-[#E5DFD3] bg-[#FAF8F4] px-3 py-2 text-xs transition-colors hover:border-[#0F3D6E] hover:bg-white"
+                    className="rounded-xl border border-[#17233D]/10 bg-[#F7F8FE] px-3 py-2 text-[12px] transition-colors hover:border-[#4169F5] hover:bg-white"
                   >
-                    <p className="font-semibold text-slate-900 truncate">{block.name}</p>
-                    <p className="mt-0.5 font-mono text-[11px] text-slate-500 tabular-nums">
+                    <p className="font-semibold text-[#17233D] truncate">{block.name}</p>
+                    <p className="mt-0.5 font-mono text-[11px] text-[#718096] tabular-nums">
                       {count > 0 ? `${count} active` : '0 listings'}
                     </p>
                   </Link>
@@ -721,17 +721,17 @@ export const SearchBrowsePage: React.FC = () => {
 
         {/* Known Localities in District/Block */}
         {districtLocalities.length > 0 && (
-          <div className="mb-6 flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-bold text-slate-700">Localities:</span>
+          <div className="mb-6 flex flex-wrap items-center gap-2 text-[12px]">
+            <span className="font-bold text-[#17233D]">Localities:</span>
             {districtLocalities.map((loc) => (
               <button
                 key={loc}
                 type="button"
                 onClick={() => updateQueryParam({ locality: filters.locality === loc ? null : loc })}
-                className={`rounded-lg border px-2.5 py-1 font-medium transition-colors ${
+                className={`rounded-xl border px-3 py-1 font-semibold transition-all ${
                   filters.locality === loc
-                    ? 'border-[#0F3D6E] bg-[#0F3D6E] text-white'
-                    : 'border-[#E5DFD3] bg-white text-slate-700 hover:border-[#0F3D6E]'
+                    ? 'border-[#4169F5] bg-gradient-to-r from-[#4169F5] to-[#7955E8] text-white'
+                    : 'border-[#17233D]/10 bg-white text-[#17233D] hover:border-[#4169F5]'
                 }`}
               >
                 {loc}
@@ -743,16 +743,16 @@ export const SearchBrowsePage: React.FC = () => {
         {/* Main Split: Desktop Sidebar Filters + Listing Grid */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <aside className="hidden lg:block lg:col-span-3">
-            <div className="surface-architectural sticky top-24 rounded-2xl p-5">
-              <div className="mb-4 flex items-center justify-between border-b border-[#EFEAE0] pb-3">
-                <h2 className="font-display text-base font-extrabold text-[#071E36]">
+            <div className="surface-architectural sticky top-24 rounded-[16px] p-5">
+              <div className="mb-4 flex items-center justify-between border-b border-[#F1F2FC] pb-3">
+                <h2 className="font-display text-[16px] font-bold text-[#17233D]">
                   Filter Rentals
                 </h2>
                 {hasActiveFilters && (
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="text-xs font-semibold text-[#EA580C] hover:underline"
+                    className="text-[12px] font-semibold text-[#F28A35] hover:underline"
                   >
                     Reset
                   </button>
@@ -764,8 +764,8 @@ export const SearchBrowsePage: React.FC = () => {
 
           <div className="lg:col-span-9">
             {/* Result Count Bar */}
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
-              <span className="tabular-nums font-bold text-[#071E36]">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-[13px] text-[#718096]">
+              <span className="tabular-nums font-bold text-[#17233D]">
                 {loading
                   ? 'Searching Odisha listings...'
                   : `${results.length} ${results.length === 1 ? 'rental' : 'rentals'} found${
@@ -777,7 +777,7 @@ export const SearchBrowsePage: React.FC = () => {
                 <button
                   type="button"
                   onClick={clearAllFilters}
-                  className="text-xs font-semibold text-[#0F3D6E] hover:text-[#EA580C]"
+                  className="text-[12px] font-semibold text-[#4169F5] hover:text-[#7955E8]"
                 >
                   Reset all filters
                 </button>
@@ -785,7 +785,7 @@ export const SearchBrowsePage: React.FC = () => {
             </div>
 
             {error && (
-              <div className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+              <div className="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-[13px] text-red-800">
                 {error}
               </div>
             )}
@@ -812,18 +812,18 @@ export const SearchBrowsePage: React.FC = () => {
                       type="button"
                       disabled={page <= 1}
                       onClick={() => setPage((p) => Math.max(1, p - 1))}
-                      className="rounded-lg border border-[#D8D0C1] bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#F6F3EC] disabled:opacity-40"
+                      className="rounded-xl border border-[#17233D]/12 bg-white px-4 py-2 text-[12px] font-semibold text-[#17233D] hover:border-[#4169F5] disabled:opacity-40"
                     >
                       Previous
                     </button>
-                    <span className="font-mono text-xs font-semibold text-slate-600 tabular-nums">
+                    <span className="font-mono text-[12px] font-semibold text-[#718096] tabular-nums">
                       Page {page} of {totalPages}
                     </span>
                     <button
                       type="button"
                       disabled={page >= totalPages}
                       onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                      className="rounded-lg border border-[#D8D0C1] bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-[#F6F3EC] disabled:opacity-40"
+                      className="rounded-xl border border-[#17233D]/12 bg-white px-4 py-2 text-[12px] font-semibold text-[#17233D] hover:border-[#4169F5] disabled:opacity-40"
                     >
                       Next
                     </button>
@@ -855,21 +855,21 @@ export const SearchBrowsePage: React.FC = () => {
       {/* Mobile Filter Bottom Sheet / Drawer */}
       {mobileFiltersOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end bg-slate-950/60 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-50 flex items-end bg-[#101B35]/65 backdrop-blur-xs lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Filter properties"
         >
-          <div className="max-h-[85vh] w-full overflow-y-auto rounded-t-2xl border-t border-[#E5DFD3] bg-white p-5">
-            <div className="mb-4 flex items-center justify-between border-b border-[#EFEAE0] pb-3">
-              <h2 className="font-display text-lg font-extrabold text-[#071E36]">
+          <div className="max-h-[85vh] w-full overflow-y-auto rounded-t-2xl border-t border-[#17233D]/10 bg-white p-5">
+            <div className="mb-4 flex items-center justify-between border-b border-[#F1F2FC] pb-3">
+              <h2 className="font-display text-[17px] font-bold text-[#17233D]">
                 Filter Properties
               </h2>
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(false)}
                 aria-label="Close filters"
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-[#F6F3EC]"
+                className="rounded-xl p-1.5 text-[#718096] hover:bg-[#F1F2FC]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -878,7 +878,7 @@ export const SearchBrowsePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(false)}
-              className="mt-5 w-full rounded-xl bg-[#EA580C] py-3 text-sm font-semibold text-white shadow-sm"
+              className="btn-cta-orange mt-5 w-full rounded-xl py-3 text-[13px] font-semibold"
             >
               Show {results.length} {results.length === 1 ? 'Property' : 'Properties'}
             </button>

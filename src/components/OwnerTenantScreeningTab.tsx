@@ -670,15 +670,15 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
   return (
     <div className="mt-6 space-y-6">
       {/* Sub-view switcher */}
-      <div className="surface-architectural flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="surface-architectural flex flex-col gap-4 rounded-[18px] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setSubView('screening')}
-            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-2 rounded-[12px] px-3.5 py-2 text-[12px] font-semibold transition-all whitespace-nowrap shrink-0 ${
               subView === 'screening'
-                ? 'bg-[#0F3D6E] text-white shadow-xs'
-                : 'bg-[#F6F3EC] text-slate-700 hover:bg-[#EFEAE0]'
+                ? 'btn-gradient-primary text-white shadow-sm'
+                : 'border border-[#17233D]/10 bg-[#F7F8FE] text-[#17233D] hover:bg-[#F1F2FC]'
             }`}
           >
             <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
@@ -688,10 +688,10 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
           <button
             type="button"
             onClick={() => setSubView('agreement')}
-            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-2 rounded-[12px] px-3.5 py-2 text-[12px] font-semibold transition-all whitespace-nowrap shrink-0 ${
               subView === 'agreement'
-                ? 'bg-[#0F3D6E] text-white shadow-xs'
-                : 'bg-[#F6F3EC] text-slate-700 hover:bg-[#EFEAE0]'
+                ? 'btn-gradient-primary text-white shadow-sm'
+                : 'border border-[#17233D]/10 bg-[#F7F8FE] text-[#17233D] hover:bg-[#F1F2FC]'
             }`}
           >
             <FileSignature className="h-4 w-4" aria-hidden="true" />
@@ -701,29 +701,29 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
           <button
             type="button"
             onClick={() => setSubView('records')}
-            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-2 rounded-[12px] px-3.5 py-2 text-[12px] font-semibold transition-all whitespace-nowrap shrink-0 ${
               subView === 'records'
-                ? 'bg-[#0F3D6E] text-white shadow-xs'
-                : 'bg-[#F6F3EC] text-slate-700 hover:bg-[#EFEAE0]'
+                ? 'btn-gradient-primary text-white shadow-sm'
+                : 'border border-[#17233D]/10 bg-[#F7F8FE] text-[#17233D] hover:bg-[#F1F2FC]'
             }`}
           >
             <FileText className="h-4 w-4" aria-hidden="true" />
             <span>
-              Saved Records ({screenings.length + agreements.length})
+              Saved Records (<span className="font-mono tabular-nums">{screenings.length + agreements.length}</span>)
             </span>
           </button>
         </div>
 
-        <p className="text-xs text-slate-500">
+        <p className="text-[12px] text-[#718096]">
           Odisha Police verification checklist &amp; ready-to-print Leave &amp; License drafts
         </p>
       </div>
 
       {feedback && (
         <div
-          className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-xs font-medium ${
+          className={`flex items-center justify-between gap-3 rounded-[14px] border px-4 py-3 text-[12px] font-medium ${
             feedback.type === 'success'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+              ? 'border-[#16B8A6]/30 bg-[#16B8A6]/10 text-[#0F9687]'
               : 'border-red-200 bg-red-50 text-red-900'
           }`}
         >
@@ -731,7 +731,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="text-xs font-bold underline"
+            className="text-[12px] font-bold underline"
           >
             Dismiss
           </button>
@@ -742,13 +742,13 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
       {subView === 'screening' && (
         <form onSubmit={handleSaveScreening} className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left Column: Applicant Profile & Pre-fill */}
-          <div className="surface-architectural rounded-2xl p-5 sm:p-6 lg:col-span-5 space-y-4">
-            <div className="flex items-start justify-between gap-2 border-b border-[#EFEAE0] pb-3">
+          <div className="surface-architectural rounded-[18px] p-5 sm:p-6 lg:col-span-5 space-y-4">
+            <div className="flex items-start justify-between gap-2 border-b border-[#17233D]/10 pb-3.5">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F9687]">
                   Step 1 · Applicant Dossier
                 </p>
-                <h2 className="mt-0.5 font-display text-lg font-bold text-[#071E36]">
+                <h2 className="mt-0.5 font-display text-[17px] font-bold text-[#17233D]">
                   Prospective Tenant Details
                 </h2>
               </div>
@@ -764,7 +764,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                     setEmployerOrInstitute('');
                     setScrNotes('');
                   }}
-                  className="text-xs font-semibold text-[#0F3D6E] hover:underline whitespace-nowrap"
+                  className="text-[12px] font-semibold text-[#4169F5] hover:underline whitespace-nowrap"
                 >
                   + New Screening
                 </button>
@@ -772,10 +772,10 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
             </div>
 
             {enquiries.length > 0 && (
-              <div className="rounded-xl border border-[#E5DFD3] bg-[#F6F3EC] p-3">
+              <div className="rounded-[14px] border border-[#4169F5]/20 bg-[#F7F8FE] p-3.5">
                 <label
                   htmlFor="scr-enq-import"
-                  className="block text-[11px] font-bold uppercase tracking-wide text-[#0F3D6E]"
+                  className="block text-[11px] font-bold uppercase tracking-wide text-[#4169F5]"
                 >
                   Quick Import from Enquiry
                 </label>
@@ -786,7 +786,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                     const enq = enquiries.find((item) => item.id === e.target.value);
                     if (enq) applyEnquiryToScreening(enq);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-[#D8D0C1] bg-white px-3 py-2 text-xs text-slate-800"
+                  className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/15 bg-white px-3 py-2 text-[12px] text-[#17233D] focus:border-[#4169F5] focus:outline-none"
                 >
                   <option value="">Select an enquiry to pre-fill...</option>
                   {enquiries.map((enq) => (
@@ -799,7 +799,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
             )}
 
             <div>
-              <label htmlFor="scr-prop" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="scr-prop" className="block text-[12px] font-semibold text-[#17233D]">
                 Target Property *
               </label>
               <select
@@ -807,7 +807,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 required
                 value={scrPropertyId}
                 onChange={(e) => setScrPropertyId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
               >
                 {properties.length === 0 && (
                   <option value="">No properties available</option>
@@ -822,7 +822,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="scr-name" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="scr-name" className="block text-[12px] font-semibold text-[#17233D]">
                   Applicant Full Name *
                 </label>
                 <input
@@ -833,11 +833,11 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   value={applicantName}
                   onChange={(e) => setApplicantName(e.target.value)}
                   placeholder="e.g. Subham Mohanty"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="scr-phone" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="scr-phone" className="block text-[12px] font-semibold text-[#17233D]">
                   Mobile Number *
                 </label>
                 <input
@@ -848,21 +848,21 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   value={applicantPhone}
                   onChange={(e) => setApplicantPhone(e.target.value)}
                   placeholder="e.g. 9437012345"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="scr-type" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="scr-type" className="block text-[12px] font-semibold text-[#17233D]">
                   Tenant Category
                 </label>
                 <select
                   id="scr-type"
                   value={tenantType}
                   onChange={(e) => setTenantType(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   <option value="Family">Family</option>
                   <option value="Working Professional">Working Professional</option>
@@ -872,7 +872,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 </select>
               </div>
               <div>
-                <label htmlFor="scr-occ" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="scr-occ" className="block text-[12px] font-semibold text-[#17233D]">
                   Total Occupants
                 </label>
                 <input
@@ -882,14 +882,14 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   max={50}
                   value={occupantsCount}
                   onChange={(e) => setOccupantsCount(Number(e.target.value) || 1)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="scr-income" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="scr-income" className="block text-[12px] font-semibold text-[#17233D]">
                   Monthly Net Income (₹)
                 </label>
                 <input
@@ -899,11 +899,11 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   max={10000000}
                   value={monthlyIncome}
                   onChange={(e) => setMonthlyIncome(Number(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="scr-movein" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="scr-movein" className="block text-[12px] font-semibold text-[#17233D]">
                   Proposed Move-In Date
                 </label>
                 <input
@@ -911,37 +911,37 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   type="date"
                   value={moveInDate}
                   onChange={(e) => setMoveInDate(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             {rentToIncomeRatio !== null && (
               <div
-                className={`rounded-xl border px-3.5 py-2.5 text-xs ${
+                className={`rounded-[12px] border px-3.5 py-2.5 text-[12px] ${
                   rentToIncomeRatio <= 35
-                    ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                    ? 'border-[#16B8A6]/30 bg-[#16B8A6]/10 text-[#0F9687]'
                     : rentToIncomeRatio <= 50
-                      ? 'border-amber-200 bg-amber-50 text-amber-900'
+                      ? 'border-[#F28A35]/30 bg-[#F28A35]/10 text-[#C26216]'
                       : 'border-red-200 bg-red-50 text-red-900'
                 }`}
               >
                 <span className="font-semibold">Affordability Benchmark:</span> Property rent (
-                <span className="font-mono">{formatINR(scrProperty?.monthlyRent || 0)}</span>) is{' '}
-                <strong className="font-mono">{rentToIncomeRatio}%</strong> of declared monthly income.
+                <span className="font-mono tabular-nums">{formatINR(scrProperty?.monthlyRent || 0)}</span>) is{' '}
+                <strong className="font-mono tabular-nums">{rentToIncomeRatio}%</strong> of declared monthly income.
               </div>
             )}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="scr-idtype" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="scr-idtype" className="block text-[12px] font-semibold text-[#17233D]">
                   ID Document Type
                 </label>
                 <select
                   id="scr-idtype"
                   value={idType}
                   onChange={(e) => setIdType(e.target.value as ScreeningIdType)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   {ID_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -951,7 +951,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 </select>
               </div>
               <div>
-                <label htmlFor="scr-id4" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="scr-id4" className="block text-[12px] font-semibold text-[#17233D]">
                   Masked ID Last 4 Digits
                 </label>
                 <input
@@ -961,13 +961,13 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   value={idLastFour}
                   onChange={(e) => setIdLastFour(e.target.value)}
                   placeholder="e.g. 4921"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="scr-emp" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="scr-emp" className="block text-[12px] font-semibold text-[#17233D]">
                 Employer / Institution / Business Name
               </label>
               <input
@@ -977,12 +977,12 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 value={employerOrInstitute}
                 onChange={(e) => setEmployerOrInstitute(e.target.value)}
                 placeholder="e.g. Infocity Bhubaneswar / KIIT / State Govt"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="scr-email" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="scr-email" className="block text-[12px] font-semibold text-[#17233D]">
                 Applicant Email (Optional)
               </label>
               <input
@@ -992,29 +992,29 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 value={applicantEmail}
                 onChange={(e) => setApplicantEmail(e.target.value)}
                 placeholder="applicant@example.com"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
 
           {/* Right Column: 8-Point Verification Checklist & Verdict */}
-          <div className="surface-architectural flex flex-col justify-between rounded-2xl p-5 sm:p-6 lg:col-span-7 space-y-5">
+          <div className="surface-architectural flex flex-col justify-between rounded-[18px] p-5 sm:p-6 lg:col-span-7 space-y-5">
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEAE0] pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#17233D]/10 pb-4">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F9687]">
                     Step 2 · 8-Point Screening Gate
                   </p>
-                  <h3 className="mt-0.5 font-display text-lg font-bold text-[#071E36]">
+                  <h3 className="mt-0.5 font-display text-[17px] font-bold text-[#17233D]">
                     Tenant Verification Checklist
                   </h3>
                 </div>
 
                 <div className="text-right">
-                  <p className="font-mono text-lg font-extrabold text-[#0F3D6E] tabular-nums">
+                  <p className="font-mono text-[17px] font-extrabold text-[#4169F5] tabular-nums">
                     {checklistStats.verified}/{checklistStats.total} Verified
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-[#718096]">
                     {checklistStats.pct}% complete
                     {checklistStats.flagged > 0 ? ` · ${checklistStats.flagged} flagged` : ''}
                   </p>
@@ -1022,14 +1022,14 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
               </div>
 
               {/* Progress bar */}
-              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#EFEAE0]">
+              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#F1F2FC]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#0F3D6E] to-[#0D9488] transition-all duration-300"
+                  className="h-full rounded-full bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6] transition-all duration-300"
                   style={{ width: `${checklistStats.pct}%` }}
                 />
               </div>
 
-              <div className="mt-4 divide-y divide-[#EFEAE0]">
+              <div className="mt-4 divide-y divide-[#17233D]/10">
                 {CHECKLIST_ITEMS.map((item) => {
                   const state = checks[item.key];
                   return (
@@ -1038,14 +1038,14 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                       className="flex flex-col gap-2.5 py-3 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="pr-2">
-                        <p className="text-xs font-bold text-slate-900">{item.title}</p>
-                        <p className="mt-0.5 text-[11px] text-slate-500">{item.hint}</p>
+                        <p className="text-[13px] font-bold text-[#17233D]">{item.title}</p>
+                        <p className="mt-0.5 text-[11px] text-[#718096]">{item.hint}</p>
                       </div>
 
                       <div
                         role="group"
                         aria-label={item.title}
-                        className="inline-flex shrink-0 items-center rounded-lg border border-[#E5DFD3] bg-[#F6F3EC] p-0.5"
+                        className="inline-flex shrink-0 items-center rounded-[10px] border border-[#17233D]/10 bg-[#F7F8FE] p-0.5"
                       >
                         {(
                           [
@@ -1055,13 +1055,13 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                           ] as Array<{ value: ScreeningCheckState; label: string }>
                         ).map((opt) => {
                           const active = state === opt.value;
-                          let activeCls = 'text-slate-600 hover:text-slate-900';
+                          let activeCls = 'text-[#718096] hover:text-[#17233D]';
                           if (active && opt.value === 'verified') {
-                            activeCls = 'bg-emerald-700 text-white shadow-xs';
+                            activeCls = 'bg-[#0F9687] text-white shadow-xs';
                           } else if (active && opt.value === 'flagged') {
                             activeCls = 'bg-red-700 text-white shadow-xs';
                           } else if (active) {
-                            activeCls = 'bg-white text-slate-900 shadow-xs';
+                            activeCls = 'bg-white text-[#17233D] shadow-xs';
                           }
                           return (
                             <button
@@ -1071,7 +1071,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                               onClick={() =>
                                 setChecks((prev) => ({ ...prev, [item.key]: opt.value }))
                               }
-                              className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap ${activeCls}`}
+                              className={`rounded-[8px] px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap ${activeCls}`}
                             >
                               {opt.label}
                             </button>
@@ -1083,16 +1083,16 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 })}
               </div>
 
-              <div className="mt-4 grid grid-cols-1 gap-4 border-t border-[#EFEAE0] pt-4 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-4 border-t border-[#17233D]/10 pt-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="scr-verdict" className="block text-xs font-semibold text-slate-700">
+                  <label htmlFor="scr-verdict" className="block text-[12px] font-semibold text-[#17233D]">
                     Overall Screening Verdict
                   </label>
                   <select
                     id="scr-verdict"
                     value={scrStatus}
                     onChange={(e) => setScrStatus(e.target.value as TenantScreeningStatus)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900"
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-semibold text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   >
                     <option value="in_progress">In Progress</option>
                     <option value="approved">Approved for Lease</option>
@@ -1101,7 +1101,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="scr-notes" className="block text-xs font-semibold text-slate-700">
+                  <label htmlFor="scr-notes" className="block text-[12px] font-semibold text-[#17233D]">
                     Owner Notes / Reference Remarks
                   </label>
                   <input
@@ -1111,17 +1111,17 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                     value={scrNotes}
                     onChange={(e) => setScrNotes(e.target.value)}
                     placeholder="e.g. Verified HR email & previous landlord feedback"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EFEAE0] pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#17233D]/10 pt-4">
               <button
                 type="submit"
                 disabled={saving || properties.length === 0}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0F3D6E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#071E36] disabled:opacity-60 transition-colors"
+                className="btn-gradient-primary inline-flex items-center gap-2 rounded-[12px] px-5 py-2.5 text-[13px] font-semibold text-white disabled:opacity-60"
               >
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 <span>{saving ? 'Saving...' : editingScreeningId ? 'Update Screening' : 'Save Screening Record'}</span>
@@ -1130,7 +1130,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
               <button
                 type="button"
                 onClick={() => handoffScreeningToAgreement()}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#F06418] to-[#EA580C] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:from-[#EA580C] hover:to-[#C2410C] transition-all"
+                className="btn-cta-orange inline-flex items-center gap-2 rounded-[12px] px-5 py-2.5 text-[13px] font-semibold text-white"
               >
                 <span>Generate Agreement</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1144,13 +1144,13 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
       {subView === 'agreement' && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Form Editor */}
-          <div className="surface-architectural rounded-2xl p-5 sm:p-6 lg:col-span-5 space-y-4">
-            <div className="flex items-start justify-between gap-2 border-b border-[#EFEAE0] pb-3">
+          <div className="surface-architectural rounded-[18px] p-5 sm:p-6 lg:col-span-5 space-y-4">
+            <div className="flex items-start justify-between gap-2 border-b border-[#17233D]/10 pb-3.5">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F766E]">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F9687]">
                   Odisha Rent Draft Builder
                 </p>
-                <h2 className="mt-0.5 font-display text-lg font-bold text-[#071E36]">
+                <h2 className="mt-0.5 font-display text-[17px] font-bold text-[#17233D]">
                   Agreement Terms &amp; Parties
                 </h2>
               </div>
@@ -1158,7 +1158,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 <button
                   type="button"
                   onClick={() => setEditingAgreementId(undefined)}
-                  className="text-xs font-semibold text-[#0F3D6E] hover:underline whitespace-nowrap"
+                  className="text-[12px] font-semibold text-[#4169F5] hover:underline whitespace-nowrap"
                 >
                   + New Draft
                 </button>
@@ -1167,14 +1167,14 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="agr-prop" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-prop" className="block text-[12px] font-semibold text-[#17233D]">
                   Property *
                 </label>
                 <select
                   id="agr-prop"
                   value={agrPropertyId}
                   onChange={(e) => applyPropertyToAgreement(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[12px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   {properties.length === 0 && <option value="">No properties</option>}
                   {properties.map((p) => (
@@ -1185,14 +1185,14 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 </select>
               </div>
               <div>
-                <label htmlFor="agr-type" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-type" className="block text-[12px] font-semibold text-[#17233D]">
                   Agreement Format
                 </label>
                 <select
                   id="agr-type"
                   value={agreementType}
                   onChange={(e) => setAgreementType(e.target.value as RentalAgreementType)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[12px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   {AGREEMENT_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -1205,7 +1205,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="agr-owner" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-owner" className="block text-[12px] font-semibold text-[#17233D]">
                   Landlord / Licensor Name *
                 </label>
                 <input
@@ -1214,11 +1214,11 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   maxLength={120}
                   value={ownerName}
                   onChange={(e) => setOwnerName(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="agr-owner-addr" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-owner-addr" className="block text-[12px] font-semibold text-[#17233D]">
                   Landlord Address (Optional)
                 </label>
                 <input
@@ -1228,14 +1228,14 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   value={ownerAddress}
                   onChange={(e) => setOwnerAddress(e.target.value)}
                   placeholder="House/Plot & City"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="agr-tenant" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-tenant" className="block text-[12px] font-semibold text-[#17233D]">
                   Tenant / Licensee Name *
                 </label>
                 <input
@@ -1245,11 +1245,11 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   value={tenantName}
                   onChange={(e) => setTenantName(e.target.value)}
                   placeholder="Full legal name"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="agr-tphone" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-tphone" className="block text-[12px] font-semibold text-[#17233D]">
                   Tenant Phone *
                 </label>
                 <input
@@ -1259,14 +1259,14 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   value={tenantPhone}
                   onChange={(e) => setTenantPhone(e.target.value)}
                   placeholder="10-digit mobile"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="agr-tid" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-tid" className="block text-[12px] font-semibold text-[#17233D]">
                   Tenant Masked ID Ref
                 </label>
                 <input
@@ -1276,11 +1276,11 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   value={tenantIdRef}
                   onChange={(e) => setTenantIdRef(e.target.value)}
                   placeholder="e.g. Aadhaar ••••4921"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="agr-tperm" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-tperm" className="block text-[12px] font-semibold text-[#17233D]">
                   Tenant Permanent Address
                 </label>
                 <input
@@ -1290,13 +1290,13 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   value={tenantPermanentAddress}
                   onChange={(e) => setTenantPermanentAddress(e.target.value)}
                   placeholder="Home district / PIN"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="agr-paddr" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="agr-paddr" className="block text-[12px] font-semibold text-[#17233D]">
                 Rented Property Full Address *
               </label>
               <input
@@ -1305,13 +1305,13 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 maxLength={300}
                 value={propertyAddress}
                 onChange={(e) => setPropertyAddress(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="agr-dist" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-dist" className="block text-[12px] font-semibold text-[#17233D]">
                   District (Odisha)
                 </label>
                 <select
@@ -1321,7 +1321,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                     setDistrictName(e.target.value);
                     setJurisdictionDistrict(e.target.value);
                   }}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   {ODISHA_DISTRICTS.map((d) => (
                     <option key={d.slug} value={d.name}>
@@ -1331,7 +1331,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 </select>
               </div>
               <div>
-                <label htmlFor="agr-block" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-block" className="block text-[12px] font-semibold text-[#17233D]">
                   Block / ULB
                 </label>
                 <input
@@ -1341,14 +1341,14 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   value={blockOrUlb}
                   onChange={(e) => setBlockOrUlb(e.target.value)}
                   placeholder="e.g. Bhubaneswar MC"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-3 gap-2.5">
               <div>
-                <label htmlFor="agr-rent" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-rent" className="block text-[12px] font-semibold text-[#17233D]">
                   Rent (₹/mo)
                 </label>
                 <input
@@ -1357,11 +1357,11 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   min={0}
                   value={monthlyRent}
                   onChange={(e) => setMonthlyRent(Number(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="agr-dep" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-dep" className="block text-[12px] font-semibold text-[#17233D]">
                   Deposit (₹)
                 </label>
                 <input
@@ -1370,11 +1370,11 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   min={0}
                   value={securityDeposit}
                   onChange={(e) => setSecurityDeposit(Number(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="agr-maint" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-maint" className="block text-[12px] font-semibold text-[#17233D]">
                   Maint. (₹)
                 </label>
                 <input
@@ -1383,14 +1383,14 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   min={0}
                   value={maintenanceCharge}
                   onChange={(e) => setMaintenanceCharge(Number(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div>
-                <label htmlFor="agr-months" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-months" className="block text-[12px] font-semibold text-[#17233D]">
                   Months
                 </label>
                 <input
@@ -1400,11 +1400,11 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   max={120}
                   value={leaseMonths}
                   onChange={(e) => setLeaseMonths(Number(e.target.value) || 11)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="agr-start" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-start" className="block text-[12px] font-semibold text-[#17233D]">
                   Start Date
                 </label>
                 <input
@@ -1412,11 +1412,11 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2 py-2 text-xs"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2 py-2 text-[12px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="agr-notice" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-notice" className="block text-[12px] font-semibold text-[#17233D]">
                   Notice (Days)
                 </label>
                 <input
@@ -1426,11 +1426,11 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   max={180}
                   value={noticePeriodDays}
                   onChange={(e) => setNoticePeriodDays(Number(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="agr-esc" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-esc" className="block text-[12px] font-semibold text-[#17233D]">
                   Escalation %
                 </label>
                 <input
@@ -1440,14 +1440,14 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   max={50}
                   value={escalationPct}
                   onChange={(e) => setEscalationPct(Number(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
-                <label htmlFor="agr-late" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-late" className="block text-[12px] font-semibold text-[#17233D]">
                   Late Fee (₹/day)
                 </label>
                 <input
@@ -1456,11 +1456,11 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   min={0}
                   value={lateFeePerDay}
                   onChange={(e) => setLateFeePerDay(Number(e.target.value) || 0)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="agr-meter" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-meter" className="block text-[12px] font-semibold text-[#17233D]">
                   Elec. Meter Reading
                 </label>
                 <input
@@ -1470,11 +1470,11 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   value={meterReadingElec}
                   onChange={(e) => setMeterReadingElec(e.target.value)}
                   placeholder="e.g. 14280 kWh"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label htmlFor="agr-court" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="agr-court" className="block text-[12px] font-semibold text-[#17233D]">
                   Court Jurisdiction
                 </label>
                 <input
@@ -1483,13 +1483,13 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   maxLength={60}
                   value={jurisdictionDistrict}
                   onChange={(e) => setJurisdictionDistrict(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="agr-custom" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="agr-custom" className="block text-[12px] font-semibold text-[#17233D]">
                 Custom Clauses (Parking, Pets, Sub-letting, Painting)
               </label>
               <textarea
@@ -1499,16 +1499,16 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 value={customClauses}
                 onChange={(e) => setCustomClauses(e.target.value)}
                 placeholder="e.g. 1 covered two-wheeler parking allotted; no structural alterations without written consent."
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
+                className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[12px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
               />
             </div>
 
-            <div className="flex flex-wrap gap-2.5 border-t border-[#EFEAE0] pt-4">
+            <div className="flex flex-wrap gap-2.5 border-t border-[#17233D]/10 pt-4">
               <button
                 type="button"
                 disabled={saving || properties.length === 0}
                 onClick={() => handleSaveAgreement('draft')}
-                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+                className="rounded-[12px] border border-[#17233D]/15 bg-white px-4 py-2 text-[12px] font-semibold text-[#17233D] hover:bg-[#F7F8FE] disabled:opacity-60"
               >
                 Save Draft
               </button>
@@ -1516,7 +1516,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 type="button"
                 disabled={saving || properties.length === 0}
                 onClick={() => handleSaveAgreement('finalized')}
-                className="rounded-lg bg-[#0F3D6E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#071E36] disabled:opacity-60"
+                className="btn-gradient-primary rounded-[12px] px-4 py-2 text-[12px] font-semibold text-white disabled:opacity-60"
               >
                 {saving ? 'Saving...' : 'Save & Finalize Agreement'}
               </button>
@@ -1525,18 +1525,18 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
 
           {/* Live Formatted Legal Document Preview */}
           <div className="lg:col-span-7 space-y-3">
-            <div className="surface-architectural flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0F3D6E]">
+            <div className="surface-architectural flex flex-wrap items-center justify-between gap-2 rounded-[16px] px-4 py-3">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#4169F5]">
                 Live Printable Document Preview
               </span>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={handleCopyAgreement}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5DFD3] bg-[#F6F3EC] px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-white"
+                  className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-1.5 text-[12px] font-semibold text-[#17233D] hover:bg-white"
                 >
                   {copiedText ? (
-                    <Check className="h-3.5 w-3.5 text-emerald-700" />
+                    <Check className="h-3.5 w-3.5 text-[#0F9687]" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" />
                   )}
@@ -1545,7 +1545,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 <button
                   type="button"
                   onClick={handleDownloadHtmlAgreement}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5DFD3] bg-[#F6F3EC] px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-white"
+                  className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-1.5 text-[12px] font-semibold text-[#17233D] hover:bg-white"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Download (.html)</span>
@@ -1553,7 +1553,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#EA580C] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#C2410C]"
+                  className="btn-cta-orange inline-flex items-center gap-1.5 rounded-[10px] px-3.5 py-1.5 text-[12px] font-semibold text-white"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>Print / Save PDF</span>
@@ -1563,41 +1563,41 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
 
             <article
               id="printable-rental-agreement"
-              className="surface-architectural rounded-2xl border border-[#D8D0C1] bg-white p-6 sm:p-8 text-[13px] leading-relaxed text-slate-800"
+              className="surface-architectural rounded-[18px] border border-[#17233D]/15 bg-white p-6 sm:p-8 text-[13px] leading-relaxed text-[#17233D]"
             >
-              <div className="border-b-2 border-[#0F3D6E] pb-4 text-center">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-[#0F766E]">
+              <div className="border-b-2 border-[#4169F5] pb-4 text-center">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[#0F9687]">
                   State of Odisha · Digital Rental Draft
                 </p>
-                <h3 className="mt-1 font-display text-lg font-extrabold uppercase tracking-wide text-[#071E36]">
+                <h3 className="mt-1 font-display text-[17px] font-extrabold uppercase tracking-wide text-[#17233D]">
                   {agreementType}
                 </h3>
-                <p className="mt-1 font-mono text-[11px] text-slate-500">
+                <p className="mt-1 font-mono text-[11px] text-[#718096]">
                   Executed Date: {formatReadableDate(startDate)} · District: {districtName} · Ref:{' '}
                   {agrProperty?.propertyCode || 'OD-RNT'}
                 </p>
               </div>
 
-              <div className="mt-5 rounded-xl border border-[#E5DFD3] bg-[#FAF8F4] p-4 space-y-1.5 text-xs">
+              <div className="mt-5 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4 space-y-1.5 text-[12px]">
                 <p>
-                  <strong className="text-[#071E36]">LICENSOR / LANDLORD:</strong>{' '}
+                  <strong className="text-[#17233D]">LICENSOR / LANDLORD:</strong>{' '}
                   {ownerName || '____________________'}
                   {ownerAddress ? `, residing at ${ownerAddress}` : ''}
                 </p>
                 <p>
-                  <strong className="text-[#071E36]">LICENSEE / TENANT:</strong>{' '}
+                  <strong className="text-[#17233D]">LICENSEE / TENANT:</strong>{' '}
                   {tenantName || '____________________'} · Phone:{' '}
                   <span className="font-mono">{tenantPhone || '__________'}</span>
                   {tenantIdRef ? ` · ID Ref: ${tenantIdRef}` : ''}
                 </p>
                 {tenantPermanentAddress && (
                   <p>
-                    <strong className="text-[#071E36]">PERMANENT ADDRESS:</strong>{' '}
+                    <strong className="text-[#17233D]">PERMANENT ADDRESS:</strong>{' '}
                     {tenantPermanentAddress}
                   </p>
                 )}
                 <p>
-                  <strong className="text-[#071E36]">RENTED PREMISES:</strong>{' '}
+                  <strong className="text-[#17233D]">RENTED PREMISES:</strong>{' '}
                   {propertyAddress || '____________________'}
                   {blockOrUlb ? `, ${blockOrUlb}` : ''}, {districtName} District, Odisha
                 </p>
@@ -1672,16 +1672,16 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 )}
               </ol>
 
-              <div className="mt-10 grid grid-cols-2 gap-8 border-t border-slate-200 pt-6 text-xs">
+              <div className="mt-10 grid grid-cols-2 gap-8 border-t border-[#17233D]/15 pt-6 text-[12px]">
                 <div>
-                  <div className="h-10 border-b border-dashed border-slate-400" />
-                  <p className="mt-2 font-bold text-slate-900">Signature of Landlord / Licensor</p>
-                  <p className="text-slate-500">{ownerName || 'Property Owner'}</p>
+                  <div className="h-10 border-b border-dashed border-[#718096]/60" />
+                  <p className="mt-2 font-bold text-[#17233D]">Signature of Landlord / Licensor</p>
+                  <p className="text-[#718096]">{ownerName || 'Property Owner'}</p>
                 </div>
                 <div>
-                  <div className="h-10 border-b border-dashed border-slate-400" />
-                  <p className="mt-2 font-bold text-slate-900">Signature of Tenant / Licensee</p>
-                  <p className="text-slate-500">{tenantName || 'Incoming Tenant'}</p>
+                  <div className="h-10 border-b border-dashed border-[#718096]/60" />
+                  <p className="mt-2 font-bold text-[#17233D]">Signature of Tenant / Licensee</p>
+                  <p className="text-[#718096]">{tenantName || 'Incoming Tenant'}</p>
                 </div>
               </div>
             </article>
@@ -1693,25 +1693,25 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
       {subView === 'records' && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Saved Tenant Screenings */}
-          <div className="surface-architectural rounded-2xl p-5 sm:p-6">
-            <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-3">
+          <div className="surface-architectural rounded-[18px] p-5 sm:p-6">
+            <div className="flex items-center justify-between border-b border-[#17233D]/10 pb-3.5">
               <div className="flex items-center gap-2">
-                <UserCheck className="h-4 w-4 text-[#0D9488]" />
-                <h3 className="font-display text-base font-bold text-[#071E36]">
-                  Tenant Screening Records ({screenings.length})
+                <UserCheck className="h-4 w-4 text-[#0F9687]" />
+                <h3 className="font-display text-[16px] font-bold text-[#17233D]">
+                  Tenant Screening Records (<span className="font-mono tabular-nums">{screenings.length}</span>)
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSubView('screening')}
-                className="text-xs font-semibold text-[#0F3D6E] hover:underline"
+                className="text-[12px] font-semibold text-[#4169F5] hover:underline"
               >
                 + New Screening
               </button>
             </div>
 
             {screenings.length === 0 ? (
-              <p className="mt-6 text-center text-xs text-slate-500">
+              <p className="mt-6 text-center text-[12px] text-[#718096]">
                 No screening checklists saved yet. Verify an applicant and save it here.
               </p>
             ) : (
@@ -1730,35 +1730,35 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                   return (
                     <div
                       key={s.id}
-                      className="rounded-xl border border-[#E5DFD3] bg-[#FAF8F4] p-4 space-y-2"
+                      className="rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4 space-y-2"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <p className="text-sm font-bold text-slate-900">{s.applicantName}</p>
-                          <p className="font-mono text-[11px] text-slate-500">
+                          <p className="text-[14px] font-bold text-[#17233D]">{s.applicantName}</p>
+                          <p className="font-mono text-[11px] text-[#718096]">
                             {s.applicantPhone} · {s.propertyCode}
                           </p>
                         </div>
                         <span
                           className={`rounded-md px-2 py-0.5 text-[11px] font-bold uppercase ${
                             s.status === 'approved'
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-[#16B8A6]/15 text-[#0F9687]'
                               : s.status === 'rejected'
                                 ? 'bg-red-100 text-red-800'
                                 : s.status === 'hold'
-                                  ? 'bg-amber-100 text-amber-800'
-                                  : 'bg-slate-200 text-slate-800'
+                                  ? 'bg-[#F28A35]/15 text-[#C26216]'
+                                  : 'bg-[#4169F5]/10 text-[#4169F5]'
                           }`}
                         >
                           {s.status.replace('_', ' ')}
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#718096]">
                         <span>
                           {verifiedCount}/8 checks verified · {s.tenantType} ({s.occupantsCount})
                         </span>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="font-mono text-[11px] text-[#718096]">
                           {formatTimestamp(s.updatedAt)}
                         </span>
                       </div>
@@ -1767,14 +1767,14 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                         <button
                           type="button"
                           onClick={() => loadScreeningForEdit(s)}
-                          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
+                          className="rounded-[10px] border border-[#17233D]/15 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#17233D] hover:bg-[#F1F2FC]"
                         >
                           Edit Checklist
                         </button>
                         <button
                           type="button"
                           onClick={() => handoffScreeningToAgreement(s)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-[#0F3D6E] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#071E36]"
+                          className="btn-gradient-primary inline-flex items-center gap-1 rounded-[10px] px-2.5 py-1 text-[11px] font-semibold text-white"
                         >
                           <CheckCircle2 className="h-3 w-3" />
                           <span>Create Agreement</span>
@@ -1785,7 +1785,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                             await deleteOwnerTenantScreening(s.id);
                             await onRefresh();
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-700 hover:bg-red-100"
+                          className="inline-flex items-center gap-1 rounded-[10px] border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-700 hover:bg-red-100"
                         >
                           <Trash2 className="h-3 w-3" />
                           <span>Delete</span>
@@ -1799,25 +1799,25 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
           </div>
 
           {/* Saved Rental Agreements */}
-          <div className="surface-architectural rounded-2xl p-5 sm:p-6">
-            <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-3">
+          <div className="surface-architectural rounded-[18px] p-5 sm:p-6">
+            <div className="flex items-center justify-between border-b border-[#17233D]/10 pb-3.5">
               <div className="flex items-center gap-2">
-                <FileSignature className="h-4 w-4 text-[#EA580C]" />
-                <h3 className="font-display text-base font-bold text-[#071E36]">
-                  Digital Rental Agreements ({agreements.length})
+                <FileSignature className="h-4 w-4 text-[#C26216]" />
+                <h3 className="font-display text-[16px] font-bold text-[#17233D]">
+                  Digital Rental Agreements (<span className="font-mono tabular-nums">{agreements.length}</span>)
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSubView('agreement')}
-                className="text-xs font-semibold text-[#0F3D6E] hover:underline"
+                className="text-[12px] font-semibold text-[#4169F5] hover:underline"
               >
                 + New Agreement
               </button>
             </div>
 
             {agreements.length === 0 ? (
-              <p className="mt-6 text-center text-xs text-slate-500">
+              <p className="mt-6 text-center text-[12px] text-[#718096]">
                 No digital rental agreements saved yet. Generate a customized Odisha agreement draft.
               </p>
             ) : (
@@ -1825,34 +1825,34 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                 {agreements.map((a) => (
                   <div
                     key={a.id}
-                    className="rounded-xl border border-[#E5DFD3] bg-[#FAF8F4] p-4 space-y-2"
+                    className="rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4 space-y-2"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="text-sm font-bold text-slate-900">
-                          {a.tenantName} · <span className="font-mono">{formatINR(a.monthlyRent)}/mo</span>
+                        <p className="text-[14px] font-bold text-[#17233D]">
+                          {a.tenantName} · <span className="font-mono tabular-nums">{formatINR(a.monthlyRent)}/mo</span>
                         </p>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-[11px] text-[#718096]">
                           {a.agreementType} · {a.districtName} ({a.propertyCode})
                         </p>
                       </div>
                       <span
                         className={`rounded-md px-2 py-0.5 text-[11px] font-bold uppercase ${
                           a.status === 'finalized'
-                            ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-amber-100 text-amber-800'
+                            ? 'bg-[#16B8A6]/15 text-[#0F9687]'
+                            : 'bg-[#F28A35]/15 text-[#C26216]'
                         }`}
                       >
                         {a.status}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#718096]">
                       <span>
                         {a.leaseMonths} months from {formatReadableDate(a.startDate)} · Deposit{' '}
-                        {formatINR(a.securityDeposit)}
+                        <span className="font-mono tabular-nums">{formatINR(a.securityDeposit)}</span>
                       </span>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="font-mono text-[11px] text-[#718096]">
                         {formatTimestamp(a.updatedAt)}
                       </span>
                     </div>
@@ -1861,7 +1861,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                       <button
                         type="button"
                         onClick={() => loadAgreementForEdit(a)}
-                        className="inline-flex items-center gap-1 rounded-lg bg-[#0F3D6E] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#071E36]"
+                        className="btn-gradient-primary inline-flex items-center gap-1 rounded-[10px] px-2.5 py-1 text-[11px] font-semibold text-white"
                       >
                         <Printer className="h-3 w-3" aria-hidden="true" />
                         <span>Open / Print</span>
@@ -1872,7 +1872,7 @@ export const OwnerTenantScreeningTab: React.FC<OwnerTenantScreeningTabProps> = (
                           await deleteOwnerRentalAgreement(a.id);
                           await onRefresh();
                         }}
-                        className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-700 hover:bg-red-100"
+                        className="inline-flex items-center gap-1 rounded-[10px] border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-700 hover:bg-red-100"
                       >
                         <Trash2 className="h-3 w-3" />
                         <span>Delete</span>

@@ -6,11 +6,11 @@ import {
   Building2,
   Home,
   KeyRound,
-  LayoutGrid,
   MapPin,
   Search,
   ShieldCheck,
   Store,
+  LayoutGrid,
   X,
 } from 'lucide-react';
 import {
@@ -21,8 +21,8 @@ import {
 import { recordRecentSearch } from '../lib/localPreferences';
 import { filterAndSortProperties } from '../lib/marketplaceService';
 import { FurnishingStatus, PropertyListing } from '../types/marketplace';
-import heroOdishaImg from '../assets/images/hero_odisha_home_1796042322629.jpg';
-import duskResidencesImg from '../assets/images/odisha_dusk_residences_1797010038079.jpg';
+import heroNavyAptsImg from '../assets/images/hero_navy_apartments_1797575035363.jpg';
+import balconyLoungeImg from '../assets/images/odisha_balcony_lounge_1797575035671.jpg';
 
 type HeroSearchTab = 'all' | 'homes' | 'apartments' | 'pg' | 'rooms' | 'commercial';
 
@@ -132,7 +132,7 @@ const AnimatedTabBadge: React.FC<AnimatedTabBadgeProps> = ({ count, active, load
     }
 
     let rafId = 0;
-    const duration = 260;
+    const duration = 240;
     const startTime = performance.now();
 
     const step = (now: number) => {
@@ -169,12 +169,12 @@ const AnimatedTabBadge: React.FC<AnimatedTabBadgeProps> = ({ count, active, load
     <span
       key={count}
       aria-label={`${count} live listings`}
-      className={`animate-count-badge inline-flex min-w-[20px] items-center justify-center rounded px-1.5 py-0.5 font-mono text-[11px] font-bold leading-none tabular-nums transition-colors duration-150 ${
+      className={`animate-count-badge inline-flex min-w-[20px] items-center justify-center rounded-md px-1.5 py-0.5 font-mono text-[11px] font-bold leading-none tabular-nums transition-colors duration-150 ${
         active
           ? 'bg-white/20 text-white'
           : count > 0
-            ? 'bg-[#0D9488]/12 text-[#0F766E]'
-            : 'bg-[#E5DFD3]/80 text-slate-500'
+            ? 'bg-[#16B8A6]/15 text-[#0F766E]'
+            : 'bg-[#E3E6F4] text-[#718096]'
       }`}
     >
       {displayValue}
@@ -206,7 +206,6 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
     [activeTab]
   );
 
-  // Scope tab badge counts dynamically to the active quick-selected or dropdown district
   const scopedListings = useMemo(() => {
     if (!districtSlug) return availableListings;
     return availableListings.filter((item) => item.districtSlug === districtSlug);
@@ -235,7 +234,6 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
     };
   }, [scopedListings]);
 
-  // Exact live match count preview matching the full search filter state
   const liveMatchCount = useMemo(() => {
     if (listingsLoading) return null;
     const category =
@@ -373,113 +371,158 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
   const isTopDistrictSelected = TOP_DISTRICTS.some((d) => d.slug === districtSlug);
 
   return (
-    <section className="relative bg-[#F6F3EC]">
-      {/* Upper Deep Coastal Odisha Navy Stage with Dusk Architectural Backdrop */}
-      <div className="relative overflow-hidden bg-[#071E36] text-white">
+    <section className="relative bg-[#F1F2FC]">
+      {/* Deep Navy Hero with Architectural Twilight Backdrop & Ambient Electric Glow */}
+      <div className="relative overflow-hidden bg-[#101B35] text-white">
         <img
-          src={duskResidencesImg}
+          src={heroNavyAptsImg}
           alt=""
           aria-hidden="true"
           referrerPolicy="no-referrer"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#06182C]/96 via-[#0A2B4F]/88 to-[#0B3357]/74"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#101B35]/95 via-[#172747]/88 to-[#101B35]/80"
         />
-        {/* Warm Sandstone & Teal Architectural Base Trim */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#0D9488] via-[#C89B54] to-[#EA580C]"
+          className="pointer-events-none absolute -top-28 -right-24 h-96 w-96 rounded-full bg-[#4169F5]/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-[#7955E8]/18 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6]"
         />
 
-        <div className="relative mx-auto max-w-7xl px-4 pt-8 pb-20 sm:px-6 sm:pt-12 sm:pb-24 lg:px-8 lg:pt-14 lg:pb-28">
-          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="relative mx-auto max-w-7xl px-4 pt-9 pb-20 sm:px-6 sm:pt-12 sm:pb-24 lg:px-8 lg:pt-14 lg:pb-28">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Editorial Column */}
-            <div className="flex flex-col justify-center lg:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#D4A85F]">
-                Odisha&rsquo;s Direct Rental Discovery &middot; {ODISHA_GEOGRAPHY_METADATA.totalDistricts}{' '}
-                Districts &middot; {ODISHA_GEOGRAPHY_METADATA.totalBlocks} Blocks
+            <div className="flex flex-col justify-center lg:col-span-6">
+              <p className="text-[12px] font-semibold tracking-wide text-[#16B8A6]">
+                Odisha&rsquo;s Direct Rental Platform &middot;{' '}
+                {ODISHA_GEOGRAPHY_METADATA.totalDistricts} Districts &middot;{' '}
+                {ODISHA_GEOGRAPHY_METADATA.totalBlocks} Blocks
               </p>
 
               <h1
-                className="mt-3 font-display font-extrabold tracking-tight text-white leading-[1.06]"
-                style={{ fontSize: 'clamp(2.25rem, 3.9vw, 3.55rem)' }}
+                className="mt-3 font-display font-bold tracking-tight text-white leading-[1.08]"
+                style={{ fontSize: 'clamp(2.25rem, 3.6vw, 3.25rem)' }}
               >
                 Find Your Place. Make It Home.
               </h1>
 
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-[17px]">
-                Discover genuine rental homes, apartments, PGs, single rooms, and commercial spaces
-                published directly by owners across every city, block, and NAC in Odisha.
+              <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-slate-200">
+                Discover verified rental houses, furnished flats, student PGs, single rooms, and
+                commercial spaces published directly by owners across every city, block, and NAC in
+                Odisha.
               </p>
 
-              {/* Clean unboxed marketplace facts row */}
-              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-white/15 pt-5 text-sm text-slate-200 tabular-nums">
+              {/* Floating-style Trust & Quick Action Row */}
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  to="/odisha-rentals"
+                  className="btn-gradient-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold whitespace-nowrap"
+                >
+                  <span>Browse Available Rentals</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/districts"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-[#172747]/80 px-4 py-2.5 text-[13px] font-semibold text-white hover:border-[#4169F5] hover:bg-[#1E325B] transition-colors whitespace-nowrap"
+                >
+                  <MapPin className="h-4 w-4 text-[#16B8A6]" aria-hidden="true" />
+                  <span>Explore 30 Districts</span>
+                </Link>
+              </div>
+
+              {/* Clean Live Metrics Row */}
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-white/12 pt-5 text-[13px] text-slate-200 tabular-nums">
                 <div>
-                  <span className="font-display font-bold text-white">
+                  <span className="font-semibold text-white">
                     {totalActiveListings > 0
                       ? `${totalActiveListings} Live Rentals`
                       : `${ODISHA_GEOGRAPHY_METADATA.totalDistricts} Districts`}
                   </span>
                   {totalActiveListings > 0 && activeDistrictsCount > 0 && (
-                    <span className="text-slate-300">
-                      {' '}
-                      across {activeDistrictsCount} districts
-                    </span>
+                    <span className="text-slate-300"> across {activeDistrictsCount} districts</span>
                   )}
                 </div>
-                <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/25 sm:inline-block" />
+                <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/20 sm:inline-block" />
                 <div>
-                  <span className="font-display font-bold text-white">
+                  <span className="font-semibold text-white">
                     {ODISHA_GEOGRAPHY_METADATA.totalBlocks} Blocks
                   </span>
-                  <span className="text-slate-300"> &amp; Urban Local Bodies</span>
+                  <span className="text-slate-300"> &amp; Urban Bodies</span>
                 </div>
-                <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/25 sm:inline-block" />
+                <span aria-hidden="true" className="hidden h-3.5 w-px bg-white/20 sm:inline-block" />
                 <div>
-                  <span className="font-display font-bold text-[#5EEAD4]">Direct Owner Connect</span>
-                  <span className="text-slate-300"> · Zero renter login</span>
+                  <span className="font-semibold text-[#16B8A6]">Direct Owner Connect</span>
+                  <span className="text-slate-300"> &middot; Zero renter login</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Architectural Odisha Showcase Frame */}
-            <div className="flex flex-col lg:col-span-5">
-              <div className="relative flex-1 min-h-[250px] sm:min-h-[290px] overflow-hidden rounded-2xl border border-white/20 bg-[#081F3A] shadow-[0_24px_55px_-16px_rgba(3,12,24,0.85)]">
-                {!heroImgFailed ? (
-                  <img
-                    src={heroOdishaImg}
-                    alt="Contemporary residential apartments and sunlit villas across Odisha neighborhoods"
-                    referrerPolicy="no-referrer"
-                    onError={() => setHeroImgFailed(true)}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0F3D6E] to-[#0D9488] p-8 text-white">
-                    <p className="font-display text-xl font-bold">
-                      GharSetu Odisha &mdash; Statewide Rental Discovery
-                    </p>
-                  </div>
-                )}
+            {/* Right Architectural Odisha Showcase + Floating Information Cards */}
+            <div className="relative lg:col-span-6">
+              <div className="relative overflow-hidden rounded-[18px] border border-white/15 bg-[#172747] shadow-[0_24px_60px_-15px_rgba(7,12,28,0.85)]">
+                <div className="aspect-[16/10] w-full overflow-hidden">
+                  {!heroImgFailed ? (
+                    <img
+                      src={balconyLoungeImg}
+                      alt="Bright sunlit contemporary 3BHK apartment living room opening onto a green balcony in Odisha"
+                      referrerPolicy="no-referrer"
+                      onError={() => setHeroImgFailed(true)}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#4169F5] to-[#7955E8] p-8 text-white">
+                      <p className="font-display text-[17px] font-bold">
+                        GharSetu Odisha &mdash; Statewide Rental Discovery
+                      </p>
+                    </div>
+                  )}
+                </div>
 
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#051425]/92 via-[#051425]/30 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101B35]/90 via-[#101B35]/20 to-transparent" />
 
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#5EEAD4]">
-                    <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Statewide Administrative Mapping</span>
-                  </div>
-                  <p className="mt-1.5 font-display text-base sm:text-lg font-bold leading-snug text-white">
-                    From Bhubaneswar &amp; Cuttack to every block, municipality, and NAC.
+                {/* Floating Info Card Top-Left */}
+                <div className="absolute left-3.5 top-3.5 sm:left-4 sm:top-4 max-w-[230px] rounded-[14px] border border-white/20 bg-[#101B35]/88 px-3.5 py-2.5 text-white shadow-lg backdrop-blur-md">
+                  <p className="text-[11px] font-semibold text-[#16B8A6]">
+                    Verified Geography
                   </p>
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-3 text-xs text-slate-200">
-                    <span>Direct owner contact &amp; transparent terms</span>
+                  <p className="mt-0.5 text-[13px] font-semibold leading-snug text-white">
+                    {ODISHA_GEOGRAPHY_METADATA.totalDistricts} Districts &middot;{' '}
+                    {ODISHA_GEOGRAPHY_METADATA.totalBlocks} Blocks
+                  </p>
+                </div>
+
+                {/* Floating Info Card Top-Right */}
+                <div className="hidden sm:block absolute right-4 top-4 rounded-[14px] border border-white/20 bg-white/95 px-3.5 py-2.5 text-[#17233D] shadow-lg backdrop-blur-md">
+                  <p className="text-[11px] font-medium text-[#718096]">Renter Access</p>
+                  <p className="mt-0.5 text-[13px] font-bold text-[#17233D]">
+                    100% Free &amp; Open
+                  </p>
+                </div>
+
+                {/* Bottom Architectural Caption Strip */}
+                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
+                  <div className="flex items-center gap-2 text-[12px] font-semibold text-[#16B8A6]">
+                    <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>Bhubaneswar &middot; Cuttack &middot; Puri &middot; Rourkela &middot; Sambalpur</span>
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-display text-[15px] sm:text-[16px] font-semibold text-white">
+                      Structured from District to Block, ULB &amp; Locality
+                    </p>
                     <Link
-                      to="/districts"
-                      className="inline-flex items-center gap-1 font-semibold text-[#D4A85F] hover:text-white transition-colors whitespace-nowrap"
+                      to="/calculator"
+                      className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#F28A35] hover:text-white transition-colors whitespace-nowrap"
                     >
-                      <span>Explore 30 districts</span>
+                      <span>Rent &amp; Utility Calculator</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </div>
@@ -490,23 +533,23 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
         </div>
       </div>
 
-      {/* Overlapping Prominent Tabbed Property Search Dock */}
-      <div className="relative z-10 mx-auto -mt-14 max-w-7xl px-4 pb-8 sm:-mt-16 sm:px-6 lg:px-8">
+      {/* Overlapping Premium Search Dock */}
+      <div className="relative z-10 mx-auto -mt-12 max-w-7xl px-4 pb-8 sm:-mt-14 sm:px-6 lg:px-8">
         <form
           onSubmit={handleSubmit}
-          className="relative overflow-hidden rounded-2xl border border-[#DFD7C8] bg-white p-4 shadow-[0_22px_50px_-18px_rgba(7,30,54,0.28)] sm:p-6"
+          className="relative overflow-hidden rounded-[18px] border border-[#17233D]/10 bg-white p-4 shadow-[0_20px_50px_-14px_rgba(16,27,53,0.22)] sm:p-6"
         >
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0F3D6E] via-[#0D9488] to-[#C89B54]"
+            className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6]"
           />
 
-          {/* Top Bar inside Search Dock: Rental Type Tabs with Animated Live Count Badges */}
-          <div className="flex flex-col gap-3 border-b border-[#EFEAE0] pb-4 pt-1 xl:flex-row xl:items-center xl:justify-between">
+          {/* Top Bar inside Search Dock: Rental Type Tabs */}
+          <div className="flex flex-col gap-3 border-b border-[#F1F2FC] pb-4 pt-1 xl:flex-row xl:items-center xl:justify-between">
             <div
               role="tablist"
               aria-label="Rental property types"
-              className="flex items-center gap-1.5 overflow-x-auto rounded-xl bg-[#EFEAE0]/80 p-1.5 no-scrollbar"
+              className="flex items-center gap-1.5 overflow-x-auto rounded-[14px] bg-[#F1F2FC] p-1.5 no-scrollbar"
             >
               {SEARCH_TABS.map(({ id, label, Icon }) => {
                 const active = activeTab === id;
@@ -518,10 +561,10 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                     role="tab"
                     aria-selected={active}
                     onClick={() => handleTabChange(id)}
-                    className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D6E] ${
+                    className={`inline-flex min-h-[38px] items-center gap-2 rounded-xl px-3.5 py-2 text-[13px] font-semibold transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169F5] ${
                       active
-                        ? 'bg-[#0F3D6E] text-white shadow-sm'
-                        : 'text-slate-700 hover:bg-white hover:text-[#071E36]'
+                        ? 'bg-gradient-to-r from-[#4169F5] to-[#7955E8] text-white shadow-sm'
+                        : 'text-[#17233D] hover:bg-white hover:text-[#4169F5]'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden={true} />
@@ -536,23 +579,23 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
               })}
             </div>
 
-            <div className="flex items-center justify-between gap-4 text-xs text-slate-600">
+            <div className="flex items-center justify-between gap-4 text-[12px] text-[#718096]">
               <span className="hidden 2xl:inline truncate max-w-[260px]">{activeTabMeta.hint}</span>
               <Link
                 to="/owner/list-property"
-                className="inline-flex items-center gap-1 font-semibold text-[#0F3D6E] hover:text-[#EA580C] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 font-semibold text-[#4169F5] hover:text-[#7955E8] transition-colors whitespace-nowrap shrink-0"
               >
-                <span>Are you a property owner? List free</span>
+                <span>Own a property? List free</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          {/* Quick-Select Top District Segmented Bar */}
-          <div className="mt-3.5 flex flex-wrap items-center gap-2 border-b border-[#EFEAE0] pb-3.5">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 whitespace-nowrap shrink-0">
-              <MapPin className="h-3.5 w-3.5 text-[#0D9488]" aria-hidden="true" />
-              <span>Quick District Filter:</span>
+          {/* Quick-Select Top District Bar */}
+          <div className="mt-3.5 flex flex-wrap items-center gap-2 border-b border-[#F1F2FC] pb-3.5">
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#17233D] whitespace-nowrap shrink-0">
+              <MapPin className="h-3.5 w-3.5 text-[#16B8A6]" aria-hidden="true" />
+              <span>Quick District:</span>
             </span>
 
             <div
@@ -564,19 +607,19 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                 type="button"
                 aria-pressed={districtSlug === ''}
                 onClick={() => handleQuickDistrictSelect('')}
-                className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-semibold transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D6E] ${
+                className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-3 py-1 text-[12px] font-semibold transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4169F5] ${
                   districtSlug === ''
-                    ? 'border-[#0F3D6E] bg-[#0F3D6E] text-white shadow-xs'
-                    : 'border-[#E5DFD3] bg-[#F6F3EC] text-slate-700 hover:border-[#0F3D6E]/45 hover:bg-white'
+                    ? 'border-[#4169F5] bg-[#4169F5] text-white shadow-xs'
+                    : 'border-[#17233D]/10 bg-[#F7F8FE] text-[#17233D] hover:border-[#4169F5]/40 hover:bg-white'
                 }`}
               >
                 <span>All Districts</span>
                 {!listingsLoading && (
                   <span
-                    className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none tabular-nums ${
+                    className={`rounded px-1.5 py-0.5 font-mono text-[11px] font-bold leading-none tabular-nums ${
                       districtSlug === ''
                         ? 'bg-white/20 text-white'
-                        : 'bg-[#E5DFD3]/80 text-slate-700'
+                        : 'bg-[#E3E6F4] text-[#17233D]'
                     }`}
                   >
                     {totalActiveListings}
@@ -593,21 +636,21 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                     type="button"
                     aria-pressed={selected}
                     onClick={() => handleQuickDistrictSelect(dist.slug)}
-                    className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-3 py-1 text-xs font-semibold transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D9488] ${
+                    className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-3 py-1 text-[12px] font-semibold transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16B8A6] ${
                       selected
-                        ? 'border-[#0D9488] bg-[#0D9488] text-white shadow-xs'
-                        : 'border-[#E5DFD3] bg-[#F6F3EC] text-slate-700 hover:border-[#0D9488]/60 hover:bg-white hover:text-[#071E36]'
+                        ? 'border-[#16B8A6] bg-[#16B8A6] text-white shadow-xs'
+                        : 'border-[#17233D]/10 bg-[#F7F8FE] text-[#17233D] hover:border-[#16B8A6]/60 hover:bg-white'
                     }`}
                   >
                     <span>{dist.name}</span>
                     {!listingsLoading && (
                       <span
-                        className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold leading-none tabular-nums ${
+                        className={`rounded px-1.5 py-0.5 font-mono text-[11px] font-bold leading-none tabular-nums ${
                           selected
                             ? 'bg-white/20 text-white'
                             : dCount > 0
-                              ? 'bg-[#0D9488]/12 text-[#0F766E]'
-                              : 'bg-[#E5DFD3]/70 text-slate-500'
+                              ? 'bg-[#16B8A6]/15 text-[#0F766E]'
+                              : 'bg-[#E3E6F4] text-[#718096]'
                         }`}
                       >
                         {dCount}
@@ -622,7 +665,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                   type="button"
                   aria-pressed={true}
                   onClick={() => handleQuickDistrictSelect('')}
-                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#0D9488] bg-[#0D9488] px-3 py-1 text-xs font-semibold text-white shadow-xs whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border border-[#16B8A6] bg-[#16B8A6] px-3 py-1 text-[12px] font-semibold text-white shadow-xs whitespace-nowrap shrink-0"
                 >
                   <span>{selectedDistrict.name}</span>
                   <X className="h-3 w-3" aria-hidden="true" />
@@ -633,7 +676,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
             {selectedDistrict && (
               <Link
                 to={`/odisha/${selectedDistrict.slug}`}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#0D9488] hover:text-[#0F3D6E] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#4169F5] hover:text-[#7955E8] transition-colors whitespace-nowrap shrink-0"
               >
                 <span>Open {selectedDistrict.name} page</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -644,7 +687,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
           {/* Search Controls Grid */}
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
             <div className="lg:col-span-3">
-              <label htmlFor="hero-district" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="hero-district" className="block text-[12px] font-semibold text-[#17233D]">
                 District
               </label>
               <select
@@ -654,7 +697,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                   setDistrictSlug(e.target.value);
                   setBlockOrUlb('');
                 }}
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#D8D0C1] bg-[#FAF8F4] px-3 py-2.5 text-sm text-slate-900 focus:border-[#0F3D6E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F3D6E]/15"
+                className="mt-1.5 min-h-[42px] w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/20"
               >
                 <option value="">All 30 Districts</option>
                 {ODISHA_DISTRICTS.map((d) => (
@@ -666,7 +709,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
             </div>
 
             <div className="lg:col-span-3">
-              <label htmlFor="hero-block" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="hero-block" className="block text-[12px] font-semibold text-[#17233D]">
                 Block / City / Town
               </label>
               <select
@@ -674,7 +717,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                 value={blockOrUlb}
                 onChange={(e) => setBlockOrUlb(e.target.value)}
                 disabled={!selectedDistrict}
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#D8D0C1] bg-[#FAF8F4] px-3 py-2.5 text-sm text-slate-900 disabled:bg-slate-100 disabled:text-slate-400 focus:border-[#0F3D6E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F3D6E]/15"
+                className="mt-1.5 min-h-[42px] w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] disabled:bg-slate-100 disabled:text-[#718096] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/20"
               >
                 <option value="">
                   {selectedDistrict ? 'Any Block / City / Town' : 'Select district first'}
@@ -701,14 +744,14 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
             </div>
 
             <div className="lg:col-span-2">
-              <label htmlFor="hero-budget" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="hero-budget" className="block text-[12px] font-semibold text-[#17233D]">
                 Max Monthly Rent
               </label>
               <select
                 id="hero-budget"
                 value={budgetMax}
                 onChange={(e) => setBudgetMax(e.target.value)}
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#D8D0C1] bg-[#FAF8F4] px-3 py-2.5 text-sm text-slate-900 focus:border-[#0F3D6E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F3D6E]/15"
+                className="mt-1.5 min-h-[42px] w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/20"
               >
                 <option value="">Any Budget</option>
                 <option value="5000">Up to ₹5,000</option>
@@ -719,17 +762,16 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
               </select>
             </div>
 
-            {/* Dynamic 4th Field based on selected rental tab */}
             {activeTab === 'pg' || activeTab === 'rooms' ? (
               <div className="lg:col-span-2">
-                <label htmlFor="hero-tenant" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="hero-tenant" className="block text-[12px] font-semibold text-[#17233D]">
                   Tenant Type
                 </label>
                 <select
                   id="hero-tenant"
                   value={tenantPref}
                   onChange={(e) => setTenantPref(e.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#D8D0C1] bg-[#FAF8F4] px-3 py-2.5 text-sm text-slate-900 focus:border-[#0F3D6E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F3D6E]/15"
+                  className="mt-1.5 min-h-[42px] w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/20"
                 >
                   <option value="">Any Resident</option>
                   <option value="Student">Student</option>
@@ -743,7 +785,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
               <div className="lg:col-span-2">
                 <label
                   htmlFor="hero-commercial-use"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-[12px] font-semibold text-[#17233D]"
                 >
                   Use Preference
                 </label>
@@ -751,7 +793,7 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                   id="hero-commercial-use"
                   value={tenantPref}
                   onChange={(e) => setTenantPref(e.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#D8D0C1] bg-[#FAF8F4] px-3 py-2.5 text-sm text-slate-900 focus:border-[#0F3D6E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F3D6E]/15"
+                  className="mt-1.5 min-h-[42px] w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/20"
                 >
                   <option value="">Any Business Use</option>
                   <option value="Shopkeeper">Shop / Retail</option>
@@ -762,14 +804,14 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
               </div>
             ) : (
               <div className="lg:col-span-2">
-                <label htmlFor="hero-bhk" className="block text-xs font-semibold text-slate-700">
+                <label htmlFor="hero-bhk" className="block text-[12px] font-semibold text-[#17233D]">
                   Configuration
                 </label>
                 <select
                   id="hero-bhk"
                   value={bhk}
                   onChange={(e) => setBhk(e.target.value)}
-                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#D8D0C1] bg-[#FAF8F4] px-3 py-2.5 text-sm text-slate-900 focus:border-[#0F3D6E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F3D6E]/15"
+                  className="mt-1.5 min-h-[42px] w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/20"
                 >
                   <option value="">Any Size / BHK</option>
                   <option value="1 RK">1 RK / Studio</option>
@@ -783,14 +825,14 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
             )}
 
             <div className="lg:col-span-2">
-              <label htmlFor="hero-furnishing" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="hero-furnishing" className="block text-[12px] font-semibold text-[#17233D]">
                 Furnishing
               </label>
               <select
                 id="hero-furnishing"
                 value={furnishing}
                 onChange={(e) => setFurnishing(e.target.value)}
-                className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#D8D0C1] bg-[#FAF8F4] px-3 py-2.5 text-sm text-slate-900 focus:border-[#0F3D6E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F3D6E]/15"
+                className="mt-1.5 min-h-[42px] w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/20"
               >
                 <option value="">Any Furnishing</option>
                 <option value="unfurnished">Unfurnished</option>
@@ -800,11 +842,11 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
             </div>
           </div>
 
-          {/* Locality Keyword Bar + Primary Coral Search CTA */}
+          {/* Locality Keyword Bar + Primary Orange Search CTA */}
           <div className="mt-3.5 flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <MapPin
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0D9488]"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#16B8A6]"
                 aria-hidden="true"
               />
               <input
@@ -814,22 +856,20 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
                 onChange={(e) => setQueryText(e.target.value)}
                 aria-label="Locality, landmark, or PIN code"
                 placeholder="Search locality, landmark, or PIN code (e.g. Patia, Nayapalli, CDA Sector 6, 751024)"
-                className="min-h-[48px] w-full rounded-xl border border-[#D8D0C1] bg-[#FAF8F4] py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F3D6E] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0F3D6E]/15"
+                className="min-h-[46px] w-full rounded-xl border border-[#17233D]/12 bg-[#F7F8FE] py-2.5 pl-10 pr-4 text-[13px] sm:text-[14px] text-[#17233D] placeholder:text-[#718096] focus:border-[#4169F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4169F5]/20"
               />
             </div>
 
             <button
               type="submit"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#F06418] to-[#EA580C] px-7 py-2.5 text-sm font-semibold text-white shadow-[0_10px_22px_-8px_rgba(234,88,12,0.7)] hover:from-[#EA580C] hover:to-[#C2410C] transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] focus-visible:ring-offset-2"
+              className="btn-cta-orange inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-6 py-2.5 text-[13px] sm:text-[14px] font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28A35] focus-visible:ring-offset-2"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
               <span>
-                {selectedDistrict
-                  ? `Search ${selectedDistrict.name}`
-                  : 'Search Properties'}
+                {selectedDistrict ? `Search ${selectedDistrict.name}` : 'Search Properties'}
               </span>
               {liveMatchCount !== null && (
-                <span className="rounded bg-white/20 px-2 py-0.5 font-mono text-xs font-bold leading-none tabular-nums">
+                <span className="rounded-md bg-white/20 px-2 py-0.5 font-mono text-[12px] font-bold leading-none tabular-nums">
                   {liveMatchCount}
                 </span>
               )}
@@ -837,22 +877,22 @@ export const HeroSearch: React.FC<HeroSearchProps> = ({
           </div>
 
           {/* Interactive Popular Cities Quick Links */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#EFEAE0] pt-3.5">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#F1F2FC] pt-3.5">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-xs font-semibold text-slate-600">Popular city hubs:</span>
+              <span className="mr-1 text-[12px] font-semibold text-[#718096]">Popular hubs:</span>
               {QUICK_ODISHA_HUBS.map((hub) => (
                 <button
                   key={hub.label}
                   type="button"
                   onClick={() => handleQuickHubClick(hub)}
-                  className="rounded-lg border border-[#E5DFD3] bg-[#F6F3EC] px-2.5 py-1.5 text-xs font-semibold text-[#0F3D6E] hover:border-[#0D9488] hover:bg-white hover:text-[#0D9488] transition-colors whitespace-nowrap shrink-0"
+                  className="rounded-xl border border-[#17233D]/10 bg-[#F1F2FC] px-3 py-1.5 text-[12px] font-semibold text-[#17233D] hover:border-[#4169F5] hover:bg-white hover:text-[#4169F5] transition-colors whitespace-nowrap shrink-0"
                 >
                   {hub.label}
                 </button>
               ))}
             </div>
 
-            <span className="text-xs font-medium text-slate-500">
+            <span className="text-[12px] font-medium text-[#718096]">
               All 30 districts covered &middot; Browse freely without sign-up
             </span>
           </div>

@@ -494,7 +494,7 @@ export const AdminDashboardPage: React.FC = () => {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-xl border border-slate-200 bg-white p-8 text-sm text-slate-600">
+        <div className="surface-architectural rounded-[16px] p-8 text-[13px] font-medium text-[#718096]">
           Verifying session permissions...
         </div>
       </div>
@@ -504,29 +504,29 @@ export const AdminDashboardPage: React.FC = () => {
   if (!firebaseUser) {
     return (
       <div className="mx-auto max-w-md px-4 py-20">
-        <div className="surface-architectural overflow-hidden rounded-2xl">
-          <div className="h-1.5 w-full bg-gradient-to-r from-[#071E36] via-[#C89B54] to-[#EA580C]" />
+        <div className="surface-architectural overflow-hidden rounded-[18px]">
+          <div className="h-1.5 w-full bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6]" />
           <div className="p-8">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2F7] text-[#0F3D6E]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-[#4169F5]/10 text-[#4169F5]">
               <ShieldCheck className="h-6 w-6" aria-hidden="true" />
             </div>
-            <h1 className="mt-5 font-display text-2xl font-extrabold text-[#071E36]">
+            <h1 className="mt-5 font-display text-[22px] font-extrabold text-[#17233D]">
               Operations &amp; Moderation Console
             </h1>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-[13px] leading-relaxed text-[#718096]">
               Sign in with an authorized GharSetu Odisha administrator Google account to access
               moderation, identity verification, and governance controls.
             </p>
             <button
               type="button"
               onClick={() => signInWithGoogle()}
-              className="mt-6 w-full rounded-xl bg-gradient-to-b from-[#0F3D6E] to-[#0A2C52] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:from-[#0C335E] hover:to-[#071E36] transition-all"
+              className="btn-gradient-primary mt-6 w-full rounded-[12px] px-4 py-3 text-[13px] font-semibold text-white"
             >
               Sign In with Google
             </button>
             <Link
               to="/"
-              className="mt-4 block text-center text-xs font-medium text-slate-500 hover:text-slate-700"
+              className="mt-4 block text-center text-[12px] font-medium text-[#718096] hover:text-[#17233D]"
             >
               Return to Public Marketplace
             </Link>
@@ -539,31 +539,34 @@ export const AdminDashboardPage: React.FC = () => {
   if (!isAdmin) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20">
-        <div className="rounded-2xl border border-red-200 bg-white p-8 shadow-sm">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-red-700">
-            <ShieldAlert className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <h1 className="mt-5 font-display text-xl font-bold text-slate-900">
-            Administrator Access Required
-          </h1>
-          <p className="mt-2 text-sm text-slate-600">
-            Signed in as <span className="font-medium text-slate-900">{firebaseUser.email}</span>.
-            This account does not hold moderation privileges for GharSetu Odisha.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              to="/owner/dashboard"
-              className="rounded-lg bg-[#0F3D6E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0B2E54]"
-            >
-              Go to Owner Dashboard
-            </Link>
-            <button
-              type="button"
-              onClick={() => signOutUser()}
-              className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-            >
-              Switch Account
-            </button>
+        <div className="surface-architectural overflow-hidden rounded-[18px]">
+          <div className="h-1.5 w-full bg-gradient-to-r from-red-600 to-[#F28A35]" />
+          <div className="p-8">
+            <div className="flex h-11 w-11 items-center justify-center rounded-[12px] bg-red-50 text-red-700">
+              <ShieldAlert className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <h1 className="mt-5 font-display text-[20px] font-bold text-[#17233D]">
+              Administrator Access Required
+            </h1>
+            <p className="mt-2 text-[13px] leading-relaxed text-[#718096]">
+              Signed in as <span className="font-semibold text-[#17233D]">{firebaseUser.email}</span>.
+              This account does not hold moderation privileges for GharSetu Odisha.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/owner/dashboard"
+                className="btn-gradient-primary rounded-[12px] px-4 py-2 text-[13px] font-semibold text-white"
+              >
+                Go to Owner Dashboard
+              </Link>
+              <button
+                type="button"
+                onClick={() => signOutUser()}
+                className="rounded-[12px] border border-[#17233D]/15 bg-white px-4 py-2 text-[13px] font-medium text-[#17233D] hover:bg-[#F7F8FE]"
+              >
+                Switch Account
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -571,23 +574,23 @@ export const AdminDashboardPage: React.FC = () => {
   }
 
   return (
-    <div>
-      {/* Coastal Navy Operations Header */}
-      <div className="banner-coastal-navy relative overflow-hidden border-b border-[#143B64] text-white">
+    <div className="bg-[#F1F2FC] min-h-screen">
+      {/* Deep Navy Operations Header */}
+      <div className="banner-coastal-navy relative overflow-hidden border-b border-white/10 text-white">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#0D9488] via-[#C89B54] to-[#EA580C]"
+          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6]"
         />
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#D4A85F]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#16B8A6]">
                 GharSetu Odisha Internal Operations
               </p>
-              <h1 className="mt-1 font-display text-2xl font-extrabold text-white sm:text-3xl">
+              <h1 className="mt-1 font-display text-[26px] font-extrabold text-white sm:text-[30px]">
                 Moderation &amp; Coverage Console
               </h1>
-              <p className="mt-1 text-sm text-slate-300">
+              <p className="mt-1 text-[13px] text-slate-300">
                 Signed in as {firebaseUser.email} &middot; Platform listing data only
               </p>
             </div>
@@ -596,14 +599,14 @@ export const AdminDashboardPage: React.FC = () => {
                 type="button"
                 onClick={() => loadConsoleData()}
                 disabled={dataLoading}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/20 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-[12px] border border-white/20 bg-white/10 px-3.5 py-2 text-[12px] font-semibold text-white hover:bg-white/20 disabled:opacity-50"
               >
                 <RefreshCw className={`h-3.5 w-3.5 ${dataLoading ? 'animate-spin' : ''}`} />
                 Refresh Data
               </button>
               <Link
                 to="/odisha-rentals"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-b from-[#F06418] to-[#EA580C] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:from-[#EA580C] hover:to-[#C2410C]"
+                className="btn-cta-orange inline-flex items-center gap-1.5 rounded-[12px] px-4 py-2 text-[12px] font-semibold text-white"
               >
                 View Live Marketplace
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -615,9 +618,9 @@ export const AdminDashboardPage: React.FC = () => {
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {toast && (
-          <div className="mb-4 flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+          <div className="mb-4 flex items-center justify-between rounded-[14px] border border-[#16B8A6]/30 bg-[#16B8A6]/10 px-4 py-3 text-[13px] text-[#0F9687]">
             <span className="flex items-center gap-2 font-medium">
-              <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+              <CheckCircle2 className="h-4 w-4 text-[#0F9687]" />
               {toast}
             </span>
             <button type="button" onClick={() => setToast(null)} aria-label="Dismiss notification">
@@ -627,7 +630,7 @@ export const AdminDashboardPage: React.FC = () => {
         )}
 
         {error && (
-          <div className="mb-4 flex items-center justify-between rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
+          <div className="mb-4 flex items-center justify-between rounded-[14px] border border-red-200 bg-red-50 px-4 py-3 text-[13px] text-red-900">
             <span className="flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 text-red-700 shrink-0" />
               {error}
@@ -640,60 +643,60 @@ export const AdminDashboardPage: React.FC = () => {
 
         {/* Real Database Summary Strip */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          <div className="surface-architectural rounded-2xl p-4">
-            <p className="text-xs font-semibold text-slate-500">Total Listings</p>
-            <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#071E36]">
+          <div className="surface-architectural rounded-[16px] p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#718096]">Total Listings</p>
+            <p className="mt-1 font-mono text-[22px] font-extrabold tabular-nums text-[#17233D]">
               {metrics.totalProperties}
             </p>
-            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+            <p className="mt-0.5 text-[11px] text-[#718096] tabular-nums">
               {metrics.publishedCount} live &middot; {metrics.rentedCount} rented
             </p>
           </div>
-          <div className="surface-architectural rounded-2xl p-4">
-            <p className="text-xs font-semibold text-slate-500">Pending Review</p>
-            <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-amber-700">
+          <div className="surface-architectural rounded-[16px] p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#718096]">Pending Review</p>
+            <p className="mt-1 font-mono text-[22px] font-extrabold tabular-nums text-[#C26216]">
               {metrics.pendingReviewCount}
             </p>
-            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+            <p className="mt-0.5 text-[11px] text-[#718096] tabular-nums">
               {metrics.duplicateFlags} duplicate flag{metrics.duplicateFlags === 1 ? '' : 's'}
             </p>
           </div>
-          <div className="surface-architectural rounded-2xl p-4">
-            <p className="text-xs font-semibold text-slate-500">Owner Accounts</p>
-            <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#071E36]">
+          <div className="surface-architectural rounded-[16px] p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#718096]">Owner Accounts</p>
+            <p className="mt-1 font-mono text-[22px] font-extrabold tabular-nums text-[#17233D]">
               {metrics.totalOwners}
             </p>
-            <p className="mt-0.5 text-xs text-slate-500">Registered owners</p>
+            <p className="mt-0.5 text-[11px] text-[#718096]">Registered owners</p>
           </div>
-          <div className="surface-architectural rounded-2xl p-4">
-            <p className="text-xs font-semibold text-slate-500">Pending ID Checks</p>
-            <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#0F3D6E]">
+          <div className="surface-architectural rounded-[16px] p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#718096]">Pending ID Checks</p>
+            <p className="mt-1 font-mono text-[22px] font-extrabold tabular-nums text-[#4169F5]">
               {metrics.pendingVerifications}
             </p>
-            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+            <p className="mt-0.5 text-[11px] text-[#718096] tabular-nums">
               {verifications.length} total requests
             </p>
           </div>
-          <div className="surface-architectural rounded-2xl p-4">
-            <p className="text-xs font-semibold text-slate-500">Open Reports</p>
-            <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-red-700">
+          <div className="surface-architectural rounded-[16px] p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#718096]">Open Reports</p>
+            <p className="mt-1 font-mono text-[22px] font-extrabold tabular-nums text-red-700">
               {metrics.openReports}
             </p>
-            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+            <p className="mt-0.5 text-[11px] text-[#718096] tabular-nums">
               {metrics.totalEnquiries} total enquiries
             </p>
           </div>
-          <div className="surface-architectural rounded-2xl p-4">
-            <p className="text-xs font-semibold text-slate-500">District Coverage</p>
-            <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums text-[#071E36]">
+          <div className="surface-architectural rounded-[16px] p-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#718096]">District Coverage</p>
+            <p className="mt-1 font-mono text-[22px] font-extrabold tabular-nums text-[#0F9687]">
               {metrics.districtsWithListings}/30
             </p>
-            <p className="mt-0.5 text-xs text-slate-500">Districts with listings</p>
+            <p className="mt-0.5 text-[11px] text-[#718096]">Districts with listings</p>
           </div>
         </div>
 
       {/* Navigation Tabs */}
-      <div className="mt-6 flex items-center gap-1 overflow-x-auto border-b border-slate-200">
+      <div className="mt-6 flex items-center gap-1 overflow-x-auto border-b border-[#17233D]/10">
         {(
           [
             { id: 'moderation', label: 'Listings Moderation', icon: Building2, badge: metrics.pendingReviewCount },
@@ -712,16 +715,16 @@ export const AdminDashboardPage: React.FC = () => {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors ${
+              className={`inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-3 text-[13px] font-semibold transition-colors ${
                 active
-                  ? 'border-[#0F3D6E] text-[#0F3D6E]'
-                  : 'border-transparent text-slate-600 hover:text-slate-900'
+                  ? 'border-[#4169F5] text-[#4169F5]'
+                  : 'border-transparent text-[#718096] hover:text-[#17233D]'
               }`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
               <span>{item.label}</span>
               {typeof item.badge === 'number' && item.badge > 0 && (
-                <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-slate-800">
+                <span className="rounded-md bg-[#4169F5]/10 px-1.5 py-0.5 font-mono text-[11px] font-bold tabular-nums text-[#4169F5]">
                   {item.badge}
                 </span>
               )}
@@ -733,21 +736,21 @@ export const AdminDashboardPage: React.FC = () => {
       {/* TAB 1: LISTINGS MODERATION */}
       {tab === 'moderation' && (
         <div className="mt-6 space-y-4">
-          <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center">
+          <div className="surface-architectural flex flex-col gap-3 rounded-[16px] p-4 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#718096]" />
               <input
                 type="text"
                 value={propQuery}
                 onChange={(e) => setPropQuery(e.target.value)}
                 placeholder="Search by Property ID (OD-RNT-...), title, owner, district, locality..."
-                className="w-full rounded-lg border border-slate-200 pl-9 pr-3 py-2 text-sm text-slate-900 focus:border-[#0F3D6E] focus:outline-none"
+                className="w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] pl-9 pr-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
               />
             </div>
             <select
               value={propDistrictFilter}
               onChange={(e) => setPropDistrictFilter(e.target.value)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700"
+              className="rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
             >
               <option value="">All 30 Districts</option>
               {ODISHA_DISTRICTS.map((d) => (
@@ -759,7 +762,7 @@ export const AdminDashboardPage: React.FC = () => {
             <select
               value={propStatusFilter}
               onChange={(e) => setPropStatusFilter(e.target.value)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700"
+              className="rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
             >
               <option value="all">All Statuses</option>
               <option value="pending_review">Pending Review</option>
@@ -774,20 +777,20 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           {filteredProperties.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-12 text-center">
-              <Building2 className="mx-auto h-9 w-9 text-slate-300" />
-              <h2 className="mt-3 text-base font-semibold text-slate-900">
+            <div className="surface-architectural rounded-[18px] p-12 text-center">
+              <Building2 className="mx-auto h-9 w-9 text-[#718096]/50" />
+              <h2 className="mt-3 text-[16px] font-semibold text-[#17233D]">
                 No matching listings found
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-[13px] text-[#718096]">
                 When owners submit listings across Odisha, they will appear here for review and
                 moderation.
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-              <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-                <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
+            <div className="surface-architectural overflow-x-auto rounded-[18px]">
+              <table className="min-w-full divide-y divide-[#17233D]/10 text-left text-[13px]">
+                <thead className="bg-[#F7F8FE] text-[11px] font-bold uppercase tracking-wider text-[#718096]">
                   <tr>
                     <th className="px-4 py-3">Property</th>
                     <th className="px-4 py-3">Location</th>
@@ -797,51 +800,51 @@ export const AdminDashboardPage: React.FC = () => {
                     <th className="px-4 py-3">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-y divide-[#17233D]/10 bg-white">
                   {filteredProperties.map((prop) => (
-                    <tr key={prop.id} className="hover:bg-slate-50/70">
+                    <tr key={prop.id} className="hover:bg-[#F7F8FE]/80">
                       <td className="px-4 py-3.5 align-top">
-                        <div className="font-mono text-xs text-slate-500">{prop.propertyCode}</div>
-                        <div className="mt-0.5 font-semibold text-slate-900 line-clamp-1">
+                        <div className="font-mono text-[11px] text-[#718096]">{prop.propertyCode}</div>
+                        <div className="mt-0.5 font-semibold text-[#17233D] line-clamp-1">
                           {prop.title}
                         </div>
-                        <div className="mt-0.5 text-xs text-slate-500">
+                        <div className="mt-0.5 text-[11px] text-[#718096]">
                           {prop.propertyType} &middot; {prop.photoCount || 0} photos
                           {prop.propertyVerified && (
-                            <span className="ml-2 font-medium text-emerald-700">
+                            <span className="ml-2 font-semibold text-[#0F9687]">
                               &bull; Property Verified
                             </span>
                           )}
                           {prop.flaggedDuplicate && (
-                            <span className="ml-2 font-medium text-amber-700">
+                            <span className="ml-2 font-semibold text-[#C26216]">
                               &bull; Possible Duplicate
                             </span>
                           )}
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 align-top text-xs text-slate-700">
-                        <div className="font-medium text-slate-900">{prop.districtName}</div>
+                      <td className="px-4 py-3.5 align-top text-[12px] text-[#718096]">
+                        <div className="font-semibold text-[#17233D]">{prop.districtName}</div>
                         <div>{prop.blockName || prop.ulbName || '—'}</div>
-                        <div className="text-slate-500">{prop.locality}</div>
+                        <div>{prop.locality}</div>
                       </td>
-                      <td className="px-4 py-3.5 align-top text-xs">
-                        <div className="font-medium text-slate-900">{prop.ownerName}</div>
-                        <div className="text-slate-500">{prop.ownerType || 'Owner'}</div>
+                      <td className="px-4 py-3.5 align-top text-[12px]">
+                        <div className="font-semibold text-[#17233D]">{prop.ownerName}</div>
+                        <div className="text-[#718096]">{prop.ownerType || 'Owner'}</div>
                       </td>
-                      <td className="px-4 py-3.5 align-top font-mono text-sm font-semibold tabular-nums text-slate-900">
+                      <td className="px-4 py-3.5 align-top font-mono text-[13px] font-bold tabular-nums text-[#17233D]">
                         {formatINR(prop.monthlyRent)}
                       </td>
                       <td className="px-4 py-3.5 align-top">
-                        <span className="inline-block rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-800">
+                        <span className="inline-block rounded-md border border-[#17233D]/10 bg-[#F7F8FE] px-2 py-0.5 text-[11px] font-semibold text-[#17233D]">
                           {prop.status}
                         </span>
-                        <div className="mt-1 text-xs text-slate-500">{prop.availabilityStatus}</div>
+                        <div className="mt-1 text-[11px] text-[#718096]">{prop.availabilityStatus}</div>
                       </td>
                       <td className="px-4 py-3.5 align-top">
                         <div className="flex flex-wrap gap-1.5">
                           <Link
                             to={`/property/${prop.slug}`}
-                            className="rounded border border-slate-200 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                            className="rounded-[8px] border border-[#17233D]/15 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#17233D] hover:bg-[#F7F8FE]"
                           >
                             View
                           </Link>
@@ -852,7 +855,7 @@ export const AdminDashboardPage: React.FC = () => {
                               setModAction('approve');
                               setModNote(prop.moderationNote || '');
                             }}
-                            className="rounded bg-[#0F3D6E] px-2 py-1 text-xs font-medium text-white hover:bg-[#0B2E54]"
+                            className="btn-gradient-primary rounded-[8px] px-2.5 py-1 text-[11px] font-semibold text-white"
                           >
                             Moderate
                           </button>
@@ -871,12 +874,12 @@ export const AdminDashboardPage: React.FC = () => {
       {tab === 'verifications' && (
         <div className="mt-6 space-y-4">
           {verifications.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-12 text-center">
-              <FileCheck2 className="mx-auto h-9 w-9 text-slate-300" />
-              <h2 className="mt-3 text-base font-semibold text-slate-900">
+            <div className="surface-architectural rounded-[18px] p-12 text-center">
+              <FileCheck2 className="mx-auto h-9 w-9 text-[#718096]/50" />
+              <h2 className="mt-3 text-[16px] font-semibold text-[#17233D]">
                 No owner verification requests yet
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-[13px] text-[#718096]">
                 When owners upload ID or ownership documents for review, their submissions appear
                 here.
               </p>
@@ -886,42 +889,42 @@ export const AdminDashboardPage: React.FC = () => {
               {verifications.map((ver) => (
                 <div
                   key={ver.id}
-                  className="rounded-xl border border-slate-200 bg-white p-5 flex flex-col justify-between"
+                  className="surface-architectural rounded-[16px] p-5 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h3 className="text-base font-semibold text-slate-900">{ver.ownerName}</h3>
-                        <p className="text-xs text-slate-500">
+                        <h3 className="text-[15px] font-bold text-[#17233D]">{ver.ownerName}</h3>
+                        <p className="text-[12px] text-[#718096]">
                           {ver.idType}
                           {ver.idLastFour ? ` (ending ••••${ver.idLastFour})` : ''} &middot;{' '}
                           Submitted {formatTimestamp(ver.createdAt)}
                         </p>
                       </div>
                       <span
-                        className={`rounded border px-2 py-0.5 text-xs font-semibold ${
+                        className={`rounded-md border px-2 py-0.5 text-[11px] font-bold uppercase ${
                           ver.status === 'approved'
-                            ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                            ? 'border-[#16B8A6]/30 bg-[#16B8A6]/10 text-[#0F9687]'
                             : ver.status === 'rejected'
                             ? 'border-red-200 bg-red-50 text-red-800'
-                            : 'border-amber-200 bg-amber-50 text-amber-800'
+                            : 'border-[#F28A35]/30 bg-[#F28A35]/10 text-[#C26216]'
                         }`}
                       >
                         {ver.status}
                       </span>
                     </div>
                     {ver.note && (
-                      <p className="mt-3 rounded-lg bg-slate-50 p-3 text-xs text-slate-700">
+                      <p className="mt-3 rounded-[10px] bg-[#F7F8FE] p-3 text-[12px] text-[#17233D]">
                         Owner note: {ver.note}
                       </p>
                     )}
                     {ver.adminNote && (
-                      <p className="mt-2 text-xs text-slate-500">Moderator note: {ver.adminNote}</p>
+                      <p className="mt-2 text-[12px] text-[#718096]">Moderator note: {ver.adminNote}</p>
                     )}
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                    <span className="font-mono text-xs text-slate-400">UID: {ver.ownerUid.slice(0, 12)}...</span>
+                  <div className="mt-4 flex items-center justify-between border-t border-[#17233D]/10 pt-3">
+                    <span className="font-mono text-[11px] text-[#718096]">UID: {ver.ownerUid.slice(0, 12)}...</span>
                     <button
                       type="button"
                       onClick={() => {
@@ -930,7 +933,7 @@ export const AdminDashboardPage: React.FC = () => {
                         setVerNote(ver.adminNote || '');
                         loadVerificationDocPreview(ver.documentUrl);
                       }}
-                      className="rounded-lg bg-[#0F3D6E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0B2E54]"
+                      className="btn-gradient-primary rounded-[10px] px-3 py-1.5 text-[12px] font-semibold text-white"
                     >
                       Inspect &amp; Review
                     </button>
@@ -945,14 +948,14 @@ export const AdminDashboardPage: React.FC = () => {
       {/* TAB 3: REPORTS */}
       {tab === 'reports' && (
         <div className="mt-6 space-y-4">
-          <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4">
-            <span className="text-sm font-medium text-slate-700">
-              Visitor Listing Reports ({filteredReports.length})
+          <div className="surface-architectural flex items-center justify-between rounded-[16px] p-4">
+            <span className="text-[13px] font-semibold text-[#17233D]">
+              Visitor Listing Reports (<span className="font-mono tabular-nums">{filteredReports.length}</span>)
             </span>
             <select
               value={reportStatusFilter}
               onChange={(e) => setReportStatusFilter(e.target.value)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700"
+              className="rounded-[10px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-1.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
             >
               <option value="all">All Reports</option>
               <option value="open">Open</option>
@@ -963,12 +966,12 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
 
           {filteredReports.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-white p-12 text-center">
-              <Flag className="mx-auto h-9 w-9 text-slate-300" />
-              <h2 className="mt-3 text-base font-semibold text-slate-900">
+            <div className="surface-architectural rounded-[18px] p-12 text-center">
+              <Flag className="mx-auto h-9 w-9 text-[#718096]/50" />
+              <h2 className="mt-3 text-[16px] font-semibold text-[#17233D]">
                 No reports in this queue
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-[13px] text-[#718096]">
                 Visitor reports submitted from property detail pages appear here with district and
                 reason context.
               </p>
@@ -978,21 +981,21 @@ export const AdminDashboardPage: React.FC = () => {
               {filteredReports.map((rep) => (
                 <div
                   key={rep.id}
-                  className="rounded-xl border border-slate-200 bg-white p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+                  className="surface-architectural rounded-[16px] p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-mono text-slate-500">{rep.propertyCode}</span>
+                    <div className="flex flex-wrap items-center gap-2 text-[12px]">
+                      <span className="font-mono text-[#718096]">{rep.propertyCode}</span>
                       <span className="font-semibold text-red-700">{rep.reason}</span>
-                      <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-slate-700">
+                      <span className="rounded-md border border-[#17233D]/10 bg-[#F7F8FE] px-2 py-0.5 font-semibold text-[#17233D]">
                         {rep.status}
                       </span>
                     </div>
-                    <h3 className="mt-1 font-semibold text-slate-900">{rep.propertyTitle}</h3>
+                    <h3 className="mt-1 text-[15px] font-bold text-[#17233D]">{rep.propertyTitle}</h3>
                     {rep.explanation && (
-                      <p className="mt-1 text-sm text-slate-600">{rep.explanation}</p>
+                      <p className="mt-1 text-[13px] text-[#718096]">{rep.explanation}</p>
                     )}
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-[11px] font-mono text-[#718096]">
                       Reported {formatTimestamp(rep.createdAt)}
                       {rep.districtSlug ? ` · District: ${rep.districtSlug}` : ''}
                     </p>
@@ -1000,7 +1003,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <div className="flex items-center gap-2 shrink-0">
                     <Link
                       to={`/property/${rep.propertyId}`}
-                      className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                      className="rounded-[10px] border border-[#17233D]/15 bg-white px-3 py-1.5 text-[12px] font-semibold text-[#17233D] hover:bg-[#F7F8FE]"
                     >
                       Inspect Listing
                     </Link>
@@ -1011,7 +1014,7 @@ export const AdminDashboardPage: React.FC = () => {
                         setRepStatus(rep.status === 'open' ? 'resolved' : rep.status);
                         setRepNote(rep.resolutionNote || '');
                       }}
-                      className="rounded-lg bg-[#0F3D6E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0B2E54]"
+                      className="btn-gradient-primary rounded-[10px] px-3 py-1.5 text-[12px] font-semibold text-white"
                     >
                       Resolve
                     </button>
@@ -1026,24 +1029,24 @@ export const AdminDashboardPage: React.FC = () => {
       {/* TAB 4: COVERAGE & ANALYTICS */}
       {tab === 'coverage' && (
         <div className="mt-6 space-y-6">
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
+          <div className="surface-architectural rounded-[18px] p-5 sm:p-6">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="font-display text-[17px] font-bold text-[#17233D]">
                   Odisha 30-District Supply &amp; Enquiry Coverage
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-[12px] text-[#718096]">
                   Live database counts across all 30 districts and 314 blocks (Platform listing data)
                 </p>
               </div>
-              <span className="font-mono text-xs text-slate-600 tabular-nums">
+              <span className="font-mono text-[12px] font-semibold text-[#4169F5] tabular-nums">
                 {metrics.districtsWithListings} / 30 Districts Active
               </span>
             </div>
 
-            <div className="mt-4 overflow-x-auto">
-              <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
-                <thead className="bg-slate-50 font-semibold uppercase tracking-wider text-slate-600">
+            <div className="mt-4 overflow-x-auto rounded-[12px] border border-[#17233D]/10">
+              <table className="min-w-full divide-y divide-[#17233D]/10 text-left text-[12px]">
+                <thead className="bg-[#F7F8FE] font-bold uppercase tracking-wider text-[#718096] text-[11px]">
                   <tr>
                     <th className="px-3 py-2.5">District</th>
                     <th className="px-3 py-2.5">Region</th>
@@ -1054,28 +1057,28 @@ export const AdminDashboardPage: React.FC = () => {
                     <th className="px-3 py-2.5">Enquiries</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-y divide-[#17233D]/10 bg-white">
                   {metrics.districtCoverage.map((row) => (
-                    <tr key={row.district.slug} className="hover:bg-slate-50">
-                      <td className="px-3 py-2 font-medium text-slate-900">
-                        <Link to={`/odisha/${row.district.slug}`} className="hover:text-[#0F3D6E]">
+                    <tr key={row.district.slug} className="hover:bg-[#F7F8FE]">
+                      <td className="px-3 py-2 font-semibold text-[#17233D]">
+                        <Link to={`/odisha/${row.district.slug}`} className="hover:text-[#4169F5]">
                           {row.district.name}
                         </Link>
                       </td>
-                      <td className="px-3 py-2 text-slate-600">{row.district.region}</td>
-                      <td className="px-3 py-2 font-mono tabular-nums text-slate-600">
+                      <td className="px-3 py-2 text-[#718096]">{row.district.region}</td>
+                      <td className="px-3 py-2 font-mono tabular-nums text-[#718096]">
                         {row.district.blocks.length}
                       </td>
-                      <td className="px-3 py-2 font-mono tabular-nums text-slate-800">
+                      <td className="px-3 py-2 font-mono tabular-nums text-[#17233D]">
                         {row.blocksRepresented}
                       </td>
-                      <td className="px-3 py-2 font-mono font-semibold tabular-nums text-emerald-700">
+                      <td className="px-3 py-2 font-mono font-bold tabular-nums text-[#0F9687]">
                         {row.published}
                       </td>
-                      <td className="px-3 py-2 font-mono tabular-nums text-slate-700">
+                      <td className="px-3 py-2 font-mono tabular-nums text-[#17233D]">
                         {row.rented}
                       </td>
-                      <td className="px-3 py-2 font-mono tabular-nums text-slate-700">
+                      <td className="px-3 py-2 font-mono tabular-nums text-[#17233D]">
                         {row.enquiries}
                       </td>
                     </tr>
@@ -1085,12 +1088,12 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="text-base font-semibold text-slate-900">
+          <div className="surface-architectural rounded-[18px] p-5 sm:p-6">
+            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
               Property Type Distribution
             </h2>
             {metrics.typeBreakdown.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-[13px] text-[#718096]">
                 No listings recorded yet. Breakdown appears automatically as properties are added.
               </p>
             ) : (
@@ -1098,10 +1101,10 @@ export const AdminDashboardPage: React.FC = () => {
                 {metrics.typeBreakdown.map(([type, count]) => (
                   <div
                     key={type}
-                    className="flex items-center justify-between rounded-lg border border-slate-200 px-3.5 py-2.5"
+                    className="flex items-center justify-between rounded-[12px] border border-[#17233D]/10 bg-[#F7F8FE] px-3.5 py-2.5"
                   >
-                    <span className="text-sm font-medium text-slate-800">{type}</span>
-                    <span className="font-mono text-sm font-bold tabular-nums text-[#0F3D6E]">
+                    <span className="text-[13px] font-semibold text-[#17233D]">{type}</span>
+                    <span className="font-mono text-[14px] font-bold tabular-nums text-[#4169F5]">
                       {count}
                     </span>
                   </div>
@@ -1116,11 +1119,11 @@ export const AdminDashboardPage: React.FC = () => {
       {tab === 'geography' && (
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <h2 className="text-base font-semibold text-slate-900">
+            <div className="surface-architectural rounded-[18px] p-5 sm:p-6">
+              <h2 className="font-display text-[17px] font-bold text-[#17233D]">
                 Add Locality / Town / Landmark
               </h2>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-[12px] text-[#718096]">
                 Base registry: {ODISHA_GEOGRAPHY_METADATA.totalDistricts} districts,{' '}
                 {ODISHA_GEOGRAPHY_METADATA.totalSubdivisions} subdivisions,{' '}
                 {ODISHA_GEOGRAPHY_METADATA.totalBlocks} blocks. Source:{' '}
@@ -1129,14 +1132,14 @@ export const AdminDashboardPage: React.FC = () => {
 
               <form onSubmit={handleAddCustomGeo} className="mt-4 space-y-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700">District</label>
+                  <label className="block text-[12px] font-semibold text-[#17233D]">District</label>
                   <select
                     value={geoDistrict}
                     onChange={(e) => {
                       setGeoDistrict(e.target.value);
                       setGeoBlock('');
                     }}
-                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   >
                     {ODISHA_DISTRICTS.map((d) => (
                       <option key={d.slug} value={d.slug}>
@@ -1147,13 +1150,13 @@ export const AdminDashboardPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className="block text-[12px] font-semibold text-[#17233D]">
                     Block / Subdivision (Optional)
                   </label>
                   <select
                     value={geoBlock}
                     onChange={(e) => setGeoBlock(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   >
                     <option value="">All / Urban Headquarter</option>
                     {selectedGeoDistrictObj?.blocks.map((b) => (
@@ -1166,7 +1169,7 @@ export const AdminDashboardPage: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-slate-700">
+                    <label className="block text-[12px] font-semibold text-[#17233D]">
                       Locality / Town Name
                     </label>
                     <input
@@ -1175,15 +1178,15 @@ export const AdminDashboardPage: React.FC = () => {
                       value={geoLocality}
                       onChange={(e) => setGeoLocality(e.target.value)}
                       placeholder="e.g., Patia, Khandagiri"
-                      className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                      className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-700">Area Type</label>
+                    <label className="block text-[12px] font-semibold text-[#17233D]">Area Type</label>
                     <select
                       value={geoAreaType}
                       onChange={(e) => setGeoAreaType(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
+                      className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                     >
                       <option value="Urban Locality">Urban Locality</option>
                       <option value="Town / NAC">Town / NAC</option>
@@ -1196,29 +1199,29 @@ export const AdminDashboardPage: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-slate-700">PIN Code</label>
+                    <label className="block text-[12px] font-semibold text-[#17233D]">PIN Code</label>
                     <input
                       type="text"
                       maxLength={6}
                       value={geoPincode}
                       onChange={(e) => setGeoPincode(e.target.value.replace(/\D/g, ''))}
                       placeholder="751024"
-                      className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono"
+                      className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-700">Source Date</label>
+                    <label className="block text-[12px] font-semibold text-[#17233D]">Source Date</label>
                     <input
                       type="date"
                       value={geoSourceDate}
                       onChange={(e) => setGeoSourceDate(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                      className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className="block text-[12px] font-semibold text-[#17233D]">
                     Landmarks (comma separated)
                   </label>
                   <input
@@ -1226,26 +1229,26 @@ export const AdminDashboardPage: React.FC = () => {
                     value={geoLandmarks}
                     onChange={(e) => setGeoLandmarks(e.target.value)}
                     placeholder="KIIT Square, Railway Station"
-                    className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className="block text-[12px] font-semibold text-[#17233D]">
                     Source Reference
                   </label>
                   <input
                     type="text"
                     value={geoSourceName}
                     onChange={(e) => setGeoSourceName(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={busyAction}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F3D6E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0B2E54] disabled:opacity-50"
+                  className="btn-gradient-primary inline-flex w-full items-center justify-center gap-2 rounded-[12px] px-4 py-2.5 text-[13px] font-semibold text-white disabled:opacity-50"
                 >
                   <Plus className="h-4 w-4" />
                   Save Custom Locality
@@ -1253,11 +1256,11 @@ export const AdminDashboardPage: React.FC = () => {
               </form>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <h3 className="text-sm font-semibold text-slate-900">
+            <div className="surface-architectural rounded-[18px] p-5 sm:p-6">
+              <h3 className="font-display text-[15px] font-bold text-[#17233D]">
                 Bulk CSV / JSON Locality Import
               </h3>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-[12px] text-[#718096]">
                 Paste CSV rows (<code>districtSlug,blockSlug,localityName,areaType,pincode</code>) or a
                 JSON array to add localities in bulk.
               </p>
@@ -1266,55 +1269,55 @@ export const AdminDashboardPage: React.FC = () => {
                 value={bulkImportText}
                 onChange={(e) => setBulkImportText(e.target.value)}
                 placeholder="khordha,bhubaneswar,Patia,Urban Locality,751024"
-                className="mt-3 w-full rounded-lg border border-slate-200 p-2.5 font-mono text-xs"
+                className="mt-3 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] p-2.5 font-mono text-[12px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
               />
               <button
                 type="button"
                 onClick={handleBulkGeoImport}
                 disabled={bulkImporting || !bulkImportText.trim()}
-                className="mt-2 inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100 disabled:opacity-50"
+                className="mt-2.5 inline-flex items-center gap-2 rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2 text-[12px] font-semibold text-[#17233D] hover:bg-[#F1F2FC] disabled:opacity-50"
               >
-                <Upload className="h-3.5 w-3.5" />
+                <Upload className="h-3.5 w-3.5 text-[#4169F5]" />
                 {bulkImporting ? 'Importing...' : 'Import Geography Records'}
               </button>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-xl border border-slate-200 bg-white p-5">
-              <h2 className="text-base font-semibold text-slate-900">
-                Custom Localities &amp; Landmarks ({customGeo.length})
+            <div className="surface-architectural rounded-[18px] p-5 sm:p-6">
+              <h2 className="font-display text-[17px] font-bold text-[#17233D]">
+                Custom Localities &amp; Landmarks (<span className="font-mono tabular-nums">{customGeo.length}</span>)
               </h2>
               {customGeo.length === 0 ? (
                 <div className="py-12 text-center">
-                  <MapPin className="mx-auto h-8 w-8 text-slate-300" />
-                  <p className="mt-2 text-sm text-slate-500">
+                  <MapPin className="mx-auto h-8 w-8 text-[#718096]/50" />
+                  <p className="mt-2 text-[13px] text-[#718096]">
                     No custom localities added yet. Owners can still enter any locality name
                     directly inside any of the 30 districts and 314 blocks.
                   </p>
                 </div>
               ) : (
-                <div className="mt-4 divide-y divide-slate-200">
+                <div className="mt-4 divide-y divide-[#17233D]/10">
                   {customGeo.map((item) => (
                     <div key={item.id} className="py-3 flex items-start justify-between gap-4">
                       <div>
-                        <div className="text-sm font-semibold text-slate-900">
+                        <div className="text-[14px] font-semibold text-[#17233D]">
                           {item.localityName}{' '}
-                          <span className="font-normal text-slate-500">({item.areaType})</span>
+                          <span className="font-normal text-[#718096]">({item.areaType})</span>
                         </div>
-                        <div className="text-xs text-slate-600">
-                          District: <span className="font-medium">{item.districtSlug}</span>
+                        <div className="text-[12px] text-[#718096]">
+                          District: <span className="font-semibold text-[#17233D]">{item.districtSlug}</span>
                           {item.blockSlug ? ` · Block: ${item.blockSlug}` : ''}
                           {item.pincode ? ` · PIN ${item.pincode}` : ''}
                         </div>
                         {item.sourceName && (
-                          <div className="mt-0.5 text-[11px] text-slate-400">
+                          <div className="mt-0.5 text-[11px] text-[#718096]">
                             Source: {item.sourceName}
                             {item.sourceDate ? ` (${item.sourceDate})` : ''}
                           </div>
                         )}
                       </div>
-                      <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-700">
+                      <span className="rounded-md border border-[#17233D]/10 bg-[#F7F8FE] px-2 py-0.5 text-[11px] font-semibold text-[#17233D]">
                         {item.status}
                       </span>
                     </div>
@@ -1328,16 +1331,16 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* TAB 6: PLATFORM SETTINGS */}
       {tab === 'settings' && (
-        <div className="mt-6 max-w-2xl rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="text-lg font-semibold text-slate-900">Marketplace Limits &amp; Rules</h2>
-          <p className="mt-1 text-xs text-slate-500">
+        <div className="mt-6 max-w-2xl surface-architectural rounded-[18px] p-6">
+          <h2 className="font-display text-[17px] font-bold text-[#17233D]">Marketplace Limits &amp; Rules</h2>
+          <p className="mt-1 text-[12px] text-[#718096]">
             Stored in Firestore and applied across owner listing workflows and public configuration.
           </p>
 
           <form onSubmit={handleSaveSettings} className="mt-5 space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Max Active Listings per Owner
                 </label>
                 <input
@@ -1348,11 +1351,11 @@ export const AdminDashboardPage: React.FC = () => {
                   onChange={(e) =>
                     setSettings({ ...settings, maxActiveListings: Number(e.target.value) })
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Max Photos per Property
                 </label>
                 <input
@@ -1363,11 +1366,11 @@ export const AdminDashboardPage: React.FC = () => {
                   onChange={(e) =>
                     setSettings({ ...settings, maxPhotosPerProperty: Number(e.target.value) })
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Max Image Upload Size (MB)
                 </label>
                 <input
@@ -1378,11 +1381,11 @@ export const AdminDashboardPage: React.FC = () => {
                   onChange={(e) =>
                     setSettings({ ...settings, maxImageSizeMb: Number(e.target.value) })
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Listing Expiry Duration (Days)
                 </label>
                 <input
@@ -1393,14 +1396,14 @@ export const AdminDashboardPage: React.FC = () => {
                   onChange={(e) =>
                     setSettings({ ...settings, listingExpiryDays: Number(e.target.value) })
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Support Email (Optional)
                 </label>
                 <input
@@ -1408,11 +1411,11 @@ export const AdminDashboardPage: React.FC = () => {
                   value={settings.supportEmail || ''}
                   onChange={(e) => setSettings({ ...settings, supportEmail: e.target.value })}
                   placeholder="support@example.org"
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Support Phone (Optional)
                 </label>
                 <input
@@ -1420,22 +1423,22 @@ export const AdminDashboardPage: React.FC = () => {
                   value={settings.supportPhone || ''}
                   onChange={(e) => setSettings({ ...settings, supportPhone: e.target.value })}
                   placeholder="Leave blank if unconfigured"
-                  className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
-            <label className="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3.5 cursor-pointer">
+            <label className="flex items-start gap-3 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-3.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={settings.requireAdminApproval}
                 onChange={(e) =>
                   setSettings({ ...settings, requireAdminApproval: e.target.checked })
                 }
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0F3D6E]"
+                className="mt-0.5 h-4 w-4 rounded accent-[#4169F5]"
               />
-              <span className="text-xs text-slate-700">
-                <strong className="block text-slate-900">Require Admin Approval Before Publish</strong>
+              <span className="text-[12px] text-[#718096]">
+                <strong className="block text-[#17233D]">Require Admin Approval Before Publish</strong>
                 When enabled, newly submitted owner listings enter Pending Review instead of going
                 live immediately.
               </span>
@@ -1444,7 +1447,7 @@ export const AdminDashboardPage: React.FC = () => {
             <button
               type="submit"
               disabled={busyAction}
-              className="rounded-lg bg-[#0F3D6E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0B2E54] disabled:opacity-50"
+              className="btn-gradient-primary rounded-[12px] px-5 py-2.5 text-[13px] font-semibold text-white disabled:opacity-50"
             >
               {busyAction ? 'Saving...' : 'Save Platform Settings'}
             </button>
@@ -1454,258 +1457,283 @@ export const AdminDashboardPage: React.FC = () => {
 
       {/* TAB 7: AUDIT LOGS */}
       {tab === 'audit' && (
-        <div className="mt-6 rounded-xl border border-slate-200 bg-white overflow-hidden">
+        <div className="surface-architectural mt-6 overflow-hidden rounded-[18px]">
           {auditLogs.length === 0 ? (
             <div className="p-12 text-center">
-              <FileText className="mx-auto h-8 w-8 text-slate-300" />
-              <p className="mt-2 text-sm text-slate-500">No moderation audit logs recorded yet.</p>
+              <FileText className="mx-auto h-8 w-8 text-[#718096]/50" />
+              <p className="mt-2 text-[13px] text-[#718096]">No moderation audit logs recorded yet.</p>
             </div>
           ) : (
-            <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
-              <thead className="bg-slate-50 font-semibold uppercase tracking-wider text-slate-600">
-                <tr>
-                  <th className="px-4 py-3">Date</th>
-                  <th className="px-4 py-3">Moderator</th>
-                  <th className="px-4 py-3">Action</th>
-                  <th className="px-4 py-3">Target</th>
-                  <th className="px-4 py-3">Details</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {auditLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-slate-50">
-                    <td className="px-4 py-2.5 text-slate-500 whitespace-nowrap">
-                      {formatTimestamp(log.createdAt)}
-                    </td>
-                    <td className="px-4 py-2.5 text-slate-800">{log.actorEmail}</td>
-                    <td className="px-4 py-2.5 font-mono font-semibold text-[#0F3D6E]">
-                      {log.action}
-                    </td>
-                    <td className="px-4 py-2.5 font-mono text-slate-600">
-                      {log.targetType}:{log.targetId.slice(0, 14)}
-                    </td>
-                    <td className="px-4 py-2.5 text-slate-700">{log.details || '—'}</td>
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-[#17233D]/10 text-left text-[12px]">
+                <thead className="bg-[#F7F8FE] text-[11px] font-bold uppercase tracking-wider text-[#718096]">
+                  <tr>
+                    <th className="px-4 py-3">Date</th>
+                    <th className="px-4 py-3">Moderator</th>
+                    <th className="px-4 py-3">Action</th>
+                    <th className="px-4 py-3">Target</th>
+                    <th className="px-4 py-3">Details</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-[#17233D]/8">
+                  {auditLogs.map((log) => (
+                    <tr key={log.id} className="transition-colors hover:bg-[#F7F8FE]">
+                      <td className="px-4 py-2.5 text-[#718096] whitespace-nowrap">
+                        {formatTimestamp(log.createdAt)}
+                      </td>
+                      <td className="px-4 py-2.5 font-medium text-[#17233D]">{log.actorEmail}</td>
+                      <td className="px-4 py-2.5 font-mono font-semibold text-[#4169F5]">
+                        {log.action}
+                      </td>
+                      <td className="px-4 py-2.5 font-mono text-[#718096]">
+                        {log.targetType}:{log.targetId.slice(0, 14)}
+                      </td>
+                      <td className="px-4 py-2.5 text-[#17233D]">{log.details || '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
       )}
 
       {/* MODERATION MODAL */}
       {modTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="font-mono text-xs text-slate-500">{modTarget.propertyCode}</p>
-                <h3 className="text-lg font-bold text-slate-900">Moderate Listing</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setModTarget(null)}
-                className="text-slate-400 hover:text-slate-700"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <p className="mt-1 text-xs text-slate-600 line-clamp-2">{modTarget.title}</p>
-
-            <form onSubmit={handleModerateSubmit} className="mt-4 space-y-4">
-              <div>
-                <label className="block text-xs font-medium text-slate-700">Action</label>
-                <select
-                  value={modAction}
-                  onChange={(e) => setModAction(e.target.value as typeof modAction)}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
-                >
-                  <option value="approve">Approve &amp; Publish</option>
-                  <option value="verify_property">Mark Property Verified</option>
-                  <option value="request_changes">Request Changes (Move to Draft)</option>
-                  <option value="suspend">Suspend / Pause Listing</option>
-                  <option value="reject">Reject Listing</option>
-                  <option value="remove">Remove Listing</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-700">
-                  Moderator Note (Sent to Owner &amp; Audit Log)
-                </label>
-                <textarea
-                  rows={3}
-                  value={modNote}
-                  onChange={(e) => setModNote(e.target.value)}
-                  placeholder="Provide reason or requested changes..."
-                  className="mt-1 w-full rounded-lg border border-slate-200 p-2.5 text-sm"
-                />
-              </div>
-              <div className="flex justify-end gap-2">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#101B35]/65 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md overflow-hidden rounded-[18px] border border-[#17233D]/12 bg-white shadow-2xl">
+            <div className="h-1.5 w-full bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6]" />
+            <div className="p-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="font-mono text-[11px] font-semibold text-[#4169F5]">
+                    {modTarget.propertyCode}
+                  </p>
+                  <h3 className="font-display text-[17px] font-bold text-[#17233D]">
+                    Moderate Listing
+                  </h3>
+                </div>
                 <button
                   type="button"
                   onClick={() => setModTarget(null)}
-                  className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700"
+                  className="rounded-[10px] p-1.5 text-[#718096] transition-colors hover:bg-[#F7F8FE] hover:text-[#17233D]"
                 >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={busyAction}
-                  className="rounded-lg bg-[#0F3D6E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0B2E54] disabled:opacity-50"
-                >
-                  {busyAction ? 'Applying...' : 'Confirm Action'}
+                  <X className="h-5 w-5" />
                 </button>
               </div>
-            </form>
+              <p className="mt-1 text-[12px] text-[#718096] line-clamp-2">{modTarget.title}</p>
+
+              <form onSubmit={handleModerateSubmit} className="mt-4 space-y-4">
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#17233D]">Action</label>
+                  <select
+                    value={modAction}
+                    onChange={(e) => setModAction(e.target.value as typeof modAction)}
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                  >
+                    <option value="approve">Approve &amp; Publish</option>
+                    <option value="verify_property">Mark Property Verified</option>
+                    <option value="request_changes">Request Changes (Move to Draft)</option>
+                    <option value="suspend">Suspend / Pause Listing</option>
+                    <option value="reject">Reject Listing</option>
+                    <option value="remove">Remove Listing</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#17233D]">
+                    Moderator Note (Sent to Owner &amp; Audit Log)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={modNote}
+                    onChange={(e) => setModNote(e.target.value)}
+                    placeholder="Provide reason or requested changes..."
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] p-3 text-[13px] text-[#17233D] placeholder:text-[#718096] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <div className="flex justify-end gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setModTarget(null)}
+                    className="rounded-[12px] border border-[#17233D]/15 bg-white px-4 py-2 text-[12px] font-semibold text-[#17233D] transition-colors hover:bg-[#F7F8FE]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={busyAction}
+                    className="btn-gradient-primary rounded-[12px] px-4 py-2 text-[12px] font-semibold text-white disabled:opacity-50"
+                  >
+                    {busyAction ? 'Applying...' : 'Confirm Action'}
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       )}
 
       {/* VERIFICATION REVIEW MODAL */}
       {verTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="text-lg font-bold text-slate-900">
-                  Review Verification: {verTarget.ownerName}
-                </h3>
-                <p className="text-xs text-slate-500">
-                  {verTarget.idType} {verTarget.idLastFour ? `••••${verTarget.idLastFour}` : ''}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setVerTarget(null)}
-                className="text-slate-400 hover:text-slate-700"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <p className="text-xs font-medium text-slate-700 mb-2">Submitted Document</p>
-              {docPreviewLoading ? (
-                <p className="py-8 text-center text-xs text-slate-500">
-                  Loading authenticated document preview...
-                </p>
-              ) : docPreviewUrl ? (
-                <img
-                  src={docPreviewUrl}
-                  alt="Submitted verification document"
-                  className="max-h-64 w-full rounded-lg object-contain bg-white"
-                />
-              ) : (
-                <p className="py-6 text-center text-xs text-slate-500">
-                  {docPreviewError || 'No document image attached.'}
-                </p>
-              )}
-            </div>
-
-            <form onSubmit={handleVerificationSubmit} className="mt-4 space-y-4">
-              <div>
-                <label className="block text-xs font-medium text-slate-700">Decision</label>
-                <select
-                  value={verDecision}
-                  onChange={(e) => setVerDecision(e.target.value as typeof verDecision)}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
-                >
-                  <option value="approved">Approve Identity Verified Badge</option>
-                  <option value="needs_changes">Request Clearer Document</option>
-                  <option value="rejected">Reject Verification</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-700">Admin Note</label>
-                <textarea
-                  rows={2}
-                  value={verNote}
-                  onChange={(e) => setVerNote(e.target.value)}
-                  placeholder="Optional feedback for owner..."
-                  className="mt-1 w-full rounded-lg border border-slate-200 p-2.5 text-sm"
-                />
-              </div>
-              <div className="flex justify-end gap-2">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#101B35]/65 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-lg overflow-hidden rounded-[18px] border border-[#17233D]/12 bg-white shadow-2xl max-h-[90vh] flex flex-col">
+            <div className="h-1.5 w-full shrink-0 bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6]" />
+            <div className="overflow-y-auto p-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <h3 className="font-display text-[17px] font-bold text-[#17233D]">
+                    Review Verification: {verTarget.ownerName}
+                  </h3>
+                  <p className="text-[12px] text-[#718096]">
+                    {verTarget.idType} {verTarget.idLastFour ? `••••${verTarget.idLastFour}` : ''}
+                  </p>
+                </div>
                 <button
                   type="button"
                   onClick={() => setVerTarget(null)}
-                  className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700"
+                  className="rounded-[10px] p-1.5 text-[#718096] transition-colors hover:bg-[#F7F8FE] hover:text-[#17233D]"
                 >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={busyAction}
-                  className="rounded-lg bg-[#0F3D6E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0B2E54] disabled:opacity-50"
-                >
-                  {busyAction ? 'Saving...' : 'Submit Decision'}
+                  <X className="h-5 w-5" />
                 </button>
               </div>
-            </form>
+
+              <div className="mt-4 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-3">
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#718096]">
+                  Submitted Document
+                </p>
+                {docPreviewLoading ? (
+                  <p className="py-8 text-center text-[12px] text-[#718096]">
+                    Loading authenticated document preview...
+                  </p>
+                ) : docPreviewUrl ? (
+                  <img
+                    src={docPreviewUrl}
+                    alt="Submitted verification document"
+                    className="max-h-64 w-full rounded-[10px] bg-white object-contain"
+                  />
+                ) : (
+                  <p className="py-6 text-center text-[12px] text-[#718096]">
+                    {docPreviewError || 'No document image attached.'}
+                  </p>
+                )}
+              </div>
+
+              <form onSubmit={handleVerificationSubmit} className="mt-4 space-y-4">
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#17233D]">Decision</label>
+                  <select
+                    value={verDecision}
+                    onChange={(e) => setVerDecision(e.target.value as typeof verDecision)}
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                  >
+                    <option value="approved">Approve Identity Verified Badge</option>
+                    <option value="needs_changes">Request Clearer Document</option>
+                    <option value="rejected">Reject Verification</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#17233D]">Admin Note</label>
+                  <textarea
+                    rows={2}
+                    value={verNote}
+                    onChange={(e) => setVerNote(e.target.value)}
+                    placeholder="Optional feedback for owner..."
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] p-3 text-[13px] text-[#17233D] placeholder:text-[#718096] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <div className="flex justify-end gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setVerTarget(null)}
+                    className="rounded-[12px] border border-[#17233D]/15 bg-white px-4 py-2 text-[12px] font-semibold text-[#17233D] transition-colors hover:bg-[#F7F8FE]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={busyAction}
+                    className="btn-gradient-primary rounded-[12px] px-4 py-2 text-[12px] font-semibold text-white disabled:opacity-50"
+                  >
+                    {busyAction ? 'Saving...' : 'Submit Decision'}
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       )}
 
       {/* REPORT RESOLUTION MODAL */}
       {repTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="font-mono text-xs text-slate-500">{repTarget.propertyCode}</p>
-                <h3 className="text-lg font-bold text-slate-900">Resolve Listing Report</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setRepTarget(null)}
-                className="text-slate-400 hover:text-slate-700"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <p className="mt-1 text-xs font-medium text-red-700">Reason: {repTarget.reason}</p>
-
-            <form onSubmit={handleReportSubmit} className="mt-4 space-y-4">
-              <div>
-                <label className="block text-xs font-medium text-slate-700">Status</label>
-                <select
-                  value={repStatus}
-                  onChange={(e) => setRepStatus(e.target.value as ReportItem['status'])}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"
-                >
-                  <option value="reviewing">Under Review</option>
-                  <option value="resolved">Resolved (Action Taken)</option>
-                  <option value="dismissed">Dismissed (No Issue Found)</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-medium text-slate-700">Resolution Note</label>
-                <textarea
-                  rows={3}
-                  required
-                  value={repNote}
-                  onChange={(e) => setRepNote(e.target.value)}
-                  placeholder="Document findings and outcome..."
-                  className="mt-1 w-full rounded-lg border border-slate-200 p-2.5 text-sm"
-                />
-              </div>
-              <div className="flex justify-end gap-2">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#101B35]/65 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md overflow-hidden rounded-[18px] border border-[#17233D]/12 bg-white shadow-2xl">
+            <div className="h-1.5 w-full bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6]" />
+            <div className="p-6">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="font-mono text-[11px] font-semibold text-[#4169F5]">
+                    {repTarget.propertyCode}
+                  </p>
+                  <h3 className="font-display text-[17px] font-bold text-[#17233D]">
+                    Resolve Listing Report
+                  </h3>
+                </div>
                 <button
                   type="button"
                   onClick={() => setRepTarget(null)}
-                  className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700"
+                  className="rounded-[10px] p-1.5 text-[#718096] transition-colors hover:bg-[#F7F8FE] hover:text-[#17233D]"
                 >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={busyAction}
-                  className="rounded-lg bg-[#0F3D6E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0B2E54] disabled:opacity-50"
-                >
-                  {busyAction ? 'Updating...' : 'Save Resolution'}
+                  <X className="h-5 w-5" />
                 </button>
               </div>
-            </form>
+              <p className="mt-1 text-[12px] font-semibold text-red-700">
+                Reason: {repTarget.reason}
+              </p>
+
+              <form onSubmit={handleReportSubmit} className="mt-4 space-y-4">
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#17233D]">Status</label>
+                  <select
+                    value={repStatus}
+                    onChange={(e) => setRepStatus(e.target.value as ReportItem['status'])}
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                  >
+                    <option value="reviewing">Under Review</option>
+                    <option value="resolved">Resolved (Action Taken)</option>
+                    <option value="dismissed">Dismissed (No Issue Found)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[12px] font-semibold text-[#17233D]">
+                    Resolution Note
+                  </label>
+                  <textarea
+                    rows={3}
+                    required
+                    value={repNote}
+                    onChange={(e) => setRepNote(e.target.value)}
+                    placeholder="Document findings and outcome..."
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] p-3 text-[13px] text-[#17233D] placeholder:text-[#718096] focus:border-[#4169F5] focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <div className="flex justify-end gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setRepTarget(null)}
+                    className="rounded-[12px] border border-[#17233D]/15 bg-white px-4 py-2 text-[12px] font-semibold text-[#17233D] transition-colors hover:bg-[#F7F8FE]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={busyAction}
+                    className="btn-gradient-primary rounded-[12px] px-4 py-2 text-[12px] font-semibold text-white disabled:opacity-50"
+                  >
+                    {busyAction ? 'Updating...' : 'Save Resolution'}
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       )}

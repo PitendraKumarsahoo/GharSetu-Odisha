@@ -34,56 +34,56 @@ export const DistrictPanel: React.FC<DistrictPanelProps> = ({
   }, [listings, district.slug, selectedBlock]);
 
   return (
-    <div className="surface-architectural flex h-full flex-col justify-between overflow-hidden rounded-2xl">
+    <div className="surface-architectural flex h-full flex-col justify-between overflow-hidden rounded-[16px]">
       <div>
-        {/* Deep Coastal Navy Cartographic Header matching OdishaDistrictMap */}
-        <div className="bg-gradient-to-r from-[#071E36] via-[#0C335D] to-[#0D4A64] px-6 py-5 text-white">
+        {/* Deep Navy & Midnight Blue Header */}
+        <div className="banner-coastal-navy px-5 py-4.5 text-white">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#D4A85F]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#16B8A6]">
                 {district.region} Odisha &middot; HQ: {district.headquarters}
               </p>
-              <h3 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-white">
+              <h3 className="mt-1 font-display text-[20px] sm:text-[22px] font-extrabold tracking-tight text-white">
                 {district.name} District
               </h3>
             </div>
             <div className="text-right">
-              <p className="font-mono text-2xl font-extrabold text-[#5EEAD4] tabular-nums">
+              <p className="font-mono text-[22px] font-extrabold text-[#16B8A6] tabular-nums">
                 {activeCount}
               </p>
-              <p className="text-[11px] font-medium text-slate-200">
+              <p className="text-[11px] font-medium text-[#C9D2F0]">
                 {activeCount === 1 ? 'active rental' : 'active rentals'}
               </p>
             </div>
           </div>
 
-          <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-white/15 pt-3.5 text-center sm:text-left">
+          <dl className="mt-3.5 grid grid-cols-3 gap-2 border-t border-white/15 pt-3 text-center sm:text-left">
             <div>
-              <dt className="text-[11px] text-slate-300">Subdivisions</dt>
-              <dd className="mt-0.5 font-mono text-base font-bold text-white tabular-nums">
+              <dt className="text-[11px] text-[#C9D2F0]">Subdivisions</dt>
+              <dd className="mt-0.5 font-mono text-[15px] font-bold text-white tabular-nums">
                 {district.subdivisions.length}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] text-slate-300">Official Blocks</dt>
-              <dd className="mt-0.5 font-mono text-base font-bold text-white tabular-nums">
+              <dt className="text-[11px] text-[#C9D2F0]">Official Blocks</dt>
+              <dd className="mt-0.5 font-mono text-[15px] font-bold text-white tabular-nums">
                 {district.blocks.length}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] text-slate-300">Urban Bodies</dt>
-              <dd className="mt-0.5 font-mono text-base font-bold text-white tabular-nums">
+              <dt className="text-[11px] text-[#C9D2F0]">Urban Bodies</dt>
+              <dd className="mt-0.5 font-mono text-[15px] font-bold text-white tabular-nums">
                 {district.ulbs.length}
               </dd>
             </div>
           </dl>
         </div>
 
-        <div className="p-6">
+        <div className="p-5">
           {/* Live District Property Listings Preview */}
-          <div className="border-b border-[#EFEAE0] pb-4">
+          <div className="border-b border-[#17233D]/10 pb-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-bold uppercase tracking-wide text-slate-700">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#17233D]">
                 Live Rentals in {selectedBlock ? `${selectedBlock.name} Block` : district.name}
               </p>
               {activeCount > 0 && (
@@ -93,7 +93,7 @@ export const DistrictPanel: React.FC<DistrictPanelProps> = ({
                       ? `/odisha/${district.slug}/${selectedBlock.slug}`
                       : `/odisha/${district.slug}`
                   }
-                  className="text-xs font-semibold text-[#EA580C] hover:underline whitespace-nowrap"
+                  className="text-[12px] font-semibold text-[#F28A35] hover:underline whitespace-nowrap"
                 >
                   View all {selectedBlock ? 'in block' : activeCount} &rarr;
                 </Link>
@@ -116,9 +116,9 @@ export const DistrictPanel: React.FC<DistrictPanelProps> = ({
                     <Link
                       key={item.id}
                       to={`/property/${item.slug || item.id}`}
-                      className="group flex items-center gap-3 rounded-xl border border-[#E5DFD3] bg-[#F6F3EC]/70 p-2.5 hover:border-[#0F3D6E] hover:bg-white transition-colors"
+                      className="group flex items-center gap-3 rounded-[12px] border border-[#17233D]/10 bg-[#F7F8FE] p-2.5 hover:border-[#4169F5] hover:bg-white transition-colors"
                     >
-                      <div className="h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-[#EFEAE0]">
+                      <div className="h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-[#E5E8FA]">
                         {showThumb ? (
                           <img
                             src={thumb}
@@ -130,25 +130,25 @@ export const DistrictPanel: React.FC<DistrictPanelProps> = ({
                             className="h-full w-full object-cover"
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center text-slate-400">
+                          <div className="flex h-full w-full items-center justify-center text-[#718096]">
                             <Home className="h-4 w-4" aria-hidden="true" />
                           </div>
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold text-slate-900 group-hover:text-[#0F3D6E]">
+                        <p className="truncate text-[13px] font-semibold text-[#17233D] group-hover:text-[#4169F5]">
                           {item.title}
                         </p>
-                        <p className="truncate text-[11px] text-slate-500">
+                        <p className="truncate text-[11px] text-[#718096]">
                           {item.locality}
                           {item.blockName ? ` · ${item.blockName}` : ''}
                         </p>
                       </div>
                       <div className="shrink-0 text-right">
-                        <p className="font-mono text-xs font-bold text-[#071E36] tabular-nums">
+                        <p className="font-mono text-[12px] font-bold text-[#17233D] tabular-nums">
                           {formatINR(item.monthlyRent)}
                         </p>
-                        <p className="text-[10px] text-slate-500">
+                        <p className="text-[11px] text-[#718096]">
                           {item.bhkLabel || item.propertyType}
                         </p>
                       </div>
@@ -157,9 +157,9 @@ export const DistrictPanel: React.FC<DistrictPanelProps> = ({
                 })}
               </div>
             ) : (
-              <div className="mt-2.5 rounded-xl border border-dashed border-[#D8D0C1] bg-[#F6F3EC] px-3.5 py-3 text-xs text-slate-600">
+              <div className="mt-2.5 rounded-[12px] border border-dashed border-[#17233D]/18 bg-[#F7F8FE] px-3.5 py-3 text-[12px] text-[#718096]">
                 No active rentals posted in {district.name} yet.{' '}
-                <Link to="/owner/list-property" className="font-semibold text-[#EA580C] hover:underline">
+                <Link to="/owner/list-property" className="font-semibold text-[#F28A35] hover:underline">
                   List your property &rarr;
                 </Link>
               </div>
@@ -169,7 +169,7 @@ export const DistrictPanel: React.FC<DistrictPanelProps> = ({
           {/* Major Towns / ULBs */}
           {district.ulbs.length > 0 && (
             <div className="mt-4">
-              <p className="text-xs font-bold uppercase tracking-wide text-slate-700">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#17233D]">
                 Cities, Municipalities &amp; NACs
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -177,9 +177,9 @@ export const DistrictPanel: React.FC<DistrictPanelProps> = ({
                   <Link
                     key={u.name}
                     to={`/odisha/${district.slug}?ulb=${encodeURIComponent(u.name)}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5DFD3] bg-[#F6F3EC] px-2.5 py-1.5 text-xs font-medium text-slate-800 hover:border-[#0F3D6E] hover:bg-white transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#17233D]/10 bg-[#F7F8FE] px-2.5 py-1.5 text-[12px] font-medium text-[#17233D] hover:border-[#4169F5] hover:bg-white transition-colors"
                   >
-                    <Building2 className="h-3.5 w-3.5 text-[#0D9488]" aria-hidden="true" />
+                    <Building2 className="h-3.5 w-3.5 text-[#16B8A6]" aria-hidden="true" />
                     <span>{u.name}</span>
                   </Link>
                 ))}
@@ -190,12 +190,12 @@ export const DistrictPanel: React.FC<DistrictPanelProps> = ({
           {/* Quick Blocks */}
           <div className="mt-4">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-bold uppercase tracking-wide text-slate-700">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#17233D]">
                 Popular Blocks in {district.name}
               </p>
               <Link
                 to={`/odisha/${district.slug}`}
-                className="text-xs font-semibold text-[#0F3D6E] hover:underline"
+                className="text-[12px] font-semibold text-[#4169F5] hover:underline"
               >
                 All {district.blocks.length} blocks
               </Link>
@@ -207,14 +207,14 @@ export const DistrictPanel: React.FC<DistrictPanelProps> = ({
                   <Link
                     key={b.slug}
                     to={`/odisha/${district.slug}/${b.slug}`}
-                    className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors truncate ${
+                    className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12px] font-medium transition-colors truncate ${
                       isSelected
-                        ? 'border-[#EA580C] bg-[#EA580C] text-white'
-                        : 'border-[#E5DFD3] bg-white text-slate-700 hover:border-[#0F3D6E] hover:bg-[#F6F3EC] hover:text-[#0F3D6E]'
+                        ? 'border-transparent bg-gradient-to-r from-[#4169F5] to-[#7955E8] text-white'
+                        : 'border-[#17233D]/10 bg-white text-[#17233D] hover:border-[#4169F5] hover:bg-[#F7F8FE] hover:text-[#4169F5]'
                     }`}
                   >
                     <MapPin
-                      className={`h-3 w-3 shrink-0 ${isSelected ? 'text-white' : 'text-[#0D9488]'}`}
+                      className={`h-3 w-3 shrink-0 ${isSelected ? 'text-white' : 'text-[#16B8A6]'}`}
                       aria-hidden="true"
                     />
                     <span className="truncate">{b.name}</span>
@@ -226,10 +226,10 @@ export const DistrictPanel: React.FC<DistrictPanelProps> = ({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EFEAE0] bg-[#FAF8F4] px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#17233D]/10 bg-[#F7F8FE] px-5 py-3.5">
         <Link
           to={`/odisha/${district.slug}`}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#0F3D6E] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#071E36] transition-colors whitespace-nowrap"
+          className="btn-gradient-primary inline-flex items-center gap-2 rounded-[10px] px-4 py-2 text-[13px] font-semibold whitespace-nowrap"
         >
           <span>Explore {district.name}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -238,14 +238,14 @@ export const DistrictPanel: React.FC<DistrictPanelProps> = ({
         <div className="flex flex-wrap items-center gap-3">
           <Link
             to={`/calculator?district=${district.slug}`}
-            className="text-xs font-semibold text-[#0F3D6E] hover:text-[#EA580C] hover:underline whitespace-nowrap"
+            className="text-[12px] font-semibold text-[#4169F5] hover:text-[#7955E8] hover:underline whitespace-nowrap"
           >
             Rent &amp; EMI Budget
           </Link>
           {activeCount === 0 && (
             <Link
               to="/owner/list-property"
-              className="text-xs font-semibold text-[#EA580C] hover:underline whitespace-nowrap"
+              className="text-[12px] font-semibold text-[#F28A35] hover:underline whitespace-nowrap"
             >
               List here &rarr;
             </Link>

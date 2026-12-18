@@ -3,33 +3,36 @@
 @layer base {
   :root {
     --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-    --color-navy: #0F3D6E;
-    --color-navy-deep: #071E36;
-    --color-teal: #0D9488;
-    --color-teal-deep: #0F766E;
-    --color-coral: #EA580C;
-    --color-coral-deep: #C2410C;
-    --color-gold: #C89B54;
-    --color-canvas: #F6F3EC;
-    --color-sand: #EFEAE0;
-    --color-border-stone: #E5DFD3;
+    --color-navy-primary: #101B35;
+    --color-navy-secondary: #172747;
+    --color-electric-blue: #4169F5;
+    --color-royal-violet: #7955E8;
+    --color-teal: #16B8A6;
+    --color-orange-cta: #F28A35;
+    --color-lavender: #F1F2FC;
+    --color-text-primary: #17233D;
+    --color-text-secondary: #718096;
+    --color-border-subtle: rgba(23, 35, 61, 0.09);
   }
 
   html {
     font-family: var(--font-sans);
+    font-size: 14px;
     scroll-behavior: smooth;
-    background-color: var(--color-canvas);
-    color: #0F172A;
+    background-color: var(--color-lavender);
+    color: var(--color-text-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--color-canvas);
-    color: #0F172A;
+    background-color: var(--color-lavender);
+    color: var(--color-text-primary);
+    font-size: 14px;
+    line-height: 1.55;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -42,11 +45,16 @@
   }
 }
 
-/* Realistic Architectural Elevation & Surface Utilities */
+/* Premium Surface & Elevation System (14–18px radius, crisp borders, subtle elevation) */
 .surface-architectural {
   background-color: #FFFFFF;
-  border: 1px solid rgba(15, 61, 110, 0.11);
-  box-shadow: 0 10px 28px -16px rgba(7, 30, 54, 0.16), 0 1px 3px rgba(7, 30, 54, 0.04);
+  border: 1px solid rgba(23, 35, 61, 0.09);
+  box-shadow: 0 8px 24px -12px rgba(16, 27, 53, 0.12), 0 1px 3px rgba(16, 27, 53, 0.04);
+}
+
+.surface-tinted {
+  background-color: #F7F8FE;
+  border: 1px solid rgba(65, 105, 245, 0.12);
 }
 
 .surface-architectural-hover {
@@ -57,12 +65,37 @@
 
 .surface-architectural-hover:hover {
   transform: translateY(-2px);
-  border-color: rgba(15, 61, 110, 0.28);
-  box-shadow: 0 20px 38px -18px rgba(7, 30, 54, 0.24), 0 2px 6px rgba(7, 30, 54, 0.06);
+  border-color: rgba(65, 105, 245, 0.34);
+  box-shadow: 0 18px 36px -14px rgba(16, 27, 53, 0.18), 0 4px 10px -2px rgba(65, 105, 245, 0.08);
 }
 
+/* Navy & Gradient Tokens */
 .banner-coastal-navy {
-  background: linear-gradient(125deg, #071E36 0%, #0C335D 55%, #0D4B63 100%);
+  background: linear-gradient(135deg, #101B35 0%, #172747 62%, #1D2E57 100%);
+}
+
+.btn-gradient-primary {
+  background: linear-gradient(135deg, #4169F5 0%, #7955E8 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px -6px rgba(65, 105, 245, 0.45);
+  transition: filter 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease;
+}
+
+.btn-gradient-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 12px 24px -6px rgba(121, 85, 232, 0.5);
+}
+
+.btn-cta-orange {
+  background: linear-gradient(180deg, #F59949 0%, #F28A35 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px -6px rgba(242, 138, 53, 0.55);
+  transition: filter 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease;
+}
+
+.btn-cta-orange:hover {
+  filter: brightness(0.96);
+  box-shadow: 0 12px 24px -6px rgba(242, 138, 53, 0.65);
 }
 
 /* Hide horizontal scrollbar for mobile property carousels and chip bars */
@@ -84,7 +117,7 @@
 }
 
 .skeleton-shimmer {
-  background: linear-gradient(90deg, #e7e1d5 25%, #f4f0e8 50%, #e7e1d5 75%);
+  background: linear-gradient(90deg, #E5E7F5 25%, #F4F5FC 50%, #E5E7F5 75%);
   background-size: 200% 100%;
   animation: subtleShimmer 1.6s ease-in-out infinite;
 }
@@ -135,7 +168,7 @@
     border: none !important;
     box-shadow: none !important;
     background: #FFFFFF !important;
-    color: #0F172A !important;
+    color: #17233D !important;
     font-size: 12px !important;
     line-height: 1.55 !important;
   }

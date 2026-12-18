@@ -386,10 +386,10 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
         fillColor = isHovered ? heat.hover : heat.fill;
         fillOpacity = avgRent > 0 ? (isSatellite ? 0.56 : 0.66) : isSatellite ? 0.22 : 0.32;
         if (isSelected) {
-          strokeColor = '#0F3D6E';
+          strokeColor = '#4169F5';
           strokeWeight = 2.8;
         } else if (isHovered) {
-          strokeColor = '#0F3D6E';
+          strokeColor = '#17233D';
           strokeWeight = 2.2;
         }
       } else {
@@ -397,12 +397,12 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
           fill: '#E2E8F0',
           hover: '#CBD5E1',
         };
-        fillColor = isSelected ? '#0F3D6E' : isHovered ? palette.hover : palette.fill;
+        fillColor = isSelected ? '#4169F5' : isHovered ? palette.hover : palette.fill;
         fillOpacity = isSelected ? 0.52 : isHovered ? 0.54 : isSatellite ? 0.3 : 0.42;
         strokeColor = isSelected
           ? '#FFFFFF'
           : isHovered
-            ? '#0F3D6E'
+            ? '#4169F5'
             : isSatellite
               ? 'rgba(255,255,255,0.85)'
               : '#334155';
@@ -460,24 +460,24 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
         badge.style.transition = 'transform 140ms ease, background-color 140ms ease';
 
         if (isSelected) {
-          badge.style.backgroundColor = '#0F3D6E';
+          badge.style.backgroundColor = '#101B35';
           badge.style.color = '#FFFFFF';
-          badge.style.border = '1.5px solid #FFFFFF';
-          badge.style.boxShadow = '0 3px 10px rgba(15, 61, 110, 0.35)';
+          badge.style.border = '1.5px solid #4169F5';
+          badge.style.boxShadow = '0 3px 10px rgba(16, 27, 53, 0.35)';
         } else if (isHovered) {
           badge.style.backgroundColor = '#FFFFFF';
-          badge.style.color = '#0F3D6E';
-          badge.style.border = '1.5px solid #EA580C';
-          badge.style.boxShadow = '0 3px 10px rgba(15, 23, 42, 0.2)';
+          badge.style.color = '#17233D';
+          badge.style.border = '1.5px solid #4169F5';
+          badge.style.boxShadow = '0 3px 10px rgba(16, 27, 53, 0.2)';
         } else {
           badge.style.backgroundColor = isSatellite
-            ? 'rgba(15, 23, 42, 0.78)'
-            : 'rgba(255, 255, 255, 0.88)';
-          badge.style.color = isSatellite ? '#F8FAFC' : '#0F172A';
+            ? 'rgba(16, 27, 53, 0.82)'
+            : 'rgba(255, 255, 255, 0.9)';
+          badge.style.color = isSatellite ? '#F8FAFC' : '#17233D';
           badge.style.border = isSatellite
             ? '1px solid rgba(255, 255, 255, 0.35)'
-            : '1px solid rgba(15, 61, 110, 0.22)';
-          badge.style.boxShadow = '0 1px 3px rgba(15, 23, 42, 0.14)';
+            : '1px solid rgba(23, 35, 61, 0.18)';
+          badge.style.boxShadow = '0 1px 3px rgba(16, 27, 53, 0.14)';
         }
 
         if (hasListings) {
@@ -487,7 +487,7 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
           dot.style.height = '6px';
           dot.style.borderRadius = '9999px';
           dot.style.flexShrink = '0';
-          dot.style.backgroundColor = isSelected ? '#FDBA74' : '#EA580C';
+          dot.style.backgroundColor = isSelected ? '#F28A35' : '#16B8A6';
           badge.appendChild(dot);
         }
 
@@ -565,14 +565,14 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
   };
 
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
+    <div className="surface-architectural flex flex-col justify-between rounded-[18px] p-4 sm:p-6">
       {/* Header + Mode Switch + Zoom Controls */}
-      <div className="flex flex-col gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-[#17233D]/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-semibold text-[#0D9488]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#0F9687]">
             {mapMode === 'rent' ? 'District Avg. Rental Heatmap' : 'Realistic Odisha Geo Map'}
           </p>
-          <h3 className="mt-0.5 font-display text-lg font-bold text-slate-900">
+          <h3 className="mt-0.5 font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
             All 30 Districts of Odisha
           </h3>
         </div>
@@ -582,16 +582,16 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
           <div
             role="group"
             aria-label="Map coloring mode"
-            className="inline-flex items-center rounded-lg border border-slate-200 bg-[#F3EFE7] p-0.5"
+            className="inline-flex items-center rounded-[12px] border border-[#17233D]/12 bg-[#F7F8FE] p-1"
           >
             <button
               type="button"
               aria-pressed={mapMode === 'count'}
               onClick={() => setMapMode('count')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1.5 rounded-[9px] px-3 py-1.5 text-[12px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 mapMode === 'count'
-                  ? 'bg-[#0F3D6E] text-white shadow-xs'
-                  : 'text-slate-700 hover:text-slate-900'
+                  ? 'bg-[#4169F5] text-white shadow-xs'
+                  : 'text-[#718096] hover:text-[#17233D]'
               }`}
             >
               <Layers className="h-3.5 w-3.5" aria-hidden="true" />
@@ -601,10 +601,10 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
               type="button"
               aria-pressed={mapMode === 'rent'}
               onClick={() => setMapMode('rent')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1.5 rounded-[9px] px-3 py-1.5 text-[12px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 mapMode === 'rent'
-                  ? 'bg-[#EA580C] text-white shadow-xs'
-                  : 'text-slate-700 hover:text-slate-900'
+                  ? 'bg-[#F28A35] text-white shadow-xs'
+                  : 'text-[#718096] hover:text-[#17233D]'
               }`}
             >
               <IndianRupee className="h-3.5 w-3.5" aria-hidden="true" />
@@ -612,12 +612,12 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
             </button>
           </div>
 
-          <div className="inline-flex items-center rounded-lg border border-slate-200 bg-[#FAF8F5] p-0.5">
+          <div className="inline-flex items-center rounded-[12px] border border-[#17233D]/12 bg-[#F7F8FE] p-1">
             <button
               type="button"
               onClick={handleZoomIn}
               aria-label="Zoom in map"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-700 hover:bg-white transition-colors"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#17233D] hover:bg-white transition-colors"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -626,7 +626,7 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
               onClick={handleZoomOut}
               disabled={currentZoom <= baseZoomRef.current + 0.05}
               aria-label="Zoom out map"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-700 hover:bg-white disabled:opacity-40 transition-colors"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#17233D] hover:bg-white disabled:opacity-40 transition-colors"
             >
               <Minus className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -634,7 +634,7 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
               type="button"
               onClick={handleReset}
               aria-label="Reset map view"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-700 hover:bg-white transition-colors"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] text-[#17233D] hover:bg-white transition-colors"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -644,15 +644,15 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
 
       {/* Live Hovered / Selected District Metric Strip */}
       {displayGeo && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-100 bg-[#FAF8F5] px-3.5 py-2 text-xs">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[#17233D]/10 bg-[#F7F8FE] px-3.5 py-2 text-[12px]">
           <div className="flex items-center gap-2">
-            <span className="font-display font-bold text-[#0F3D6E]">
+            <span className="font-display font-bold text-[#4169F5]">
               {displayGeo.district.name}
             </span>
-            <span className="text-slate-400">·</span>
-            <span className="text-slate-600">{displayGeo.district.region} Odisha</span>
+            <span className="text-[#718096]">·</span>
+            <span className="text-[#718096]">{displayGeo.district.region} Odisha</span>
           </div>
-          <div className="font-mono font-semibold text-slate-800 tabular-nums">
+          <div className="font-mono font-semibold text-[#17233D] tabular-nums">
             {mapMode === 'rent' ? (
               displayAvgRent > 0 ? (
                 <span>
@@ -660,7 +660,7 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
                   {displayCount === 1 ? 'listing' : 'listings'})
                 </span>
               ) : (
-                <span className="font-sans font-normal text-slate-500">
+                <span className="font-sans font-normal text-[#718096]">
                   No active rental price data yet
                 </span>
               )
@@ -669,7 +669,7 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
                 {displayCount} active {displayCount === 1 ? 'listing' : 'listings'}
               </span>
             ) : (
-              <span className="font-sans font-normal text-slate-500">
+              <span className="font-sans font-normal text-[#718096]">
                 {displayGeo.district.blocks.length} blocks · 0 active listings
               </span>
             )}
@@ -678,12 +678,12 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
       )}
 
       {/* Interactive Leaflet Map Viewport (isolated stacking context) */}
-      <div className="relative isolate my-3.5 h-[440px] sm:h-[470px] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-[#E6F2FA]">
+      <div className="relative isolate my-3.5 h-[440px] sm:h-[470px] w-full overflow-hidden rounded-[16px] border border-[#17233D]/12 bg-[#E6F2FA]">
         {/* Basemap Style Toggle (Map / Satellite / Terrain) */}
         <div
           role="group"
           aria-label="Map background layer"
-          className="pointer-events-auto absolute left-3 top-3 z-[800] inline-flex items-center rounded-lg border border-slate-200/90 bg-white/95 p-0.5 shadow-sm backdrop-blur-xs"
+          className="pointer-events-auto absolute left-3 top-3 z-[800] inline-flex items-center rounded-[10px] border border-[#17233D]/12 bg-white/95 p-0.5 shadow-sm backdrop-blur-xs"
         >
           {(['topo', 'satellite', 'terrain'] as BasemapStyle[]).map((styleKey) => (
             <button
@@ -691,10 +691,10 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
               type="button"
               aria-pressed={basemapStyle === styleKey}
               onClick={() => setBasemapStyle(styleKey)}
-              className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+              className={`rounded-[8px] px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                 basemapStyle === styleKey
-                  ? 'bg-[#0F3D6E] text-white'
-                  : 'text-slate-700 hover:bg-slate-100'
+                  ? 'bg-[#101B35] text-white'
+                  : 'text-[#17233D] hover:bg-[#F7F8FE]'
               }`}
             >
               {BASEMAP_LAYERS[styleKey].label}
@@ -703,15 +703,15 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
         </div>
 
         {isZoomedIntoDistrict && (
-          <div className="pointer-events-auto absolute right-3 top-3 z-[800] flex items-center gap-2 rounded-lg border border-slate-200 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-sm backdrop-blur-xs">
-            <span className="text-[#0F3D6E]">
+          <div className="pointer-events-auto absolute right-3 top-3 z-[800] flex items-center gap-2 rounded-[10px] border border-[#17233D]/12 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#17233D] shadow-sm backdrop-blur-xs">
+            <span className="text-[#4169F5]">
               {displayGeo ? displayGeo.district.name : 'Zoomed'}
             </span>
-            <span className="text-slate-300">|</span>
+            <span className="text-[#718096]/40">|</span>
             <button
               type="button"
               onClick={handleReset}
-              className="text-[#EA580C] hover:underline"
+              className="text-[#C26216] hover:underline"
             >
               Reset bounds
             </button>
@@ -726,13 +726,13 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
       </div>
 
       {/* Dynamic Legend matching active Map Mode */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 text-xs text-slate-600">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#17233D]/10 pt-3 text-[12px] text-[#718096]">
         {mapMode === 'rent' ? (
           <div className="flex flex-wrap items-center gap-3">
             {RENT_HEATMAP_TIERS.map((tier) => (
               <span key={tier.label} className="inline-flex items-center gap-1.5 tabular-nums">
                 <span
-                  className="h-3 w-3 rounded-sm border border-slate-300/80"
+                  className="h-3 w-3 rounded-sm border border-[#17233D]/20"
                   style={{ backgroundColor: tier.fill }}
                   aria-hidden="true"
                 />
@@ -741,7 +741,7 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
             ))}
             <span className="inline-flex items-center gap-1.5">
               <span
-                className="h-3 w-3 rounded-sm border border-slate-300 bg-[#E2E8F0]"
+                className="h-3 w-3 rounded-sm border border-[#17233D]/20 bg-[#E2E8F0]"
                 aria-hidden="true"
               />
               No data
@@ -750,20 +750,20 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
         ) : (
           <div className="flex flex-wrap items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-sm bg-[#0F3D6E]" aria-hidden="true" />
+              <span className="h-3 w-3 rounded-sm bg-[#4169F5]" aria-hidden="true" />
               Selected district
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span
-                className="inline-flex h-3 w-3 items-center justify-center rounded-full bg-[#EA580C]/25"
+                className="inline-flex h-3 w-3 items-center justify-center rounded-full bg-[#16B8A6]/25"
                 aria-hidden="true"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#EA580C]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#16B8A6]" />
               </span>
               Has active rentals
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="inline-flex items-center overflow-hidden rounded-sm border border-slate-300">
+              <span className="inline-flex items-center overflow-hidden rounded-sm border border-[#17233D]/20">
                 <span className="h-3 w-1.5 bg-[#6EE7B7]" />
                 <span className="h-3 w-1.5 bg-[#FDBA74]" />
                 <span className="h-3 w-1.5 bg-[#FDE68A]" />
@@ -774,7 +774,7 @@ export const OdishaDistrictMap: React.FC<OdishaDistrictMapProps> = ({
           </div>
         )}
 
-        <span className="text-[11px] text-slate-500">
+        <span className="text-[11px] text-[#718096]">
           Click any district to zoom &amp; filter listings
         </span>
       </div>

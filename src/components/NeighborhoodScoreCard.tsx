@@ -30,13 +30,13 @@ function getCategoryColors(category: ProximityMetric['category']) {
       };
     case 'Schools':
       return {
-        iconBg: 'bg-teal-50 text-[#0F766E] border-teal-200/70',
-        bar: 'bg-[#0D9488]',
+        iconBg: 'bg-[#16B8A6]/12 text-[#0F9687] border-[#16B8A6]/25',
+        bar: 'bg-[#16B8A6]',
       };
     case 'Transit Hubs':
       return {
-        iconBg: 'bg-sky-50 text-[#0F3D6E] border-sky-200/70',
-        bar: 'bg-[#0F3D6E]',
+        iconBg: 'bg-[#4169F5]/12 text-[#4169F5] border-[#4169F5]/25',
+        bar: 'bg-gradient-to-r from-[#4169F5] to-[#7955E8]',
       };
   }
 }
@@ -49,28 +49,28 @@ export const NeighborhoodScoreCard: React.FC<NeighborhoodScoreCardProps> = ({
   return (
     <section
       aria-labelledby="neighborhood-score-heading"
-      className="surface-architectural overflow-hidden rounded-2xl"
+      className="surface-architectural overflow-hidden rounded-[16px]"
     >
-      {/* Coastal Navy Score Header */}
-      <div className="banner-coastal-navy flex flex-col gap-4 px-5 py-5 text-white sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      {/* Deep Navy Score Header */}
+      <div className="banner-coastal-navy flex flex-col gap-4 px-5 py-4.5 text-white sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#D4A85F]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#16B8A6]">
             Odisha Civic &amp; Livability Index
           </p>
           <h2
             id="neighborhood-score-heading"
-            className="mt-0.5 font-display text-lg font-extrabold text-white sm:text-xl"
+            className="mt-0.5 font-display text-[17px] sm:text-[20px] font-extrabold text-white"
           >
             Neighborhood Amenity Score
           </h2>
-          <p className="mt-1 text-xs text-slate-200">{report.summaryText}</p>
+          <p className="mt-1 text-[12px] text-[#C9D2F0]">{report.summaryText}</p>
         </div>
 
-        <div className="flex shrink-0 items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 backdrop-blur-xs">
+        <div className="flex shrink-0 items-center gap-3 rounded-[14px] border border-white/15 bg-white/10 px-4 py-2.5 backdrop-blur-xs">
           <div className="text-right">
-            <p className="font-mono text-2xl font-extrabold text-[#5EEAD4] tabular-nums leading-none">
+            <p className="font-mono text-[22px] font-extrabold text-[#16B8A6] tabular-nums leading-none">
               {report.overallScore}
-              <span className="text-xs font-semibold text-slate-300">/100</span>
+              <span className="text-[12px] font-semibold text-[#C9D2F0]">/100</span>
             </p>
             <p className="mt-1 text-[11px] font-semibold text-white whitespace-nowrap">
               {report.tierLabel}
@@ -88,7 +88,7 @@ export const NeighborhoodScoreCard: React.FC<NeighborhoodScoreCardProps> = ({
             return (
               <div
                 key={metric.category}
-                className="flex flex-col justify-between rounded-xl border border-[#E5DFD3] bg-[#FAF8F4] p-4"
+                className="flex flex-col justify-between rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -98,35 +98,35 @@ export const NeighborhoodScoreCard: React.FC<NeighborhoodScoreCardProps> = ({
                       >
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
-                      <span className="font-display text-sm font-bold text-[#071E36]">
+                      <span className="font-display text-[14px] font-bold text-[#17233D]">
                         {metric.category}
                       </span>
                     </div>
-                    <span className="font-mono text-sm font-extrabold text-[#071E36] tabular-nums">
+                    <span className="font-mono text-[14px] font-extrabold text-[#17233D] tabular-nums">
                       {metric.score}
                     </span>
                   </div>
 
                   {/* Score progress bar */}
-                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#E5DFD3]">
+                  <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#17233D]/10">
                     <div
                       className={`h-full rounded-full ${colors.bar}`}
                       style={{ width: `${metric.score}%` }}
                     />
                   </div>
 
-                  <p className="mt-3 text-xs font-semibold text-slate-900 leading-snug">
+                  <p className="mt-3 text-[13px] font-semibold text-[#17233D] leading-snug">
                     {metric.landmark}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-slate-500">{metric.subtitle}</p>
+                  <p className="mt-0.5 text-[11px] text-[#718096]">{metric.subtitle}</p>
                 </div>
 
-                <div className="mt-3.5 flex items-center justify-between border-t border-[#E5DFD3] pt-2.5 text-[11px] font-medium text-slate-600 tabular-nums">
+                <div className="mt-3.5 flex items-center justify-between border-t border-[#17233D]/10 pt-2.5 text-[11px] font-medium text-[#718096] tabular-nums">
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3 w-3 text-[#0D9488]" aria-hidden="true" />
+                    <MapPin className="h-3 w-3 text-[#16B8A6]" aria-hidden="true" />
                     ~{metric.distanceKm} km
                   </span>
-                  <span className="font-mono font-semibold text-[#0F3D6E]">
+                  <span className="font-mono font-semibold text-[#4169F5]">
                     ~{metric.travelMins} min drive
                   </span>
                 </div>
@@ -135,7 +135,7 @@ export const NeighborhoodScoreCard: React.FC<NeighborhoodScoreCardProps> = ({
           })}
         </div>
 
-        <p className="mt-3.5 text-[11px] text-slate-500">
+        <p className="mt-3.5 text-[11px] text-[#718096]">
           Proximity estimates reference verified district and ULB civic hubs for{' '}
           {property.districtName} to protect exact address privacy prior to owner contact.
         </p>

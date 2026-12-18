@@ -865,27 +865,31 @@ export const ListPropertyWizardPage: React.FC = () => {
 
   if (loading || !firebaseUser) {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-12 text-sm text-slate-600">Loading wizard...</div>
+      <div className="mx-auto max-w-4xl px-4 py-12">
+        <div className="surface-architectural rounded-[16px] p-6 text-[13px] font-medium text-[#718096]">
+          Loading wizard...
+        </div>
+      </div>
     );
   }
 
   return (
-    <div>
-      <div className="banner-coastal-navy relative overflow-hidden border-b border-[#143B64] text-white">
+    <div className="bg-[#F1F2FC] min-h-screen">
+      <div className="banner-coastal-navy relative overflow-hidden border-b border-white/10 text-white">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#0D9488] via-[#C89B54] to-[#EA580C]"
+          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6]"
         />
         <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#5EEAD4]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#16B8A6]">
               Step {step} of {STEPS.length} · {STEPS[step - 1]}
             </p>
-            <span className="font-mono text-xs font-bold text-[#D4A85F] tabular-nums">
+            <span className="font-mono text-[12px] font-bold text-[#F28A35] tabular-nums">
               {Math.round((step / STEPS.length) * 100)}% complete
             </span>
           </div>
-          <h1 className="mt-1.5 font-display text-2xl font-extrabold text-white sm:text-3xl">
+          <h1 className="mt-1.5 font-display text-[26px] font-extrabold text-white sm:text-[30px]">
             {editId ? 'Edit Rental Listing' : 'Create Rental Property Listing'}
           </h1>
 
@@ -903,7 +907,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                   title={label}
                   aria-label={`Step ${num}: ${label}`}
                   className={`h-2.5 flex-1 min-w-5 rounded-full transition-colors ${
-                    active ? 'bg-[#EA580C]' : done ? 'bg-[#5EEAD4]' : 'bg-white/20'
+                    active ? 'bg-[#F28A35]' : done ? 'bg-[#16B8A6]' : 'bg-white/20'
                   }`}
                 />
               );
@@ -914,15 +918,15 @@ export const ListPropertyWizardPage: React.FC = () => {
 
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
         {hasSavedDraftPrompt && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5C99B] bg-[#FCF7EC] p-4 text-xs">
-            <span className="font-semibold text-slate-800">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-[#F28A35]/30 bg-[#F28A35]/10 p-4 text-[12px]">
+            <span className="font-semibold text-[#17233D]">
               You have an unfinished property draft saved locally.
             </span>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={restoreLocalDraft}
-                className="rounded-lg bg-[#0F3D6E] px-3 py-1.5 font-semibold text-white"
+                className="btn-gradient-primary rounded-[10px] px-3.5 py-1.5 font-semibold text-white"
               >
                 Continue Listing
               </button>
@@ -932,7 +936,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                   localStorage.removeItem(DRAFT_STORAGE_KEY);
                   setHasSavedDraftPrompt(false);
                 }}
-                className="rounded-lg border border-[#D8D0C1] bg-white px-3 py-1.5 font-medium text-slate-700"
+                className="rounded-[10px] border border-[#17233D]/15 bg-white px-3.5 py-1.5 font-medium text-[#17233D] hover:bg-[#F7F8FE]"
               >
                 Discard Draft
               </button>
@@ -940,15 +944,15 @@ export const ListPropertyWizardPage: React.FC = () => {
           </div>
         )}
 
-        <div className="surface-architectural rounded-2xl p-5 sm:p-7">
+        <div className="surface-architectural rounded-[18px] p-5 sm:p-7">
         {/* Step 1: Property Type */}
         {step === 1 && (
           <div className="space-y-5">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
               1. What kind of property are you renting out?
             </h2>
 
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-2.5">
               {(['residential', 'commercial', 'other'] as PropertyCategory[]).map((cat) => (
                 <button
                   key={cat}
@@ -958,10 +962,10 @@ export const ListPropertyWizardPage: React.FC = () => {
                     const first = PROPERTY_TYPES.find((t) => t.category === cat);
                     if (first) setPropertyType(first.value);
                   }}
-                  className={`rounded-lg border py-2.5 text-sm font-semibold capitalize transition-colors ${
+                  className={`rounded-[12px] border py-2.5 text-[13px] font-semibold capitalize transition-all ${
                     category === cat
-                      ? 'border-[#0F3D6E] bg-[#0F3D6E] text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                      ? 'btn-gradient-primary border-transparent text-white shadow-sm'
+                      : 'border-[#17233D]/10 bg-[#F7F8FE] text-[#17233D] hover:bg-[#F1F2FC]'
                   }`}
                 >
                   {cat}
@@ -975,10 +979,10 @@ export const ListPropertyWizardPage: React.FC = () => {
                   key={t.value}
                   type="button"
                   onClick={() => setPropertyType(t.value)}
-                  className={`rounded-lg border p-3 text-left text-sm font-medium transition-colors ${
+                  className={`rounded-[12px] border p-3 text-left text-[13px] font-medium transition-all ${
                     propertyType === t.value
-                      ? 'border-[#0F3D6E] bg-[#0F3D6E]/5 text-[#0F3D6E] ring-1 ring-[#0F3D6E]'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                      ? 'border-[#4169F5] bg-[#4169F5]/8 text-[#4169F5] ring-1 ring-[#4169F5]'
+                      : 'border-[#17233D]/10 bg-white text-[#17233D] hover:border-[#4169F5]/40'
                   }`}
                 >
                   {t.label}
@@ -991,13 +995,13 @@ export const ListPropertyWizardPage: React.FC = () => {
         {/* Step 2: Location */}
         {step === 2 && (
           <div className="space-y-4">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
               2. Odisha Location (District &rarr; Block / ULB &rarr; Locality)
             </h2>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">District *</label>
+                <label className="block text-[12px] font-semibold text-[#17233D]">District *</label>
                 <select
                   value={districtSlug}
                   onChange={(e) => {
@@ -1006,7 +1010,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                     setUlbName('');
                     setSubdivision('');
                   }}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   {ODISHA_DISTRICTS.map((d) => (
                     <option key={d.slug} value={d.slug}>
@@ -1017,11 +1021,11 @@ export const ListPropertyWizardPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Subdivision</label>
+                <label className="block text-[12px] font-semibold text-[#17233D]">Subdivision</label>
                 <select
                   value={subdivision}
                   onChange={(e) => setSubdivision(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   <option value="">Select Subdivision</option>
                   {selectedDistrict?.subdivisions.map((s) => (
@@ -1033,13 +1037,13 @@ export const ListPropertyWizardPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Block (Rural / Semi-Urban)
                 </label>
                 <select
                   value={blockSlug}
                   onChange={(e) => setBlockSlug(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   <option value="">Not applicable / Select Block</option>
                   {selectedDistrict?.blocks.map((b) => (
@@ -1051,13 +1055,13 @@ export const ListPropertyWizardPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Urban Local Body (City / Town / NAC)
                 </label>
                 <select
                   value={ulbName}
                   onChange={(e) => setUlbName(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   <option value="">Not inside ULB / Select Town</option>
                   {selectedDistrict?.ulbs.map((u) => (
@@ -1069,7 +1073,7 @@ export const ListPropertyWizardPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Locality / Village / Ward *
                 </label>
                 <input
@@ -1078,36 +1082,36 @@ export const ListPropertyWizardPage: React.FC = () => {
                   value={locality}
                   onChange={(e) => setLocality(e.target.value)}
                   placeholder="e.g. Saheed Nagar, Bidanasi, Gopalpur"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">PIN Code</label>
+                <label className="block text-[12px] font-semibold text-[#17233D]">PIN Code</label>
                 <input
                   type="text"
                   maxLength={6}
                   value={pincode}
                   onChange={(e) => setPincode(e.target.value)}
                   placeholder="e.g. 751007"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Tahasil (Optional)
                 </label>
                 <input
                   type="text"
                   value={tahasil}
                   onChange={(e) => setTahasil(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Nearby Landmark
                 </label>
                 <input
@@ -1115,12 +1119,12 @@ export const ListPropertyWizardPage: React.FC = () => {
                   value={landmark}
                   onChange={(e) => setLandmark(e.target.value)}
                   placeholder="e.g. Near Medical Square, Railway Station"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Full Address (Street / Plot / House No. — Optional)
                 </label>
                 <input
@@ -1129,12 +1133,12 @@ export const ListPropertyWizardPage: React.FC = () => {
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="e.g. Plot 42, Lane 3, near Sai Mandir Road"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Latitude (Optional)
                 </label>
                 <input
@@ -1143,12 +1147,12 @@ export const ListPropertyWizardPage: React.FC = () => {
                   value={approxLat}
                   onChange={(e) => setApproxLat(e.target.value)}
                   placeholder="e.g. 20.2961"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Longitude (Optional)
                 </label>
                 <input
@@ -1157,38 +1161,38 @@ export const ListPropertyWizardPage: React.FC = () => {
                   value={approxLng}
                   onChange={(e) => setApproxLng(e.target.value)}
                   placeholder="e.g. 85.8245"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="pt-2">
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-[12px] font-semibold text-[#17233D]">
                 Address & Location Privacy
               </label>
-              <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div className="mt-1.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <button
                   type="button"
                   onClick={() => setLocationPrivacy('approximate')}
-                  className={`rounded-lg border p-3 text-left text-xs ${
+                  className={`rounded-[12px] border p-3.5 text-left text-[12px] transition-colors ${
                     locationPrivacy === 'approximate'
-                      ? 'border-[#0F3D6E] bg-[#0F3D6E]/5 text-slate-900'
-                      : 'border-slate-200 text-slate-600'
+                      ? 'border-[#4169F5] bg-[#4169F5]/8 text-[#17233D]'
+                      : 'border-[#17233D]/10 bg-[#F7F8FE] text-[#718096]'
                   }`}
                 >
-                  <p className="font-semibold">Approximate Area Only</p>
+                  <p className="font-semibold text-[#17233D]">Approximate Area Only</p>
                   <p className="mt-0.5">Public visitors see locality & landmark, not house number.</p>
                 </button>
                 <button
                   type="button"
                   onClick={() => setLocationPrivacy('exact_after_contact')}
-                  className={`rounded-lg border p-3 text-left text-xs ${
+                  className={`rounded-[12px] border p-3.5 text-left text-[12px] transition-colors ${
                     locationPrivacy === 'exact_after_contact'
-                      ? 'border-[#0F3D6E] bg-[#0F3D6E]/5 text-slate-900'
-                      : 'border-slate-200 text-slate-600'
+                      ? 'border-[#4169F5] bg-[#4169F5]/8 text-[#17233D]'
+                      : 'border-[#17233D]/10 bg-[#F7F8FE] text-[#718096]'
                   }`}
                 >
-                  <p className="font-semibold">Exact Directions After Contact</p>
+                  <p className="font-semibold text-[#17233D]">Exact Directions After Contact</p>
                   <p className="mt-0.5">Share exact house/plot location only when contacted.</p>
                 </button>
               </div>
@@ -1199,12 +1203,12 @@ export const ListPropertyWizardPage: React.FC = () => {
         {/* Step 3: Property Details */}
         {step === 3 && (
           <div className="space-y-4">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
               3. Basic Property Details
             </h2>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-[12px] font-semibold text-[#17233D]">
                 Listing Title *
               </label>
               <input
@@ -1214,12 +1218,12 @@ export const ListPropertyWizardPage: React.FC = () => {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. 2 BHK Semi-Furnished Family Flat in Saheed Nagar"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-[12px] font-semibold text-[#17233D]">
                 Description (Max 3,000 chars)
               </label>
               <textarea
@@ -1228,17 +1232,17 @@ export const ListPropertyWizardPage: React.FC = () => {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Describe natural light, ventilation, water supply, nearby schools/offices, and access..."
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Floor</label>
+                <label className="block text-[12px] font-semibold text-[#17233D]">Floor</label>
                 <select
                   value={floorLabel}
                   onChange={(e) => setFloorLabel(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   {[
                     'Ground Floor',
@@ -1257,23 +1261,23 @@ export const ListPropertyWizardPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Total Floors</label>
+                <label className="block text-[12px] font-semibold text-[#17233D]">Total Floors</label>
                 <input
                   type="number"
                   min={1}
                   max={60}
                   value={totalFloors}
                   onChange={(e) => setTotalFloors(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Property Age</label>
+                <label className="block text-[12px] font-semibold text-[#17233D]">Property Age</label>
                 <select
                   value={propertyAge}
                   onChange={(e) => setPropertyAge(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   <option value="New Construction">New Construction</option>
                   <option value="1-3 Years">1-3 Years</option>
@@ -1284,19 +1288,19 @@ export const ListPropertyWizardPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Area</label>
-                <div className="mt-1 flex gap-1">
+                <label className="block text-[12px] font-semibold text-[#17233D]">Area</label>
+                <div className="mt-1.5 flex gap-1.5">
                   <input
                     type="number"
                     min={0}
                     value={areaSqFt}
                     onChange={(e) => setAreaSqFt(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                    className="w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2.5 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   />
                   <select
                     value={areaUnit}
                     onChange={(e) => setAreaUnit(e.target.value)}
-                    className="rounded-lg border border-slate-300 bg-white px-2 text-xs"
+                    className="rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-2 text-[12px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   >
                     <option value="sq ft">sq ft</option>
                     <option value="sq yd">sq yd</option>
@@ -1306,11 +1310,11 @@ export const ListPropertyWizardPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Facing</label>
+                <label className="block text-[12px] font-semibold text-[#17233D]">Facing</label>
                 <select
                   value={facing}
                   onChange={(e) => setFacing(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   {['East', 'North', 'North-East', 'South', 'West', 'Other'].map((f) => (
                     <option key={f} value={f}>
@@ -1321,7 +1325,7 @@ export const ListPropertyWizardPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Road Width (ft)
                 </label>
                 <input
@@ -1329,20 +1333,20 @@ export const ListPropertyWizardPage: React.FC = () => {
                   min={0}
                   value={roadWidthFt}
                   onChange={(e) => setRoadWidthFt(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Furnishing Status *
                 </label>
                 <select
                   value={furnishingStatus}
                   onChange={(e) => setFurnishingStatus(e.target.value as FurnishingStatus)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   <option value="Unfurnished">Unfurnished</option>
                   <option value="Semi-Furnished">Semi-Furnished</option>
@@ -1351,20 +1355,20 @@ export const ListPropertyWizardPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Parking</label>
+                <label className="block text-[12px] font-semibold text-[#17233D]">Parking</label>
                 <input
                   type="text"
                   value={parkingType}
                   onChange={(e) => setParkingType(e.target.value)}
                   placeholder="e.g. Covered Car & Bike, Open Street"
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             {furnishingStatus !== 'Unfurnished' && (
               <div>
-                <span className="block text-xs font-semibold text-slate-700">
+                <span className="block text-[12px] font-semibold text-[#17233D]">
                   Included Furnishing Items
                 </span>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -1379,10 +1383,10 @@ export const ListPropertyWizardPage: React.FC = () => {
                             active ? prev.filter((x) => x !== item) : [...prev, item]
                           )
                         }
-                        className={`rounded-lg border px-2.5 py-1 text-xs ${
+                        className={`rounded-[10px] border px-2.5 py-1 text-[12px] font-medium transition-colors ${
                           active
-                            ? 'border-[#0F3D6E] bg-[#0F3D6E] text-white'
-                            : 'border-slate-200 bg-white text-slate-700'
+                            ? 'border-[#4169F5] bg-[#4169F5] text-white'
+                            : 'border-[#17233D]/15 bg-white text-[#17233D] hover:bg-[#F7F8FE]'
                         }`}
                       >
                         {item}
@@ -1398,18 +1402,18 @@ export const ListPropertyWizardPage: React.FC = () => {
         {/* Step 4: Rooms & Layout */}
         {step === 4 && (
           <div className="space-y-5">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
               4. Rooms, Layout & Inventory
             </h2>
 
             {selectedTypeMeta?.supportsBhk && (
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">BHK</label>
+                  <label className="block text-[12px] font-semibold text-[#17233D]">BHK</label>
                   <select
                     value={bhkLabel}
                     onChange={(e) => setBhkLabel(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   >
                     {BHK_OPTIONS.map((b) => (
                       <option key={b} value={b}>
@@ -1419,61 +1423,61 @@ export const ListPropertyWizardPage: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Bedrooms</label>
+                  <label className="block text-[12px] font-semibold text-[#17233D]">Bedrooms</label>
                   <input
                     type="number"
                     min={0}
                     max={20}
                     value={bedrooms}
                     onChange={(e) => setBedrooms(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Bathrooms</label>
+                  <label className="block text-[12px] font-semibold text-[#17233D]">Bathrooms</label>
                   <input
                     type="number"
                     min={0}
                     max={20}
                     value={bathrooms}
                     onChange={(e) => setBathrooms(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Balconies</label>
+                  <label className="block text-[12px] font-semibold text-[#17233D]">Balconies</label>
                   <input
                     type="number"
                     min={0}
                     max={10}
                     value={balconies}
                     onChange={(e) => setBalconies(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
             )}
 
             {selectedTypeMeta?.supportsPgRooms && (
-              <div className="space-y-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-semibold text-slate-800">Room / PG Configuration</p>
+              <div className="space-y-4 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4">
+                <p className="text-[12px] font-bold text-[#17233D]">Room / PG Configuration</p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <div>
-                    <label className="block text-xs text-slate-600">Bed Count</label>
+                    <label className="block text-[12px] font-medium text-[#718096]">Bed Count</label>
                     <input
                       type="number"
                       min={1}
                       value={pgBedCount}
                       onChange={(e) => setPgBedCount(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-[10px] border border-[#17233D]/15 bg-white px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-slate-600">Bed Type</label>
+                    <label className="block text-[12px] font-medium text-[#718096]">Bed Type</label>
                     <select
                       value={pgBedType}
                       onChange={(e) => setPgBedType(e.target.value as typeof pgBedType)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-[10px] border border-[#17233D]/15 bg-white px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:outline-none"
                     >
                       <option value="Single Bed">Single Bed</option>
                       <option value="Double Bed">Double Bed</option>
@@ -1481,25 +1485,26 @@ export const ListPropertyWizardPage: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs text-slate-600">Bathroom</label>
+                    <label className="block text-[12px] font-medium text-[#718096]">Bathroom</label>
                     <select
                       value={pgBathroomType}
                       onChange={(e) =>
                         setPgBathroomType(e.target.value as typeof pgBathroomType)
                       }
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-[10px] border border-[#17233D]/15 bg-white px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:outline-none"
                     >
                       <option value="Attached Bathroom">Attached Bathroom</option>
                       <option value="Common Bathroom">Common Bathroom</option>
                     </select>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-4 text-xs text-slate-700">
+                <div className="flex flex-wrap gap-4 text-[12px] text-[#17233D]">
                   <label className="flex items-center gap-1.5">
                     <input
                       type="checkbox"
                       checked={pgMeals}
                       onChange={(e) => setPgMeals(e.target.checked)}
+                      className="accent-[#4169F5]"
                     />
                     Meals Included
                   </label>
@@ -1508,6 +1513,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                       type="checkbox"
                       checked={pgWifi}
                       onChange={(e) => setPgWifi(e.target.checked)}
+                      className="accent-[#4169F5]"
                     />
                     Wi-Fi Included
                   </label>
@@ -1516,6 +1522,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                       type="checkbox"
                       checked={pgLaundry}
                       onChange={(e) => setPgLaundry(e.target.checked)}
+                      className="accent-[#4169F5]"
                     />
                     Laundry
                   </label>
@@ -1524,6 +1531,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                       type="checkbox"
                       checked={pgHousekeeping}
                       onChange={(e) => setPgHousekeeping(e.target.checked)}
+                      className="accent-[#4169F5]"
                     />
                     Housekeeping
                   </label>
@@ -1532,32 +1540,32 @@ export const ListPropertyWizardPage: React.FC = () => {
             )}
 
             {selectedTypeMeta?.supportsCommercial && (
-              <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <p className="text-xs font-semibold text-slate-800">Commercial Specifications</p>
+              <div className="space-y-3 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4">
+                <p className="text-[12px] font-bold text-[#17233D]">Commercial Specifications</p>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs text-slate-600">Frontage (ft)</label>
+                    <label className="block text-[12px] font-medium text-[#718096]">Frontage (ft)</label>
                     <input
                       type="number"
                       min={0}
                       value={frontageFt}
                       onChange={(e) => setFrontageFt(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-[10px] border border-[#17233D]/15 bg-white px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-slate-600">Washrooms</label>
+                    <label className="block text-[12px] font-medium text-[#718096]">Washrooms</label>
                     <input
                       type="number"
                       min={0}
                       value={bathrooms}
                       onChange={(e) => setBathrooms(e.target.value)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                      className="mt-1 w-full rounded-[10px] border border-[#17233D]/15 bg-white px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:outline-none"
                     />
                   </div>
                 </div>
                 <div>
-                  <span className="block text-xs text-slate-600">Suitable Business Use</span>
+                  <span className="block text-[12px] font-medium text-[#718096]">Suitable Business Use</span>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {COMMERCIAL_SUITABLE_USES.map((use) => {
                       const active = suitableUses.includes(use);
@@ -1570,10 +1578,10 @@ export const ListPropertyWizardPage: React.FC = () => {
                               active ? prev.filter((u) => u !== use) : [...prev, use]
                             )
                           }
-                          className={`rounded-md border px-2.5 py-1 text-xs ${
+                          className={`rounded-[10px] border px-2.5 py-1 text-[12px] font-medium transition-colors ${
                             active
-                              ? 'border-[#0F3D6E] bg-[#0F3D6E] text-white'
-                              : 'border-slate-200 bg-white text-slate-700'
+                              ? 'border-[#4169F5] bg-[#4169F5] text-white'
+                              : 'border-[#17233D]/15 bg-white text-[#17233D] hover:bg-[#F1F2FC]'
                           }`}
                         >
                           {use}
@@ -1586,22 +1594,23 @@ export const ListPropertyWizardPage: React.FC = () => {
             )}
 
             {/* Optional Multi-Unit Inventory */}
-            <div className="border-t border-slate-100 pt-4">
-              <label className="flex items-center gap-2 text-xs font-semibold text-slate-800">
+            <div className="border-t border-[#17233D]/10 pt-4">
+              <label className="flex items-center gap-2 text-[12px] font-semibold text-[#17233D]">
                 <input
                   type="checkbox"
                   checked={multiUnitEnabled}
                   onChange={(e) => setMultiUnitEnabled(e.target.checked)}
+                  className="accent-[#4169F5]"
                 />
                 This building has multiple rentable units (flats, rooms, or shops)
               </label>
 
               {multiUnitEnabled && (
-                <div className="mt-3 space-y-2">
+                <div className="mt-3 space-y-2.5">
                   {units.map((u, idx) => (
                     <div
                       key={idx}
-                      className="grid grid-cols-2 gap-2 rounded-lg border border-slate-200 p-3 sm:grid-cols-5"
+                      className="grid grid-cols-2 gap-2 rounded-[12px] border border-[#17233D]/10 bg-[#F7F8FE] p-3 sm:grid-cols-5"
                     >
                       <input
                         placeholder="Unit #"
@@ -1613,7 +1622,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                             )
                           )
                         }
-                        className="rounded border border-slate-300 px-2 py-1.5 text-xs"
+                        className="rounded-[8px] border border-[#17233D]/15 bg-white px-2.5 py-1.5 text-[12px]"
                       />
                       <input
                         placeholder="Floor"
@@ -1625,7 +1634,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                             )
                           )
                         }
-                        className="rounded border border-slate-300 px-2 py-1.5 text-xs"
+                        className="rounded-[8px] border border-[#17233D]/15 bg-white px-2.5 py-1.5 text-[12px]"
                       />
                       <input
                         type="number"
@@ -1638,7 +1647,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                             )
                           )
                         }
-                        className="rounded border border-slate-300 px-2 py-1.5 text-xs"
+                        className="rounded-[8px] border border-[#17233D]/15 bg-white px-2.5 py-1.5 text-[12px] font-mono"
                       />
                       <select
                         value={u.availabilityStatus}
@@ -1655,7 +1664,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                             )
                           )
                         }
-                        className="rounded border border-slate-300 bg-white px-2 py-1.5 text-xs"
+                        className="rounded-[8px] border border-[#17233D]/15 bg-white px-2 py-1.5 text-[12px]"
                       >
                         <option value="available">Available</option>
                         <option value="currently_rented">Rented</option>
@@ -1665,7 +1674,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setUnits((prev) => prev.filter((_, i) => i !== idx))}
-                        className="text-xs font-medium text-red-700 hover:underline"
+                        className="text-[12px] font-semibold text-red-700 hover:underline"
                       >
                         Remove
                       </button>
@@ -1686,7 +1695,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                         },
                       ])
                     }
-                    className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700"
+                    className="rounded-[10px] border border-[#17233D]/15 bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#17233D] hover:bg-[#F7F8FE]"
                   >
                     + Add Rentable Unit
                   </button>
@@ -1699,7 +1708,7 @@ export const ListPropertyWizardPage: React.FC = () => {
         {/* Step 5: Facilities & Rules */}
         {step === 5 && (
           <div className="space-y-5">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
               5. Facilities, Amenities & House Rules
             </h2>
 
@@ -1716,10 +1725,10 @@ export const ListPropertyWizardPage: React.FC = () => {
                           active ? prev.filter((x) => x !== am) : [...prev, am]
                         )
                       }
-                      className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${
+                      className={`rounded-[10px] border px-3 py-1.5 text-[12px] font-semibold transition-colors ${
                         active
-                          ? 'border-[#0D9488] bg-[#0D9488] text-white'
-                          : 'border-slate-200 bg-white text-slate-700'
+                          ? 'border-[#0F9687] bg-[#0F9687] text-white shadow-xs'
+                          : 'border-[#17233D]/15 bg-[#F7F8FE] text-[#17233D] hover:bg-[#F1F2FC]'
                       }`}
                     >
                       {am}
@@ -1729,14 +1738,15 @@ export const ListPropertyWizardPage: React.FC = () => {
               )}
             </div>
 
-            <div className="border-t border-slate-100 pt-4 space-y-3">
-              <p className="text-xs font-semibold text-slate-800">Property Rules</p>
-              <div className="flex flex-wrap gap-4 text-xs text-slate-700">
+            <div className="border-t border-[#17233D]/10 pt-4 space-y-3">
+              <p className="text-[12px] font-bold text-[#17233D]">Property Rules</p>
+              <div className="flex flex-wrap gap-4 text-[12px] text-[#17233D]">
                 <label className="flex items-center gap-1.5">
                   <input
                     type="checkbox"
                     checked={petsAllowed}
                     onChange={(e) => setPetsAllowed(e.target.checked)}
+                    className="accent-[#4169F5]"
                   />
                   Pets Allowed
                 </label>
@@ -1745,6 +1755,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                     type="checkbox"
                     checked={smokingAllowed}
                     onChange={(e) => setSmokingAllowed(e.target.checked)}
+                    className="accent-[#4169F5]"
                   />
                   Smoking Allowed
                 </label>
@@ -1753,29 +1764,30 @@ export const ListPropertyWizardPage: React.FC = () => {
                     type="checkbox"
                     checked={nonVegAllowed}
                     onChange={(e) => setNonVegAllowed(e.target.checked)}
+                    className="accent-[#4169F5]"
                   />
                   Non-Veg Cooking Allowed
                 </label>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs text-slate-600">Notice Period (Days)</label>
+                  <label className="block text-[12px] font-semibold text-[#17233D]">Notice Period (Days)</label>
                   <input
                     type="number"
                     min={0}
                     value={noticePeriodDays}
                     onChange={(e) => setNoticePeriodDays(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] font-mono text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-600">Additional Notes</label>
+                  <label className="block text-[12px] font-semibold text-[#17233D]">Additional Notes</label>
                   <input
                     type="text"
                     value={ruleNotes}
                     onChange={(e) => setRuleNotes(e.target.value)}
                     placeholder="e.g. Gate closes at 11 PM, Visitor parking outside"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
@@ -1786,21 +1798,21 @@ export const ListPropertyWizardPage: React.FC = () => {
         {/* Step 6: Photos & Video */}
         {step === 6 && (
           <div className="space-y-5">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
               6. Select Genuine Property Photos & Video
             </h2>
-            <p className="text-xs text-slate-600">
+            <p className="text-[12px] text-[#718096]">
               Select up to {settings?.maxPhotosPerProperty || 15} real photos of your property. Your
               listing draft is saved in Firestore first, then photos and optional video upload to
               Firebase Storage for fast, permanent HTTPS delivery.
             </p>
 
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center hover:border-[#0F3D6E]">
-              <ImagePlus className="h-8 w-8 text-[#0F3D6E]" />
-              <span className="mt-2 text-sm font-semibold text-slate-800">
+            <label className="flex cursor-pointer flex-col items-center justify-center rounded-[16px] border-2 border-dashed border-[#4169F5]/30 bg-[#F7F8FE] p-6 text-center transition-colors hover:border-[#4169F5] hover:bg-[#F1F2FC]">
+              <ImagePlus className="h-8 w-8 text-[#4169F5]" />
+              <span className="mt-2 text-[14px] font-semibold text-[#17233D]">
                 Select Photos (Camera or Gallery)
               </span>
-              <span className="mt-1 text-xs text-slate-500">JPG, PNG, or WebP</span>
+              <span className="mt-1 text-[12px] text-[#718096]">JPG, PNG, or WebP</span>
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
@@ -1812,7 +1824,7 @@ export const ListPropertyWizardPage: React.FC = () => {
             </label>
 
             {photoError && (
-              <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+              <p className="rounded-[12px] border border-red-200 bg-red-50 p-3 text-[12px] text-red-800">
                 {photoError}
               </p>
             )}
@@ -1822,12 +1834,12 @@ export const ListPropertyWizardPage: React.FC = () => {
                 {photos.map((photo, idx) => (
                   <div
                     key={photo.id}
-                    className="flex gap-3 rounded-lg border border-slate-200 p-3"
+                    className="flex gap-3 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-3"
                   >
                     <img
                       src={photo.uploadedUrl || photo.previewUrl}
                       alt={photo.category}
-                      className="h-20 w-24 shrink-0 rounded-md object-cover bg-slate-100"
+                      className="h-20 w-24 shrink-0 rounded-[10px] object-cover bg-white"
                     />
                     <div className="flex-1 space-y-2">
                       <select
@@ -1839,7 +1851,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                             )
                           )
                         }
-                        className="w-full rounded border border-slate-300 bg-white px-2 py-1 text-xs"
+                        className="w-full rounded-[8px] border border-[#17233D]/15 bg-white px-2 py-1 text-[12px] text-[#17233D]"
                       >
                         {PHOTO_CATEGORIES.map((c) => (
                           <option key={c} value={c}>
@@ -1848,14 +1860,14 @@ export const ListPropertyWizardPage: React.FC = () => {
                         ))}
                       </select>
 
-                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px]">
                         <span
-                          className={`font-medium ${
+                          className={`font-semibold ${
                             photo.uploadStatus === 'uploaded'
-                              ? 'text-emerald-700'
+                              ? 'text-[#0F9687]'
                               : photo.uploadStatus === 'failed'
                               ? 'text-red-700'
-                              : 'text-slate-500'
+                              : 'text-[#718096]'
                           }`}
                         >
                           {photo.uploadStatus === 'uploaded'
@@ -1877,10 +1889,10 @@ export const ListPropertyWizardPage: React.FC = () => {
                               return [picked, ...rest];
                             })
                           }
-                          className={`inline-flex items-center gap-1 rounded px-2 py-0.5 ${
+                          className={`inline-flex items-center gap-1 rounded-[8px] px-2 py-0.5 font-semibold ${
                             idx === 0 || photo.isCover
-                              ? 'bg-[#0F3D6E] text-white'
-                              : 'border border-slate-200 text-slate-600'
+                              ? 'bg-[#4169F5] text-white'
+                              : 'border border-[#17233D]/15 bg-white text-[#17233D]'
                           }`}
                         >
                           <Star className="h-3 w-3" />
@@ -1894,7 +1906,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                             }
                             setPhotos((prev) => prev.filter((_, i) => i !== idx));
                           }}
-                          className="inline-flex items-center gap-1 text-red-700 hover:underline"
+                          className="inline-flex items-center gap-1 font-semibold text-red-700 hover:underline"
                         >
                           <Trash2 className="h-3 w-3" />
                           Delete
@@ -1906,13 +1918,13 @@ export const ListPropertyWizardPage: React.FC = () => {
               </div>
             )}
 
-            <div className="border-t border-slate-100 pt-4">
-              <label className="block text-xs font-semibold text-slate-700">
+            <div className="border-t border-[#17233D]/10 pt-4">
+              <label className="block text-[12px] font-semibold text-[#17233D]">
                 Optional Short Property Video (MP4 / WebM, max 15 MB)
               </label>
               <div className="mt-1.5 flex flex-wrap items-center gap-3">
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50">
-                  <Upload className="h-3.5 w-3.5" />
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-[10px] border border-[#17233D]/15 bg-white px-3.5 py-2 text-[12px] font-semibold text-[#17233D] hover:bg-[#F7F8FE]">
+                  <Upload className="h-3.5 w-3.5 text-[#4169F5]" />
                   {pendingVideoFile || videoData ? 'Change Video' : 'Select Video'}
                   <input
                     type="file"
@@ -1923,12 +1935,12 @@ export const ListPropertyWizardPage: React.FC = () => {
                   />
                 </label>
                 {pendingVideoFile && (
-                  <span className="text-xs font-medium text-slate-700">
+                  <span className="text-[12px] font-medium text-[#17233D]">
                     Selected: {pendingVideoFile.name} ({(pendingVideoFile.size / (1024 * 1024)).toFixed(1)} MB)
                   </span>
                 )}
                 {!pendingVideoFile && videoData?.url && (
-                  <span className="text-xs font-medium text-emerald-700">
+                  <span className="text-[12px] font-semibold text-[#0F9687]">
                     Uploaded video attached
                   </span>
                 )}
@@ -1940,7 +1952,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                       setVideoData(null);
                       setVideoUploadFailed(false);
                     }}
-                    className="text-xs font-medium text-red-700 hover:underline"
+                    className="text-[12px] font-semibold text-red-700 hover:underline"
                   >
                     Remove Video
                   </button>
@@ -1953,13 +1965,13 @@ export const ListPropertyWizardPage: React.FC = () => {
         {/* Step 7: Rent & Deposit */}
         {step === 7 && (
           <div className="space-y-4">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
               7. Rent, Deposit & Utility Charges
             </h2>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Monthly Rent (₹) *
                 </label>
                 <input
@@ -1968,11 +1980,11 @@ export const ListPropertyWizardPage: React.FC = () => {
                   required
                   value={monthlyRent}
                   onChange={(e) => setMonthlyRent(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] font-mono tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Security Deposit (₹) *
                 </label>
                 <input
@@ -1981,11 +1993,11 @@ export const ListPropertyWizardPage: React.FC = () => {
                   required
                   value={securityDeposit}
                   onChange={(e) => setSecurityDeposit(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] font-mono tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Maintenance Charge (₹ / mo)
                 </label>
                 <input
@@ -1993,27 +2005,29 @@ export const ListPropertyWizardPage: React.FC = () => {
                   min={0}
                   value={maintenanceCharge}
                   onChange={(e) => setMaintenanceCharge(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] font-mono tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm">
-              <p className="text-xs text-slate-500">Transparent Estimated Monthly Cost</p>
-              <p className="mt-0.5 font-mono text-xl font-bold text-[#0F3D6E] tabular-nums">
+            <div className="rounded-[14px] border border-[#4169F5]/20 bg-[#F7F8FE] p-4 text-[13px]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#718096]">
+                Transparent Estimated Monthly Cost
+              </p>
+              <p className="mt-1 font-mono text-[20px] font-bold text-[#4169F5] tabular-nums">
                 {formatINR(estimatedMonthlyCost)} / month
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Electricity</label>
+                <label className="block text-[12px] font-semibold text-[#17233D]">Electricity</label>
                 <select
                   value={electricityArrangement}
                   onChange={(e) =>
                     setElectricityArrangement(e.target.value as typeof electricityArrangement)
                   }
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   <option value="Separate Meter">Separate Meter</option>
                   <option value="Actual Usage">Actual Usage</option>
@@ -2022,11 +2036,11 @@ export const ListPropertyWizardPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">Water Charge</label>
+                <label className="block text-[12px] font-semibold text-[#17233D]">Water Charge</label>
                 <select
                   value={waterCharge}
                   onChange={(e) => setWaterCharge(e.target.value as typeof waterCharge)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 >
                   <option value="Included">Included</option>
                   <option value="Separate">Separate</option>
@@ -2036,11 +2050,12 @@ export const ListPropertyWizardPage: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <label className="flex items-center gap-2 text-xs font-medium text-slate-700">
+              <label className="flex items-center gap-2 text-[12px] font-semibold text-[#17233D] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={brokerageApplicable}
                   onChange={(e) => setBrokerageApplicable(e.target.checked)}
+                  className="h-4 w-4 accent-[#4169F5]"
                 />
                 Brokerage applicable
               </label>
@@ -2051,7 +2066,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                   value={brokerageAmount}
                   onChange={(e) => setBrokerageAmount(e.target.value)}
                   placeholder="Brokerage amount ₹"
-                  className="w-48 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-mono"
+                  className="w-52 rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2 text-[13px] text-[#17233D] font-mono tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               )}
             </div>
@@ -2061,10 +2076,10 @@ export const ListPropertyWizardPage: React.FC = () => {
         {/* Step 8: Tenant Preferences */}
         {step === 8 && (
           <div className="space-y-4">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
               8. Who Can Rent This Property?
             </h2>
-            <p className="text-xs text-slate-600">
+            <p className="text-[12px] text-[#718096]">
               Select all suitable tenant or business-use preferences for this listing.
             </p>
             <div className="flex flex-wrap gap-2">
@@ -2079,10 +2094,10 @@ export const ListPropertyWizardPage: React.FC = () => {
                         active ? prev.filter((x) => x !== pref) : [...prev, pref]
                       )
                     }
-                    className={`rounded-lg border px-3 py-2 text-xs font-medium ${
+                    className={`rounded-[12px] border px-3.5 py-2 text-[12px] font-semibold transition-colors ${
                       active
-                        ? 'border-[#0F3D6E] bg-[#0F3D6E] text-white'
-                        : 'border-slate-200 bg-white text-slate-700'
+                        ? 'border-[#4169F5] bg-[#4169F5] text-white shadow-xs'
+                        : 'border-[#17233D]/12 bg-[#F7F8FE] text-[#17233D] hover:border-[#4169F5]/40'
                     }`}
                   >
                     {pref}
@@ -2096,7 +2111,7 @@ export const ListPropertyWizardPage: React.FC = () => {
         {/* Step 9: Availability */}
         {step === 9 && (
           <div className="space-y-4">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
               9. Availability & Rental Term
             </h2>
 
@@ -2104,43 +2119,43 @@ export const ListPropertyWizardPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setAvailabilityStatus('available')}
-                className={`rounded-lg border p-3.5 text-left text-sm ${
+                className={`rounded-[14px] border p-4 text-left text-[13px] transition-colors ${
                   availabilityStatus === 'available'
-                    ? 'border-emerald-700 bg-emerald-50 text-emerald-950'
-                    : 'border-slate-200 text-slate-700'
+                    ? 'border-[#16B8A6] bg-[#16B8A6]/10 text-[#17233D] shadow-xs'
+                    : 'border-[#17233D]/12 bg-[#F7F8FE] text-[#17233D] hover:border-[#16B8A6]/50'
                 }`}
               >
-                <p className="font-semibold">Available Now</p>
-                <p className="mt-0.5 text-xs">Ready for immediate move-in.</p>
+                <p className="font-bold text-[#0F9687]">Available Now</p>
+                <p className="mt-0.5 text-[12px] text-[#718096]">Ready for immediate move-in.</p>
               </button>
               <button
                 type="button"
                 onClick={() => setAvailabilityStatus('available_soon')}
-                className={`rounded-lg border p-3.5 text-left text-sm ${
+                className={`rounded-[14px] border p-4 text-left text-[13px] transition-colors ${
                   availabilityStatus === 'available_soon'
-                    ? 'border-amber-600 bg-amber-50 text-amber-950'
-                    : 'border-slate-200 text-slate-700'
+                    ? 'border-[#F28A35] bg-[#F28A35]/10 text-[#17233D] shadow-xs'
+                    : 'border-[#17233D]/12 bg-[#F7F8FE] text-[#17233D] hover:border-[#F28A35]/50'
                 }`}
               >
-                <p className="font-semibold">Available Soon</p>
-                <p className="mt-0.5 text-xs">Specify move-in date below.</p>
+                <p className="font-bold text-[#C26216]">Available Soon</p>
+                <p className="mt-0.5 text-[12px] text-[#718096]">Specify move-in date below.</p>
               </button>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Available From
                 </label>
                 <input
                   type="date"
                   value={availableFrom}
                   onChange={(e) => setAvailableFrom(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Min Rental Period (Months)
                 </label>
                 <input
@@ -2148,11 +2163,11 @@ export const ListPropertyWizardPage: React.FC = () => {
                   min={1}
                   value={minRentalPeriodMonths}
                   onChange={(e) => setMinRentalPeriodMonths(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] font-mono tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Preferred Duration (Months)
                 </label>
                 <input
@@ -2160,7 +2175,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                   min={1}
                   value={preferredDurationMonths}
                   onChange={(e) => setPreferredDurationMonths(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] font-mono tabular-nums focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -2170,32 +2185,35 @@ export const ListPropertyWizardPage: React.FC = () => {
         {/* Step 10: Contact Preferences */}
         {step === 10 && (
           <div className="space-y-4">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
               10. Owner Contact Preferences
             </h2>
 
-            <div className="space-y-2.5 text-sm text-slate-700">
-              <label className="flex items-center gap-2">
+            <div className="space-y-2.5 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4 text-[13px] text-[#17233D]">
+              <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={showPhone}
                   onChange={(e) => setShowPhone(e.target.checked)}
+                  className="h-4 w-4 accent-[#4169F5]"
                 />
                 Show phone number when visitor clicks "Contact Owner"
               </label>
-              <label className="flex items-center gap-2">
+              <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={allowWhatsApp}
                   onChange={(e) => setAllowWhatsApp(e.target.checked)}
+                  className="h-4 w-4 accent-[#4169F5]"
                 />
                 Allow WhatsApp message button
               </label>
-              <label className="flex items-center gap-2">
+              <label className="flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={allowEnquiry}
                   onChange={(e) => setAllowEnquiry(e.target.checked)}
+                  className="h-4 w-4 accent-[#4169F5]"
                 />
                 Receive direct enquiries in Owner Dashboard Inbox
               </label>
@@ -2203,25 +2221,25 @@ export const ListPropertyWizardPage: React.FC = () => {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   Contact Mobile Number
                 </label>
                 <input
                   type="tel"
                   value={contactPhone}
                   onChange={(e) => setContactPhone(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700">
+                <label className="block text-[12px] font-semibold text-[#17233D]">
                   WhatsApp Number
                 </label>
                 <input
                   type="tel"
                   value={whatsappNumber}
                   onChange={(e) => setWhatsappNumber(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1.5 w-full rounded-[12px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -2231,49 +2249,53 @@ export const ListPropertyWizardPage: React.FC = () => {
         {/* Step 11: Preview */}
         {step === 11 && (
           <div className="space-y-4">
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
               11. Preview Your Public Listing
             </h2>
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-3">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-[#0F3D6E]">
+            <div className="rounded-[16px] border border-[#17233D]/12 bg-[#F7F8FE] p-5 space-y-3">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-bold uppercase tracking-wider text-[#4169F5]">
                   {propertyType} {selectedTypeMeta?.supportsBhk ? `· ${bhkLabel}` : ''}
                 </span>
-                <span className="rounded bg-emerald-700 px-2 py-0.5 font-semibold text-white">
+                <span
+                  className={`rounded-md px-2.5 py-0.5 font-semibold text-white ${
+                    availabilityStatus === 'available' ? 'bg-[#0F9687]' : 'bg-[#C26216]'
+                  }`}
+                >
                   {availabilityStatus === 'available' ? 'AVAILABLE' : 'AVAILABLE SOON'}
                 </span>
               </div>
-              <h3 className="font-display text-xl font-bold text-slate-900">
+              <h3 className="font-display text-[18px] sm:text-[20px] font-bold text-[#17233D]">
                 {title || 'Untitled Listing'}
               </h3>
-              <p className="text-sm text-slate-600">
+              <p className="text-[13px] text-[#718096]">
                 {[locality, ulbName, selectedDistrict?.name, 'Odisha'].filter(Boolean).join(', ')}
                 {pincode ? ` — ${pincode}` : ''}
               </p>
               {address && (
-                <p className="text-xs text-slate-600">Address: {address}</p>
+                <p className="text-[12px] text-[#718096]">Address: {address}</p>
               )}
-              <div className="flex flex-wrap gap-6 border-t border-slate-200 pt-3 text-sm">
+              <div className="flex flex-wrap gap-6 border-t border-[#17233D]/10 pt-3.5 text-[13px]">
                 <div>
-                  <span className="text-xs text-slate-500">Monthly Rent</span>
-                  <p className="font-mono font-bold text-slate-900">
+                  <span className="text-[11px] font-semibold text-[#718096]">Monthly Rent</span>
+                  <p className="font-mono text-[15px] font-bold text-[#17233D] tabular-nums">
                     {formatINR(Number(monthlyRent || 0))}
                   </p>
                 </div>
                 <div>
-                  <span className="text-xs text-slate-500">Deposit</span>
-                  <p className="font-mono font-semibold text-slate-900">
+                  <span className="text-[11px] font-semibold text-[#718096]">Deposit</span>
+                  <p className="font-mono text-[15px] font-semibold text-[#17233D] tabular-nums">
                     {formatINR(Number(securityDeposit || 0))}
                   </p>
                 </div>
                 <div>
-                  <span className="text-xs text-slate-500">Est. Monthly Cost</span>
-                  <p className="font-mono font-semibold text-[#0F3D6E]">
+                  <span className="text-[11px] font-semibold text-[#718096]">Est. Monthly Cost</span>
+                  <p className="font-mono text-[15px] font-bold text-[#4169F5] tabular-nums">
                     {formatINR(estimatedMonthlyCost)}
                   </p>
                 </div>
               </div>
-              <p className="text-xs text-slate-600">
+              <p className="text-[12px] text-[#718096]">
                 Photos attached: {photos.length} · Tenant Preferences:{' '}
                 {tenantPreferences.join(', ') || 'Any'}
               </p>
@@ -2285,10 +2307,10 @@ export const ListPropertyWizardPage: React.FC = () => {
         {step === 12 && (
           <div className="space-y-5">
             <div>
-              <h2 className="font-display text-lg font-bold text-slate-900">
+              <h2 className="font-display text-[17px] sm:text-[19px] font-bold text-[#17233D]">
                 12. Review & Publish Listing
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-[13px] text-[#718096]">
                 {settings?.requireAdminApproval
                   ? 'Your listing is saved as a draft first, media is uploaded and verified, and then submitted for moderator review.'
                   : 'Your listing is saved as a draft first, media is uploaded and verified, and then published to Odisha rental search.'}
@@ -2296,61 +2318,61 @@ export const ListPropertyWizardPage: React.FC = () => {
             </div>
 
             {/* 7-Step Staged Publishing Checklist */}
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2 text-xs">
+            <div className="rounded-[16px] border border-[#17233D]/12 bg-[#F7F8FE] p-4 space-y-2.5 text-[12px]">
               <div className="flex items-center justify-between">
-                <span className="font-medium text-slate-800">1. Property details</span>
-                <span className={title.trim().length >= 5 && propertyType ? 'font-semibold text-emerald-700' : 'text-amber-700'}>
+                <span className="font-semibold text-[#17233D]">1. Property details</span>
+                <span className={title.trim().length >= 5 && propertyType ? 'font-semibold text-[#0F9687]' : 'font-semibold text-[#C26216]'}>
                   {title.trim().length >= 5 && propertyType ? '✓ Complete' : 'Incomplete'}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-medium text-slate-800">2. Location</span>
-                <span className={selectedDistrict && locality.trim() ? 'font-semibold text-emerald-700' : 'text-amber-700'}>
+                <span className="font-semibold text-[#17233D]">2. Location</span>
+                <span className={selectedDistrict && locality.trim() ? 'font-semibold text-[#0F9687]' : 'font-semibold text-[#C26216]'}>
                   {selectedDistrict && locality.trim() ? '✓ Complete' : 'Incomplete'}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-medium text-slate-800">3. Photos</span>
-                <span className={photos.length > 0 ? 'font-semibold text-emerald-700' : 'text-slate-500'}>
+                <span className="font-semibold text-[#17233D]">3. Photos</span>
+                <span className={photos.length > 0 ? 'font-semibold text-[#0F9687]' : 'text-[#718096]'}>
                   {photos.length > 0
                     ? `✓ ${photos.filter((p) => p.uploadStatus === 'uploaded').length}/${photos.length} uploaded`
                     : 'Optional'}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-medium text-slate-800">4. Video</span>
-                <span className={videoData || pendingVideoFile ? 'font-semibold text-emerald-700' : 'text-slate-500'}>
+                <span className="font-semibold text-[#17233D]">4. Video</span>
+                <span className={videoData || pendingVideoFile ? 'font-semibold text-[#0F9687]' : 'text-[#718096]'}>
                   {videoData ? '✓ Uploaded' : pendingVideoFile ? 'Queued' : 'Optional'}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-medium text-slate-800">5. Save Draft</span>
-                <span className={draftPropertyId ? 'font-semibold text-emerald-700' : 'text-slate-500'}>
+                <span className="font-semibold text-[#17233D]">5. Save Draft</span>
+                <span className={draftPropertyId ? 'font-semibold text-[#0F9687]' : 'text-[#718096]'}>
                   {draftPropertyId ? `✓ Saved (${draftPropertyId})` : 'Pending'}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-medium text-slate-800">6. Validate listing</span>
-                <span className={validationPassed ? 'font-semibold text-emerald-700' : 'text-slate-500'}>
+                <span className="font-semibold text-[#17233D]">6. Validate listing</span>
+                <span className={validationPassed ? 'font-semibold text-[#0F9687]' : 'text-[#718096]'}>
                   {validationPassed ? '✓ Verified' : 'Pending'}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-medium text-slate-800">7. Publish</span>
-                <span className={publishedSuccess ? 'font-semibold text-emerald-700' : 'text-slate-500'}>
+                <span className="font-semibold text-[#17233D]">7. Publish</span>
+                <span className={publishedSuccess ? 'font-semibold text-[#0F9687]' : 'text-[#718096]'}>
                   {publishedSuccess ? '✓ Published' : 'Pending'}
                 </span>
               </div>
             </div>
 
             {publishStageStatus && (
-              <div className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs font-medium text-blue-900">
+              <div className="rounded-[12px] border border-[#4169F5]/25 bg-[#4169F5]/8 p-3.5 text-[12px] font-semibold text-[#4169F5]">
                 {publishStageStatus}
               </div>
             )}
 
             {submitError && (
-              <div className="space-y-2 rounded-lg border border-red-200 bg-red-50 p-3.5 text-xs text-red-900">
+              <div className="space-y-2 rounded-[12px] border border-red-200 bg-red-50 p-3.5 text-[12px] text-red-900">
                 {failureCategory && <p className="font-bold">{failureCategory}</p>}
                 <p className="whitespace-pre-line">{submitError}</p>
                 {videoUploadFailed && (
@@ -2359,7 +2381,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                       type="button"
                       disabled={submitting}
                       onClick={() => handleStagedSubmit('publish')}
-                      className="rounded-md bg-[#0F3D6E] px-3 py-1.5 font-semibold text-white hover:bg-[#0B2E54]"
+                      className="btn-gradient-primary rounded-[10px] px-3.5 py-2 text-[12px] font-semibold text-white"
                     >
                       Retry Video & Publish
                     </button>
@@ -2367,7 +2389,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                       type="button"
                       disabled={submitting}
                       onClick={() => handleStagedSubmit('publish', { skipVideo: true })}
-                      className="rounded-md border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-800 hover:bg-slate-100"
+                      className="rounded-[10px] border border-[#17233D]/15 bg-white px-3.5 py-2 text-[12px] font-semibold text-[#17233D] hover:bg-[#F7F8FE]"
                     >
                       Continue Without Video & Publish
                     </button>
@@ -2381,7 +2403,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                 type="button"
                 disabled={submitting || loading || !firebaseUser || !auth.currentUser}
                 onClick={() => handleStagedSubmit('publish')}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#0F3D6E] px-6 py-3 text-sm font-semibold text-white hover:bg-[#0B2E54] disabled:opacity-60"
+                className="btn-gradient-primary inline-flex items-center gap-2 rounded-[12px] px-6 py-3 text-[13px] font-semibold text-white disabled:opacity-60"
               >
                 <Check className="h-4 w-4" />
                 {submitting
@@ -2394,7 +2416,7 @@ export const ListPropertyWizardPage: React.FC = () => {
                 type="button"
                 disabled={submitting || loading || !firebaseUser || !auth.currentUser}
                 onClick={() => handleStagedSubmit('draft')}
-                className="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+                className="rounded-[12px] border border-[#17233D]/15 bg-white px-5 py-3 text-[13px] font-semibold text-[#17233D] transition-colors hover:border-[#4169F5]/40 hover:bg-[#F7F8FE] disabled:opacity-60"
               >
                 Save Draft Only
               </button>
@@ -2403,12 +2425,12 @@ export const ListPropertyWizardPage: React.FC = () => {
         )}
 
         {/* Wizard Navigation Controls */}
-        <div className="mt-8 flex items-center justify-between border-t border-slate-100 pt-5">
+        <div className="mt-8 flex items-center justify-between border-t border-[#17233D]/10 pt-5">
           <button
             type="button"
             disabled={step <= 1}
             onClick={() => setStep((s) => Math.max(1, s - 1))}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-[12px] border border-[#17233D]/15 bg-white px-4 py-2.5 text-[13px] font-semibold text-[#17233D] transition-colors hover:bg-[#F7F8FE] disabled:opacity-40"
           >
             <ArrowLeft className="h-4 w-4" />
             Previous
@@ -2418,7 +2440,7 @@ export const ListPropertyWizardPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setStep((s) => Math.min(STEPS.length, s + 1))}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F3D6E] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0B2E54]"
+              className="btn-gradient-primary inline-flex items-center gap-1.5 rounded-[12px] px-5 py-2.5 text-[13px] font-semibold text-white"
             >
               Next
               <ArrowRight className="h-4 w-4" />

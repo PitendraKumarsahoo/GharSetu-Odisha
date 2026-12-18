@@ -140,7 +140,7 @@ export const OwnerAuthPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-16 text-center text-sm text-slate-600">
+      <div className="mx-auto max-w-lg px-4 py-16 text-center text-[13px] text-[#718096]">
         Loading account...
       </div>
     );
@@ -148,19 +148,19 @@ export const OwnerAuthPage: React.FC = () => {
 
   return (
     <div>
-      <div className="banner-coastal-navy relative overflow-hidden border-b border-[#143B64] text-white">
+      <div className="banner-coastal-navy relative overflow-hidden border-b border-white/10 text-white">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#0D9488] via-[#C89B54] to-[#EA580C]"
+          className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#4169F5] via-[#7955E8] to-[#16B8A6]"
         />
         <div className="mx-auto max-w-4xl px-4 py-9 sm:px-6 text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#D4A85F]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#16B8A6]">
             Property Owner Portal
           </p>
-          <h1 className="mt-1.5 font-display text-2xl font-extrabold text-white sm:text-3xl">
+          <h1 className="mt-1.5 font-display text-[26px] sm:text-[30px] font-extrabold text-white tracking-tight">
             {firebaseUser ? 'Complete Your Owner Profile' : 'Sign In as Property Owner'}
           </h1>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-slate-200">
+          <p className="mx-auto mt-2 max-w-xl text-[13px] sm:text-[14px] text-slate-300">
             Renters and visitors never need an account. Only property owners sign in to publish and
             manage rental listings across Odisha.
           </p>
@@ -168,42 +168,42 @@ export const OwnerAuthPage: React.FC = () => {
       </div>
 
       <div className="mx-auto max-w-xl px-4 py-10 sm:px-6">
-        <div className="surface-architectural rounded-2xl p-6 sm:p-8">
+        <div className="surface-architectural rounded-[18px] p-6 sm:p-8">
           {!firebaseUser ? (
             <div className="space-y-4">
               <button
                 type="button"
                 onClick={signInWithGoogle}
-                className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#0F3D6E] px-5 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#071E36] transition-colors"
+                className="btn-gradient-primary flex w-full items-center justify-center gap-3 rounded-[12px] px-5 py-3.5 text-[13px] sm:text-[14px] font-semibold"
               >
                 Continue with Google Account
               </button>
               {authError && (
-                <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+                <p className="rounded-[10px] border border-rose-200 bg-rose-50 p-3 text-[12px] text-rose-800">
                   {authError}
                 </p>
               )}
-              <div className="border-t border-[#EFEAE0] pt-4 text-xs text-slate-600 space-y-1.5">
+              <div className="border-t border-[#17233D]/10 pt-4 text-[12px] text-[#718096] space-y-1.5">
                 <p>• Your Google account secures your listings and enquiry inbox.</p>
                 <p>• Complete your owner profile after signing in to publish rental properties.</p>
               </div>
             </div>
           ) : (
             <form onSubmit={handleCompleteProfile} className="space-y-5">
-            <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs">
+            <div className="flex items-center justify-between rounded-[12px] border border-[#17233D]/10 bg-[#F7F8FE] p-3.5 text-[12px]">
               <div>
-                <p className="font-semibold text-slate-900">{firebaseUser.email}</p>
-                <p className="text-slate-500">
+                <p className="font-semibold text-[#17233D]">{firebaseUser.email}</p>
+                <p className="text-[#718096]">
                   {firebaseUser.emailVerified ? 'Email verified via Google' : 'Email not verified'}
                 </p>
               </div>
               {firebaseUser.emailVerified && (
-                <ShieldCheck className="h-5 w-5 text-[#0D9488]" aria-hidden="true" />
+                <ShieldCheck className="h-5 w-5 text-[#0F9687]" aria-hidden="true" />
               )}
             </div>
 
             <div>
-              <label htmlFor="owner-name" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="owner-name" className="block text-[12px] font-semibold text-[#17233D]">
                 Full Name *
               </label>
               <input
@@ -212,19 +212,19 @@ export const OwnerAuthPage: React.FC = () => {
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-[#0F3D6E] focus:outline-none"
+                className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="owner-type" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="owner-type" className="block text-[12px] font-semibold text-[#17233D]">
                 Owner Type *
               </label>
               <select
                 id="owner-type"
                 value={ownerType}
                 onChange={(e) => setOwnerType(e.target.value as OwnerType)}
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-[#0F3D6E] focus:outline-none"
+                className="mt-1.5 w-full rounded-[10px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
               >
                 {OWNER_TYPES.map((t) => (
                   <option key={t} value={t}>
@@ -235,7 +235,7 @@ export const OwnerAuthPage: React.FC = () => {
             </div>
 
             <div>
-              <label htmlFor="owner-mobile" className="block text-xs font-semibold text-slate-700">
+              <label htmlFor="owner-mobile" className="block text-[12px] font-semibold text-[#17233D]">
                 Contact Mobile Number (Optional for calls / WhatsApp)
               </label>
               <div className="mt-1.5 flex gap-2">
@@ -248,39 +248,39 @@ export const OwnerAuthPage: React.FC = () => {
                     setPhoneVerified(false);
                   }}
                   placeholder="10-digit Indian mobile number"
-                  className="flex-1 rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-[#0F3D6E] focus:outline-none"
+                  className="flex-1 rounded-[10px] border border-[#17233D]/15 bg-[#F7F8FE] px-3 py-2.5 text-[13px] text-[#17233D] focus:border-[#4169F5] focus:bg-white focus:outline-none"
                 />
                 {smsConfigured && (
                   <button
                     type="button"
                     onClick={handleSendOtp}
                     disabled={otpLoading || !mobile.trim()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#17233D]/15 bg-[#F7F8FE] px-3.5 py-2 text-[12px] font-semibold text-[#17233D] hover:bg-white disabled:opacity-50 whitespace-nowrap"
                   >
-                    <Smartphone className="h-3.5 w-3.5" />
+                    <Smartphone className="h-3.5 w-3.5 text-[#4169F5]" />
                     {phoneVerified ? 'Re-verify' : otpSent ? 'Resend OTP' : 'Verify OTP'}
                   </button>
                 )}
               </div>
 
               {!smsConfigured && (
-                <p className="mt-1.5 text-xs text-slate-500">
+                <p className="mt-1.5 text-[12px] text-[#718096]">
                   Your Google sign-in activates your owner account immediately—no SMS OTP required.
                 </p>
               )}
 
               {phoneVerified && (
-                <p className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+                <p className="mt-1.5 inline-flex items-center gap-1 text-[12px] font-medium text-[#0F9687]">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   Phone Verified
                 </p>
               )}
 
               {smsConfigured && otpSent && !phoneVerified && (
-                <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 space-y-2">
-                  {otpMessage && <p className="text-xs text-slate-700">{otpMessage}</p>}
+                <div className="mt-3 rounded-[12px] border border-[#17233D]/10 bg-[#F7F8FE] p-3 space-y-2">
+                  {otpMessage && <p className="text-[12px] text-[#17233D]">{otpMessage}</p>}
                   {devCodeHint && (
-                    <p className="font-mono text-xs text-[#0F3D6E]">
+                    <p className="font-mono text-[12px] text-[#4169F5]">
                       Preview OTP code: <strong>{devCodeHint}</strong>
                     </p>
                   )}
@@ -290,13 +290,13 @@ export const OwnerAuthPage: React.FC = () => {
                       value={otpCode}
                       onChange={(e) => setOtpCode(e.target.value)}
                       placeholder="Enter 6-digit OTP"
-                      className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-mono"
+                      className="flex-1 rounded-[10px] border border-[#17233D]/15 bg-white px-3 py-2 text-[13px] font-mono text-[#17233D]"
                     />
                     <button
                       type="button"
                       onClick={handleVerifyOtp}
                       disabled={otpLoading || !otpCode.trim()}
-                      className="rounded-lg bg-[#0D9488] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0B7A70]"
+                      className="rounded-[10px] bg-[#0F9687] px-4 py-2 text-[12px] font-semibold text-white hover:bg-[#16B8A6]"
                     >
                       Verify OTP
                     </button>
@@ -305,20 +305,20 @@ export const OwnerAuthPage: React.FC = () => {
               )}
             </div>
 
-            <label className="flex items-start gap-2.5 text-xs text-slate-600">
+            <label className="flex items-start gap-2.5 text-[12px] text-[#718096]">
               <input
                 type="checkbox"
                 checked={termsAccepted}
                 onChange={(e) => setTermsAccepted(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0F3D6E]"
+                className="mt-0.5 h-4 w-4 rounded border-[#17233D]/25 text-[#4169F5]"
               />
               <span>
                 I confirm that all property listings I publish are genuine and comply with the{' '}
-                <Link to="/terms" className="font-semibold text-[#0F3D6E] underline">
+                <Link to="/terms" className="font-semibold text-[#4169F5] underline">
                   Terms of Service
                 </Link>{' '}
                 and{' '}
-                <Link to="/owner-policy" className="font-semibold text-[#0F3D6E] underline">
+                <Link to="/owner-policy" className="font-semibold text-[#4169F5] underline">
                   Owner Listing Policy
                 </Link>
                 .
@@ -326,7 +326,7 @@ export const OwnerAuthPage: React.FC = () => {
             </label>
 
             {errorMsg && (
-              <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+              <div className="rounded-[10px] border border-rose-200 bg-rose-50 p-3 text-[12px] text-rose-800">
                 {errorMsg}
               </div>
             )}
@@ -334,7 +334,7 @@ export const OwnerAuthPage: React.FC = () => {
             <button
               type="submit"
               disabled={saving}
-              className="w-full rounded-lg bg-[#0F3D6E] py-3 text-sm font-semibold text-white hover:bg-[#0B2E54] disabled:opacity-60 transition-colors"
+              className="btn-gradient-primary w-full rounded-[12px] py-3 text-[13px] sm:text-[14px] font-semibold disabled:opacity-60"
             >
               {saving ? 'Saving Profile...' : 'Save & Continue to Dashboard'}
             </button>

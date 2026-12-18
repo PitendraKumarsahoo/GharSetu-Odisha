@@ -63,18 +63,18 @@ export const PropertyMapPanel: React.FC<PropertyMapPanelProps> = ({ property }) 
 
     if (districtGeo) {
       L.polygon(districtGeo.latLngs, {
-        color: '#0F3D6E',
+        color: '#4169F5',
         weight: 2,
-        fillColor: '#0D9488',
-        fillOpacity: 0.12,
+        fillColor: '#16B8A6',
+        fillOpacity: 0.14,
       }).addTo(map);
     }
 
     L.circle(mapCenter, {
       radius: hasApproxCoords ? 900 : 8000,
-      color: '#EA580C',
+      color: '#F28A35',
       weight: 2,
-      fillColor: '#EA580C',
+      fillColor: '#F28A35',
       fillOpacity: 0.22,
     }).addTo(map);
 
@@ -84,14 +84,14 @@ export const PropertyMapPanel: React.FC<PropertyMapPanelProps> = ({ property }) 
   }, [mapCenter, hasApproxCoords, districtGeo]);
 
   return (
-    <section className="surface-architectural overflow-hidden rounded-2xl">
-      <div className="border-b border-[#EFEAE0] bg-[#FAF8F4] px-5 py-4 sm:px-6">
+    <section className="surface-architectural overflow-hidden rounded-[16px]">
+      <div className="border-b border-[#17233D]/10 bg-[#F7F8FE] px-5 py-4 sm:px-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="font-display text-lg font-bold text-slate-900">
+            <h2 className="font-display text-[17px] font-bold text-[#17233D]">
               Location &amp; Administrative Area
             </h2>
-            <p className="mt-0.5 text-sm text-slate-600">
+            <p className="mt-0.5 text-[13px] text-[#718096]">
               {[
                 property.locality,
                 property.ulbName || property.blockName,
@@ -103,8 +103,8 @@ export const PropertyMapPanel: React.FC<PropertyMapPanelProps> = ({ property }) 
               {property.pincode ? ` — ${property.pincode}` : ''}
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F766E]">
-            <Shield className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#0F9687]">
+            <Shield className="h-3.5 w-3.5 shrink-0 text-[#16B8A6]" aria-hidden="true" />
             {property.locationPrivacy === 'exact_after_contact'
               ? 'Exact location shared after owner contact'
               : 'Verified Odisha administrative location'}
@@ -113,10 +113,10 @@ export const PropertyMapPanel: React.FC<PropertyMapPanelProps> = ({ property }) 
       </div>
 
       {/* Zero-API-Key Realistic Esri Map Preview */}
-      <div className="relative h-[220px] w-full border-b border-[#EFEAE0] bg-[#DCE8F0]">
+      <div className="relative h-[220px] w-full border-b border-[#17233D]/10 bg-[#DCE8F0]">
         <div ref={mapContainerRef} className="h-full w-full z-0" />
 
-        <div className="pointer-events-none absolute bottom-2.5 left-3 z-[450] rounded-lg border border-white/60 bg-[#071E36]/90 px-3 py-1.5 text-[11px] font-medium text-white shadow-sm backdrop-blur-xs">
+        <div className="pointer-events-none absolute bottom-2.5 left-3 z-[450] rounded-lg border border-white/25 bg-[#101B35]/90 px-3 py-1.5 text-[11px] font-medium text-white shadow-sm backdrop-blur-xs">
           {hasApproxCoords
             ? `Approximate vicinity near ${property.locality}, ${property.districtName}`
             : `${property.districtName} District administrative zone`}
@@ -124,29 +124,29 @@ export const PropertyMapPanel: React.FC<PropertyMapPanelProps> = ({ property }) 
       </div>
 
       <div className="p-5 sm:p-6">
-        <dl className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-4 text-[13px] sm:grid-cols-4">
           <div>
-            <dt className="text-xs text-slate-500">State</dt>
-            <dd className="mt-0.5 font-semibold text-slate-900">Odisha</dd>
+            <dt className="text-[11px] text-[#718096]">State</dt>
+            <dd className="mt-0.5 font-semibold text-[#17233D]">Odisha</dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">District</dt>
-            <dd className="mt-0.5 font-semibold text-slate-900">
+            <dt className="text-[11px] text-[#718096]">District</dt>
+            <dd className="mt-0.5 font-semibold text-[#17233D]">
               <Link
                 to={`/odisha/${property.districtSlug}`}
-                className="text-[#0F3D6E] hover:text-[#EA580C] hover:underline"
+                className="text-[#4169F5] hover:text-[#F28A35] hover:underline"
               >
                 {property.districtName}
               </Link>
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">Block / Municipality / ULB</dt>
-            <dd className="mt-0.5 font-semibold text-slate-900">
+            <dt className="text-[11px] text-[#718096]">Block / Municipality / ULB</dt>
+            <dd className="mt-0.5 font-semibold text-[#17233D]">
               {property.blockSlug ? (
                 <Link
                   to={`/odisha/${property.districtSlug}/${property.blockSlug}`}
-                  className="text-[#0F3D6E] hover:text-[#EA580C] hover:underline"
+                  className="text-[#4169F5] hover:text-[#F28A35] hover:underline"
                 >
                   {property.ulbName || `${property.blockName} Block`}
                 </Link>
@@ -156,31 +156,31 @@ export const PropertyMapPanel: React.FC<PropertyMapPanelProps> = ({ property }) 
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">PIN Code</dt>
-            <dd className="mt-0.5 font-mono font-semibold text-slate-900 tabular-nums">
+            <dt className="text-[11px] text-[#718096]">PIN Code</dt>
+            <dd className="mt-0.5 font-mono font-semibold text-[#17233D] tabular-nums">
               {property.pincode || '—'}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">Locality / Village / Town</dt>
-            <dd className="mt-0.5 font-semibold text-slate-900">{property.locality}</dd>
+            <dt className="text-[11px] text-[#718096]">Locality / Village / Town</dt>
+            <dd className="mt-0.5 font-semibold text-[#17233D]">{property.locality}</dd>
           </div>
           {property.subdivision && (
             <div>
-              <dt className="text-xs text-slate-500">Subdivision</dt>
-              <dd className="mt-0.5 font-semibold text-slate-900">{property.subdivision}</dd>
+              <dt className="text-[11px] text-[#718096]">Subdivision</dt>
+              <dd className="mt-0.5 font-semibold text-[#17233D]">{property.subdivision}</dd>
             </div>
           )}
           {property.tahasil && (
             <div>
-              <dt className="text-xs text-slate-500">Tahasil</dt>
-              <dd className="mt-0.5 font-semibold text-slate-900">{property.tahasil}</dd>
+              <dt className="text-[11px] text-[#718096]">Tahasil</dt>
+              <dd className="mt-0.5 font-semibold text-[#17233D]">{property.tahasil}</dd>
             </div>
           )}
           {hasApproxCoords && (
             <div>
-              <dt className="text-xs text-slate-500">Coordinates (Approx.)</dt>
-              <dd className="mt-0.5 font-mono text-xs font-semibold text-slate-700 tabular-nums">
+              <dt className="text-[11px] text-[#718096]">Coordinates (Approx.)</dt>
+              <dd className="mt-0.5 font-mono text-[12px] font-semibold text-[#17233D] tabular-nums">
                 {property.approxLat!.toFixed(4)}, {property.approxLng!.toFixed(4)}
               </dd>
             </div>
@@ -188,34 +188,34 @@ export const PropertyMapPanel: React.FC<PropertyMapPanelProps> = ({ property }) 
         </dl>
 
         {showFullAddress && (
-          <p className="mt-4 text-sm text-slate-700">
-            <span className="font-semibold text-slate-900">Full Address:</span> {property.address}
+          <p className="mt-4 text-[13px] text-[#17233D]">
+            <span className="font-semibold">Full Address:</span> {property.address}
           </p>
         )}
 
         {!showFullAddress && property.address && (
-          <p className="mt-4 text-xs text-slate-500">
+          <p className="mt-4 text-[12px] text-[#718096]">
             House / plot address is hidden for owner privacy and shared once you contact the owner.
           </p>
         )}
 
         {property.landmark && (
-          <p className="mt-2 text-sm text-slate-700">
-            <span className="font-semibold text-slate-900">Nearby Landmark:</span>{' '}
+          <p className="mt-2 text-[13px] text-[#17233D]">
+            <span className="font-semibold">Nearby Landmark:</span>{' '}
             {property.landmark}
           </p>
         )}
 
-        <div className="mt-5 flex flex-col gap-3 rounded-xl border border-[#E5DFD3] bg-[#F6F3EC] p-4 text-xs text-slate-700 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-5 flex flex-col gap-3 rounded-[14px] border border-[#17233D]/10 bg-[#F7F8FE] p-4 text-[12px] text-[#17233D] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0F3D6E]" aria-hidden="true" />
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#4169F5]" aria-hidden="true" />
             <div>
-              <p className="font-semibold text-slate-900">
+              <p className="font-semibold text-[#17233D]">
                 Administrative Area: {property.districtName}
                 {property.blockName ? ` · ${property.blockName} Block` : ''}
                 {property.ulbName ? ` · ${property.ulbName}` : ''}
               </p>
-              <p className="mt-1 leading-relaxed text-slate-600">
+              <p className="mt-1 leading-relaxed text-[#718096]">
                 Contact the property owner directly to get exact directions and schedule a daytime
                 visit.
               </p>
@@ -224,14 +224,14 @@ export const PropertyMapPanel: React.FC<PropertyMapPanelProps> = ({ property }) 
           <div className="flex flex-wrap gap-2 shrink-0">
             <Link
               to={`/odisha/${property.districtSlug}`}
-              className="rounded-lg border border-[#D8D0C1] bg-white px-3 py-1.5 font-semibold text-[#0F3D6E] hover:border-[#0F3D6E] transition-colors"
+              className="rounded-lg border border-[#17233D]/12 bg-white px-3 py-1.5 text-[12px] font-semibold text-[#4169F5] hover:border-[#4169F5] transition-colors"
             >
               More in {property.districtName}
             </Link>
             {property.blockSlug && (
               <Link
                 to={`/odisha/${property.districtSlug}/${property.blockSlug}`}
-                className="rounded-lg border border-[#D8D0C1] bg-white px-3 py-1.5 font-semibold text-[#0F3D6E] hover:border-[#0F3D6E] transition-colors"
+                className="rounded-lg border border-[#17233D]/12 bg-white px-3 py-1.5 text-[12px] font-semibold text-[#4169F5] hover:border-[#4169F5] transition-colors"
               >
                 More in {property.blockName}
               </Link>

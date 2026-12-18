@@ -30,21 +30,23 @@ import { SearchBrowsePage } from './pages/SearchBrowsePage';
 
 const NotFoundPage: React.FC = () => (
   <div className="mx-auto max-w-lg px-4 py-20 text-center">
-    <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">404</p>
-    <h1 className="mt-2 font-display text-2xl font-bold text-slate-900">Page not found</h1>
-    <p className="mt-2 text-sm text-slate-600">
+    <p className="font-mono text-[12px] font-semibold uppercase tracking-wider text-[#4169F5]">404</p>
+    <h1 className="mt-2 font-display text-[26px] sm:text-[30px] font-bold text-[#17233D]">
+      Page not found
+    </h1>
+    <p className="mt-2 text-[14px] text-[#718096]">
       The requested Odisha rental page or listing route could not be found.
     </p>
     <div className="mt-6 flex justify-center gap-3">
       <Link
         to="/"
-        className="rounded-lg bg-[#0F3D6E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0B2E54]"
+        className="btn-gradient-primary rounded-xl px-5 py-2.5 text-[13px] font-semibold"
       >
         Back to Home
       </Link>
       <Link
         to="/odisha-rentals"
-        className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+        className="rounded-xl border border-[#17233D]/12 bg-white px-5 py-2.5 text-[13px] font-semibold text-[#17233D] hover:border-[#4169F5] transition-colors"
       >
         Browse Rentals
       </Link>

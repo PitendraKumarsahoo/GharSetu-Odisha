@@ -27,36 +27,36 @@ export function getAvailabilityDisplay(status: PropertyListing['availabilityStat
     case 'available':
       return {
         label: 'Available',
-        className: 'bg-[#0F766E] text-white',
-        textClass: 'text-[#0F766E]',
+        className: 'bg-[#16B8A6] text-white',
+        textClass: 'text-[#0F9687]',
         Icon: CheckCircle2,
       };
     case 'available_soon':
       return {
         label: 'Available Soon',
-        className: 'bg-amber-600 text-white',
-        textClass: 'text-amber-700',
+        className: 'bg-[#F28A35] text-white',
+        textClass: 'text-[#C26216]',
         Icon: Clock,
       };
     case 'currently_rented':
       return {
         label: 'Currently Rented',
-        className: 'bg-slate-800 text-white',
-        textClass: 'text-slate-700',
+        className: 'bg-[#17233D] text-white',
+        textClass: 'text-[#17233D]',
         Icon: XCircle,
       };
     case 'under_review':
       return {
         label: 'Under Review',
-        className: 'bg-[#0F3D6E] text-white',
-        textClass: 'text-[#0F3D6E]',
+        className: 'bg-[#4169F5] text-white',
+        textClass: 'text-[#4169F5]',
         Icon: Clock,
       };
     default:
       return {
         label: 'Not Available',
-        className: 'bg-slate-600 text-white',
-        textClass: 'text-slate-600',
+        className: 'bg-[#718096] text-white',
+        textClass: 'text-[#718096]',
         Icon: XCircle,
       };
   }
@@ -133,10 +133,10 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
   const neighborhoodScore = computeOdishaNeighborhoodScore(property);
 
   return (
-    <article className="surface-architectural surface-architectural-hover group flex flex-col overflow-hidden rounded-2xl">
+    <article className="surface-architectural surface-architectural-hover group flex flex-col overflow-hidden rounded-[16px]">
       <Link
         to={`/property/${property.slug || property.id}`}
-        className="relative block aspect-[16/10] w-full overflow-hidden bg-[#EFEAE0]"
+        className="relative block aspect-[16/10] w-full overflow-hidden bg-[#E5E8FA]"
       >
         {coverUrl && !imgError ? (
           <>
@@ -154,12 +154,12 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
                 imgLoaded ? 'opacity-100' : 'opacity-0'
               }`}
             />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#071E36]/75 via-[#071E36]/20 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#101B35]/80 via-[#101B35]/20 to-transparent" />
           </>
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F6F3EC] to-[#E9E2D4] px-4 text-center text-slate-500">
-            <Home className="h-8 w-8 text-[#0F3D6E]/45" aria-hidden="true" />
-            <span className="mt-2 text-xs font-medium text-slate-600">
+          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F1F2FC] to-[#E5E8FA] px-4 text-center text-[#718096]">
+            <Home className="h-8 w-8 text-[#4169F5]/45" aria-hidden="true" />
+            <span className="mt-2 text-[12px] font-medium text-[#718096]">
               {coverUrl && imgError ? 'Property image unavailable' : 'Photos not uploaded'}
             </span>
           </div>
@@ -168,7 +168,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
         {/* Top Bar Overlay: Status Tag & Save/Share Actions */}
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
           <span
-            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold tracking-wide shadow-sm ${avail.className}`}
+            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold tracking-wide shadow-sm ${avail.className}`}
           >
             <AvailIcon className="h-3 w-3" aria-hidden="true" />
             {avail.label}
@@ -179,14 +179,14 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
               type="button"
               onClick={handleSave}
               aria-label={isSaved ? 'Remove from saved properties' : 'Save property'}
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border shadow-sm transition-colors ${
+              className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border shadow-sm transition-colors ${
                 isSaved
-                  ? 'border-[#EA580C] bg-[#EA580C] text-white'
-                  : 'border-white/80 bg-white/95 text-slate-700 hover:bg-white hover:text-[#EA580C]'
+                  ? 'border-[#F28A35] bg-[#F28A35] text-white'
+                  : 'border-white/80 bg-white/95 text-[#17233D] hover:bg-white hover:text-[#F28A35]'
               }`}
             >
               <Heart
-                className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`}
+                className={`h-3.5 w-3.5 ${isSaved ? 'fill-current' : ''}`}
                 aria-hidden="true"
               />
             </button>
@@ -194,9 +194,9 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
               type="button"
               onClick={handleShare}
               aria-label="Share property link"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/80 bg-white/95 text-slate-700 shadow-sm hover:bg-white hover:text-[#0F3D6E] transition-colors"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/80 bg-white/95 text-[#17233D] shadow-sm hover:bg-white hover:text-[#4169F5] transition-colors"
             >
-              <Share2 className="h-4 w-4" aria-hidden="true" />
+              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -219,27 +219,27 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
           </div>
 
           {copied ? (
-            <span className="rounded bg-[#071E36]/90 px-2 py-0.5 text-[11px] font-semibold text-white">
+            <span className="rounded-md bg-[#101B35]/90 px-2 py-0.5 text-[11px] font-semibold text-white">
               Link copied
             </span>
           ) : (
-            <span className="font-mono text-[10px] tracking-wider text-white/85 drop-shadow-xs">
+            <span className="font-mono text-[10px] tracking-wider text-white/90 drop-shadow-xs">
               {property.propertyCode}
             </span>
           )}
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4.5">
         {/* Rent & Verified Lead Row */}
         <div className="flex items-baseline justify-between gap-2">
-          <div className="font-mono text-xl font-extrabold text-[#071E36] tabular-nums">
+          <div className="font-mono text-[19px] font-extrabold text-[#17233D] tabular-nums">
             {formatINR(property.monthlyRent)}
-            <span className="font-sans text-xs font-medium text-slate-500"> / month</span>
+            <span className="font-sans text-[12px] font-medium text-[#718096]"> / month</span>
           </div>
           {isOwnerVerified && (
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F766E] shrink-0">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F9687] shrink-0">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#16B8A6]" aria-hidden="true" />
               Verified Owner
             </span>
           )}
@@ -247,24 +247,24 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
 
         <Link
           to={`/property/${property.slug || property.id}`}
-          className="mt-2 font-display text-base font-bold text-slate-900 line-clamp-1 group-hover:text-[#0F3D6E] transition-colors"
+          className="mt-1.5 font-display text-[15px] sm:text-[16px] font-bold text-[#17233D] line-clamp-1 group-hover:text-[#4169F5] transition-colors"
         >
           {property.title}
         </Link>
 
-        <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-600 line-clamp-1">
-          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#0D9488]" aria-hidden="true" />
+        <p className="mt-1 flex items-center gap-1.5 text-[12px] text-[#718096] line-clamp-1">
+          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#16B8A6]" aria-hidden="true" />
           <span>{locationChain}</span>
         </p>
 
         {/* Clean Unboxed Specs Line */}
-        <div className="mt-3.5 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[#EFEAE0] pt-3 text-xs text-slate-600">
-          <span className="font-semibold text-slate-900">
+        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-[#17233D]/8 pt-2.5 text-[12px] text-[#718096]">
+          <span className="font-semibold text-[#17233D]">
             {property.bhkLabel || property.propertyType}
           </span>
           {typeof property.bathrooms === 'number' && property.bathrooms > 0 && (
             <>
-              <span aria-hidden="true" className="text-slate-300">
+              <span aria-hidden="true" className="text-[#17233D]/25">
                 |
               </span>
               <span>{property.bathrooms} Bath</span>
@@ -272,7 +272,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
           )}
           {typeof property.areaSqFt === 'number' && property.areaSqFt > 0 && (
             <>
-              <span aria-hidden="true" className="text-slate-300">
+              <span aria-hidden="true" className="text-[#17233D]/25">
                 |
               </span>
               <span className="tabular-nums">
@@ -280,13 +280,13 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
               </span>
             </>
           )}
-          <span aria-hidden="true" className="text-slate-300">
+          <span aria-hidden="true" className="text-[#17233D]/25">
             |
           </span>
           <span>{property.furnishingStatus}</span>
         </div>
 
-        <div className="mt-1.5 text-xs text-slate-500 tabular-nums">
+        <div className="mt-1.5 text-[12px] text-[#718096] tabular-nums">
           Deposit {formatINR(property.securityDeposit)}
           {property.maintenanceCharge > 0 && (
             <>
@@ -296,24 +296,24 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, onShareCli
           )}
         </div>
 
-        <div className="mt-2.5 flex items-center justify-between gap-2 rounded-lg border border-[#EFEAE0] bg-[#FAF8F4] px-2.5 py-1.5 text-[11px] text-slate-700">
+        <div className="mt-2.5 flex items-center justify-between gap-2 rounded-[10px] border border-[#17233D]/8 bg-[#F7F8FE] px-2.5 py-1.5 text-[11px] text-[#17233D]">
           <span className="truncate font-medium">
             {neighborhoodScore.tierLabel}
           </span>
-          <span className="shrink-0 font-mono font-bold text-[#0F766E] tabular-nums">
+          <span className="shrink-0 font-mono font-bold text-[#0F9687] tabular-nums">
             Score {neighborhoodScore.overallScore}/100
           </span>
         </div>
 
-        <div className="mt-auto pt-4 mt-3.5 flex items-center justify-between gap-2 border-t border-[#EFEAE0] text-xs">
-          <span className="font-medium text-slate-600 truncate">
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#17233D]/8 pt-3.5 mt-3 text-[12px]">
+          <span className="font-medium text-[#718096] truncate">
             {property.tenantPreferences?.length
               ? `${property.tenantPreferences.slice(0, 2).join(', ')}`
               : 'Direct Owner Listing'}
           </span>
           <Link
             to={`/property/${property.slug || property.id}`}
-            className="font-semibold text-[#0F3D6E] group-hover:text-[#EA580C] transition-colors whitespace-nowrap shrink-0"
+            className="font-semibold text-[#4169F5] group-hover:text-[#F28A35] transition-colors whitespace-nowrap shrink-0"
           >
             View Property &rarr;
           </Link>
